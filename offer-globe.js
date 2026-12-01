@@ -1,4 +1,4 @@
-// Offer finale: a spinning globe that the scroll flies into, then pulls far away from into the stars.
+// Home: a dot-matrix globe on a drawing-board grid that the scroll pulls away from, ending on the contact call.
 import { feature, geoDistance, geoOrthographic, geoPath, mesh, world } from './assets/globe-geometry.js';
 
 const section = document.querySelector('.offer-space');
@@ -20,6 +20,56 @@ function run() {
   const path = geoPath(projection, context);
   const cityItems = [...section.querySelectorAll('.space-cities li')];
   const cities = cityItems.map((item) => ({ item, name: item.textContent.trim(), at: item.dataset.at.split(',').map(Number), side: item.dataset.side }));
+
+  // Land as a grid of dots (sampled once from a flat map), project countries marked.
+  const dots = (() => {
+    const off = document.createElement('canvas');
+    off.width = 720;
+    off.height = 360;
+    const flat = off.getContext('2d', { willReadFrequently: true });
+    flat.setTransform(2, 0, 0, -2, 360, 180);
+    // Country by country (Antarctica left out). Rings are unwrapped across the date line and drawn
+    // at three offsets, so shapes like Russia land where they belong on the flat map.
+    for (const country of feature(world, countries).features) {
+      if (String(country.id) === '010' || !country.geometry) continue;
+      const polygons = country.geometry.type === 'Polygon' ? [country.geometry.coordinates] : country.geometry.coordinates;
+      flat.fillStyle = projectCountries.has(String(country.id)) ? '#ff0' : '#f00';
+      for (const polygon of polygons) {
+        for (const shift of [-360, 0, 360]) {
+          flat.beginPath();
+          for (const ring of polygon) {
+            let prev = ring[0][0];
+            let offset = 0;
+            ring.forEach(([x, y], k) => {
+              if (k && x - prev > 180) offset -= 360;
+              else if (k && prev - x > 180) offset += 360;
+              prev = x;
+              if (k) flat.lineTo(x + offset + shift, y);
+              else flat.moveTo(x + shift, y);
+            });
+            flat.closePath();
+          }
+          flat.fill('evenodd');
+        }
+      }
+    }
+    const data = flat.getImageData(0, 0, 720, 360).data;
+    const list = [];
+    const step = 1.5;
+    for (let lat = -56; lat <= 78; lat += step) {
+      const lonStep = step / Math.max(Math.cos(lat * Math.PI / 180), 0.4);
+      for (let lon = -180; lon < 180; lon += lonStep) {
+        const px = Math.min(719, Math.round((lon + 180) * 2));
+        const py = Math.min(359, Math.round((90 - lat) * 2));
+        const i = (py * 720 + px) * 4;
+        if (data[i] > 128) list.push([lon, lat, data[i + 1] > 128]);
+      }
+    }
+    return list;
+  })();
+  const graticule = { type: 'MultiLineString', coordinates: [] };
+  for (let lon = -180; lon < 180; lon += 20) graticule.coordinates.push(Array.from({ length: 91 }, (_, k) => [lon, -90 + k * 2]));
+  for (let lat = -60; lat <= 60; lat += 20) graticule.coordinates.push(Array.from({ length: 181 }, (_, k) => [-180 + k * 2, lat]));
 
   // A fixed star field, positions relative to the centre of the screen.
   let seed = 7;
@@ -98,52 +148,79 @@ function run() {
     const lat = 12 + pointer.y * 8 * hold;
     projection.scale(radius).translate([cx, cy]).rotate([-lon, -lat]);
 
-    // Background: the site's own black with a soft graphite light around the globe, no hard space-black.
+    // Background: page black with a faint drawing-board grid that fades out from the centre.
     context.clearRect(0, 0, width, height);
     context.fillStyle = '#0b0b0b';
     context.fillRect(0, 0, width, height);
-    const lightR = Math.max(width, height) * 0.75;
-    const light = context.createRadialGradient(cx, Math.min(cy, height * 0.75), 0, cx, Math.min(cy, height * 0.75), lightR);
-    light.addColorStop(0, '#171b21');
-    light.addColorStop(1, '#0b0b0b');
-    context.fillStyle = light;
+    const time = performance.now() / 1000;
+    const cell = compact ? 48 : 72;
+    context.strokeStyle = '#ffffff0a';
+    context.lineWidth = 1;
+    context.beginPath();
+    for (let x = (width / 2) % cell; x < width; x += cell) { context.moveTo(Math.round(x) + 0.5, 0); context.lineTo(Math.round(x) + 0.5, height); }
+    for (let y = (height / 2) % cell; y < height; y += cell) { context.moveTo(0, Math.round(y) + 0.5); context.lineTo(width, Math.round(y) + 0.5); }
+    context.stroke();
+    const vignette = context.createRadialGradient(width / 2, height / 2, Math.min(width, height) * 0.2, width / 2, height / 2, Math.max(width, height) * 0.7);
+    vignette.addColorStop(0, '#0b0b0b00');
+    vignette.addColorStop(1, '#0b0b0b');
+    context.fillStyle = vignette;
     context.fillRect(0, 0, width, height);
 
-    // A few quiet stars, a little clearer as we pull away.
-    const time = performance.now() / 1000;
-    const mid = height / 2;
-    const starLight = mix(0.12, 0.38, pullOut);
-    const converge = 1 - pullOut * 0.25;
-    context.fillStyle = '#fff';
-    for (const [i, star] of stars.entries()) {
-      if (i % 2) continue;
-      const x = cx + star.x * width * 0.5 * converge;
-      const y = mid + star.y * height * 0.5 * converge;
-      if (x < -2 || x > width + 2 || y < -2 || y > height + 2) continue;
-      const twinkle = 0.75 + 0.25 * Math.sin(time * 1.1 + star.phase);
-      context.globalAlpha = star.base * twinkle * starLight;
-      context.fillRect(x, y, Math.min(star.size, 1.2), Math.min(star.size, 1.2));
-    }
-    context.globalAlpha = 1;
-
     if (radius > 1.5) {
-      const shade = context.createRadialGradient(cx - radius * 0.25, cy - radius * 0.35, 0, cx, cy, radius);
-      shade.addColorStop(0, '#262a30');
-      shade.addColorStop(1, '#101214');
+      // Orbits: two thin ellipses around the globe, a short blue stroke travelling on one of them.
+      if (radius > 18) {
+        context.save();
+        context.translate(cx, cy);
+        context.lineWidth = 1;
+        for (const [tilt, rx, ry] of [[-0.18, 1.42, 0.44], [0.32, 1.7, 0.34]]) {
+          context.save();
+          context.rotate(tilt);
+          context.beginPath();
+          context.ellipse(0, 0, radius * rx, radius * ry, 0, 0, Math.PI * 2);
+          context.strokeStyle = '#ffffff17';
+          context.stroke();
+          context.restore();
+        }
+        context.rotate(-0.18);
+        const t0 = (time * 0.35) % (Math.PI * 2);
+        context.beginPath();
+        context.ellipse(0, 0, radius * 1.42, radius * 0.44, 0, t0, t0 + 0.7);
+        context.strokeStyle = '#4785c5';
+        context.globalAlpha = 0.9;
+        context.stroke();
+        context.globalAlpha = 1;
+        context.restore();
+      }
+
+      // Globe body: a quiet disc, a hairline rim and a faint graticule.
       context.beginPath();
       context.arc(cx, cy, radius, 0, Math.PI * 2);
-      context.fillStyle = shade;
+      context.fillStyle = '#101215';
       context.fill();
-      context.strokeStyle = '#ffffff2e';
+      context.strokeStyle = '#ffffff29';
       context.lineWidth = 1;
       context.stroke();
 
       if (radius > 12) {
-        context.lineWidth = 0.75;
-        context.beginPath(); path(land); context.fillStyle = '#a4a4a414'; context.fill();
-        context.beginPath(); path(highlighted); context.fillStyle = '#bababa33'; context.fill();
-        context.beginPath(); path(land); context.strokeStyle = '#b1b1b170'; context.stroke();
-        context.beginPath(); path(borders); context.strokeStyle = '#b1b1b155'; context.stroke();
+        context.lineWidth = 0.6;
+        context.beginPath(); path(graticule); context.strokeStyle = '#ffffff0f'; context.stroke();
+
+        // Dot-matrix land; brighter towards the centre of the disc, project countries in light blue.
+        const size = clamp(radius / 300, 0.6, 2.1);
+        const centre = [lon, lat];
+        for (const pass of [false, true]) {
+          context.fillStyle = pass ? '#9cc2ea' : '#d6d6d6';
+          for (const [dlon, dlat, marked] of dots) {
+            if (marked !== pass) continue;
+            const d = geoDistance([dlon, dlat], centre);
+            if (d > 1.4) continue;
+            const [x, y] = projection([dlon, dlat]);
+            if (x < -4 || x > width + 4 || y < -4 || y > height + 4) continue;
+            context.globalAlpha = (pass ? 0.95 : 0.45) * Math.pow(Math.cos(d), 1.6);
+            context.fillRect(x - size, y - size, size * 2, size * 2);
+          }
+        }
+        context.globalAlpha = 1;
         drawCities(radius, lon, lat, compact);
       }
     }
@@ -175,6 +252,12 @@ function run() {
       const [x, y] = projection(city.at);
       if (x < -40 || x > width + 40 || y < -40 || y > height + 40) continue;
       context.globalAlpha = fade;
+      context.beginPath();
+      const pulse = ((performance.now() / 1000 + index * 0.37) % 2.4) / 2.4;
+      context.strokeStyle = `rgba(127,176,227,${(0.5 * (1 - pulse) * fade).toFixed(3)})`;
+      context.lineWidth = 1;
+      context.arc(x, y, 3 + pulse * 14, 0, Math.PI * 2);
+      context.stroke();
       context.beginPath();
       context.arc(x, y, index < 2 ? 3.4 : 2.6, 0, Math.PI * 2);
       context.shadowBlur = 14;
