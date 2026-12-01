@@ -1822,3 +1822,23 @@ html, body { overflow-x: clip; }
 }
 @media (prefers-reduced-motion: reduce) { .world-track, .world-item { transition: none; } }
 .world-head, .world-desc { text-shadow: 0 2px 24px #0b0b0b, 0 0 8px #0b0b0b; }
+
+/* World globe, round 2: heading over the list on the right, clickable items */
+.world-head { left: 58%; right: var(--page-gutter); top: calc(var(--header-h) + clamp(20px, 4vh, 48px)); padding-left: 34px; }
+.world-title { max-width: none; font: 400 clamp(20px, 1.9vw, 30px)/1.25 var(--heading); letter-spacing: .04em; }
+.world-list { top: calc(var(--header-h) + 90px); }
+.world-link { display: grid; align-content: center; gap: 6px; height: 100%; color: inherit; text-decoration: none; }
+.world-item { pointer-events: none; }
+.world-item.is-on, .world-item.is-near { pointer-events: auto; }
+.world-arrow { position: absolute; right: -34px; top: 50%; width: 18px; height: 18px; margin-top: -9px; background: currentColor; opacity: 0; transform: translate(-6px, 6px); transition: opacity .35s ease, transform .35s ease;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7M8 7h9v9'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7M8 7h9v9'/%3E%3C/svg%3E") center / contain no-repeat; }
+.world-item { width: max-content; padding-right: 44px; }
+.world-link:hover .world-arrow, .world-link:focus-visible .world-arrow { opacity: 1; transform: none; color: var(--blue-soft); }
+.world-link:hover .world-type, .world-link:focus-visible .world-type { color: #fff; }
+.world-item:not(.is-on) .world-link:hover { opacity: 1; }
+.world-item:has(.world-link:hover) { opacity: 1; }
+@media (max-width: 900px) {
+  .world-head { left: 0; right: 0; padding-inline: var(--page-gutter); top: calc(var(--header-h) + 16px); }
+  .world-list { top: 52%; }
+}

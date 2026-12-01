@@ -47,9 +47,9 @@ function run() {
 
   function layout() {
     const compact = width < 900;
-    const radius = compact ? Math.min(width * 0.46, height * 0.3) : Math.min(width * 0.24, height * 0.4);
-    const cx = compact ? width * 0.5 : width * 0.39;
-    const cy = compact ? height * 0.36 : height * 0.55;
+    const radius = compact ? Math.min(width * 0.46, height * 0.3) : Math.min(width * 0.5, height * 0.95);
+    const cx = compact ? width * 0.5 : width * 0.24;
+    const cy = compact ? height * 0.36 : height * 0.8;
     return { radius, cx, cy };
   }
 
