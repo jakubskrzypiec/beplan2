@@ -1745,7 +1745,7 @@ html, body { overflow-x: clip; }
 }
 
 /* ---------- Offer: finale — globe, fly-in, pull-out into space, contact ---------- */
-.offer-space { position: relative; height: 240vh; height: 240svh; background: #000; }
+.offer-space { position: relative; height: 240vh; height: 240svh; background: #0b0b0b; }
 .space-stick { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
 .space-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .space-intro { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding-top: calc(var(--header-h) + clamp(20px, 6vh, 70px)); text-align: center; opacity: var(--intro, 1); transform: translateY(calc((1 - var(--intro, 1)) * -40px)); pointer-events: none; }
@@ -1779,3 +1779,9 @@ html, body { overflow-x: clip; }
 .has-rule-motion .offer-space .space-end .section-label::after { transform: scaleX(0); transition: transform 1.2s cubic-bezier(.2, .7, .2, 1) .25s; }
 .has-rule-motion .offer-space.is-end .space-end .section-label::after { transform: scaleX(1); }
 
+
+/* The flight hands over to the photo below without a seam */
+.offer-space + .graphite .contact-interlude::after {
+  background: linear-gradient(180deg, #0b0b0b 0%, #0b0b0bb3 22%, transparent 48%, transparent 66%, var(--surface)), radial-gradient(ellipse at center, #0b0b0b77, transparent 76%);
+}
+.offer-space + .graphite .contact-interlude { min-height: clamp(260px, 32vw, 480px); }

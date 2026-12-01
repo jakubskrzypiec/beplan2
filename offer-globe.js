@@ -98,99 +98,43 @@ function run() {
     const lat = 12 + pointer.y * 8 * hold;
     projection.scale(radius).translate([cx, cy]).rotate([-lon, -lat]);
 
+    // Background: the site's own black with a soft graphite light around the globe, no hard space-black.
     context.clearRect(0, 0, width, height);
-    context.fillStyle = '#000';
+    context.fillStyle = '#0b0b0b';
+    context.fillRect(0, 0, width, height);
+    const lightR = Math.max(width, height) * 0.75;
+    const light = context.createRadialGradient(cx, Math.min(cy, height * 0.75), 0, cx, Math.min(cy, height * 0.75), lightR);
+    light.addColorStop(0, '#171b21');
+    light.addColorStop(1, '#0b0b0b');
+    context.fillStyle = light;
     context.fillRect(0, 0, width, height);
 
+    // A few quiet stars, a little clearer as we pull away.
     const time = performance.now() / 1000;
     const mid = height / 2;
-    // How fast the reader is scrolling through the flight: drives the star streaks.
-    speed += (Math.min(Math.abs(p - lastP) * 60, 1) - speed) * 0.15;
-    lastP = p;
-
-    // Nebulae: soft clouds of colour that swell in the middle of the flight and drift past.
-    const haze = Math.sin(Math.PI * span(p, 0.12, 0.9));
-    if (haze > 0.01) {
-      const clouds = [
-        [0.22 - pullOut * 0.18, 0.28 + pullOut * 0.1, 0.55, '71,133,197'],
-        [0.82 + pullOut * 0.12, 0.7 - pullOut * 0.15, 0.5, '71,133,197'],
-        [0.6 - pullOut * 0.3, 0.12 + pullOut * 0.2, 0.35, '127,176,227'],
-      ];
-      for (const [fx, fy, size, rgb] of clouds) {
-        const r = Math.max(width, height) * size * (1.25 - pullOut * 0.45);
-        const g = context.createRadialGradient(width * fx, height * fy, 0, width * fx, height * fy, r);
-        g.addColorStop(0, `rgba(${rgb},${(0.16 * haze).toFixed(3)})`);
-        g.addColorStop(0.5, `rgba(${rgb},${(0.05 * haze).toFixed(3)})`);
-        g.addColorStop(1, `rgba(${rgb},0)`);
-        context.fillStyle = g;
-        context.fillRect(0, 0, width, height);
-      }
-    }
-
-    // Galactic band, tilted across the sky, appears once we are far away.
-    const galaxy = span(p, 0.42, 0.82);
-    if (galaxy > 0) {
-      const angle = -0.42;
-      const cos = Math.cos(angle);
-      const sin = Math.sin(angle);
-      const reach = Math.hypot(width, height) * 0.5;
-      context.fillStyle = '#dfe9ff';
-      for (const dot of band) {
-        const u = dot.along * reach;
-        const v = dot.spread * reach;
-        const x = cx + u * cos - v * sin;
-        const y = mid + u * sin + v * cos;
-        if (x < 0 || x > width || y < 0 || y > height) continue;
-        context.globalAlpha = dot.base * galaxy * 0.7;
-        context.fillRect(x, y, dot.size, dot.size);
-      }
-    }
-
-    // Stars: faint at first, brighter and drawn towards the centre as we pull away,
-    // streaking while the scroll is quick.
-    const starLight = mix(0.4, 1, pullOut);
-    const converge = 1 - pullOut * 0.35;
-    const streak = speed * Math.sin(Math.PI * pullOut) * 0.12;
+    const starLight = mix(0.12, 0.38, pullOut);
+    const converge = 1 - pullOut * 0.25;
     context.fillStyle = '#fff';
-    context.strokeStyle = '#fff';
-    for (const star of stars) {
-      const dx = star.x * width * 0.5 * converge;
-      const dy = star.y * height * 0.5 * converge;
-      const x = cx + dx;
-      const y = mid + dy;
+    for (const [i, star] of stars.entries()) {
+      if (i % 2) continue;
+      const x = cx + star.x * width * 0.5 * converge;
+      const y = mid + star.y * height * 0.5 * converge;
       if (x < -2 || x > width + 2 || y < -2 || y > height + 2) continue;
-      const twinkle = 0.65 + 0.35 * Math.sin(time * 1.3 + star.phase);
+      const twinkle = 0.75 + 0.25 * Math.sin(time * 1.1 + star.phase);
       context.globalAlpha = star.base * twinkle * starLight;
-      if (streak > 0.004) {
-        context.lineWidth = star.size;
-        context.beginPath();
-        context.moveTo(x, y);
-        context.lineTo(x + dx * streak, y + dy * streak);
-        context.stroke();
-      } else {
-        context.fillRect(x, y, star.size, star.size);
-      }
+      context.fillRect(x, y, Math.min(star.size, 1.2), Math.min(star.size, 1.2));
     }
     context.globalAlpha = 1;
 
     if (radius > 1.5) {
-      // Atmosphere glow
-      const glow = context.createRadialGradient(cx, cy, radius * 0.9, cx, cy, radius * 1.22);
-      glow.addColorStop(0, '#4785c540');
-      glow.addColorStop(1, '#4785c500');
-      context.fillStyle = glow;
-      context.beginPath();
-      context.arc(cx, cy, radius * 1.22, 0, Math.PI * 2);
-      context.fill();
-
       const shade = context.createRadialGradient(cx - radius * 0.25, cy - radius * 0.35, 0, cx, cy, radius);
-      shade.addColorStop(0, '#2a2a2a');
-      shade.addColorStop(1, '#0c0c0c');
+      shade.addColorStop(0, '#262a30');
+      shade.addColorStop(1, '#101214');
       context.beginPath();
       context.arc(cx, cy, radius, 0, Math.PI * 2);
       context.fillStyle = shade;
       context.fill();
-      context.strokeStyle = '#7fb0e366';
+      context.strokeStyle = '#ffffff2e';
       context.lineWidth = 1;
       context.stroke();
 
@@ -203,6 +147,15 @@ function run() {
         drawCities(radius, lon, lat, compact);
       }
     }
+
+    // Edges melt into the page black so the band meets the sections around it without a seam.
+    const edge = context.createLinearGradient(0, 0, 0, height);
+    edge.addColorStop(0, '#0b0b0b');
+    edge.addColorStop(0.14, '#0b0b0b00');
+    edge.addColorStop(0.8, '#0b0b0b00');
+    edge.addColorStop(1, '#0b0b0b');
+    context.fillStyle = edge;
+    context.fillRect(0, 0, width, height);
 
     // Overlay copy follows the same timeline.
     section.style.setProperty('--intro', (1 - span(p, 0.04, 0.2)).toFixed(3));
