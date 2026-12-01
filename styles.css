@@ -1842,3 +1842,8 @@ html, body { overflow-x: clip; }
   .world-head { left: 0; right: 0; padding-inline: var(--page-gutter); top: calc(var(--header-h) + 16px); }
   .world-list { top: 52%; }
 }
+
+/* BEPLAN360 logo: Spanish version on the Spanish site */
+.logo-es { display: none !important; }
+html[lang="es"] .logo-es { display: block !important; }
+html[lang="es"] .logo-en { display: none !important; }
