@@ -38,6 +38,7 @@ function run() {
     return { along, spread, size: 0.3 + random() * 0.9, base: 0.2 + random() * 0.6 };
   });
   let lastP = 0;
+  let globeFade = 1;
   let speed = 0;
 
   let width = 0;
@@ -126,7 +127,10 @@ function run() {
     }
     context.globalAlpha = 1;
 
-    if (radius > 1.5) {
+    // The globe fades away before the closing heading arrives, so nothing lingers behind it.
+    globeFade = 1 - smooth(span(p, 0.5, 0.66));
+    if (radius > 1.5 && globeFade > 0) {
+      context.globalAlpha = globeFade;
       // A soft blue atmosphere, much quieter than before
       const glow = context.createRadialGradient(cx, cy, radius * 0.94, cx, cy, radius * 1.14);
       glow.addColorStop(0, '#4785c522');
@@ -144,6 +148,7 @@ function run() {
       context.fillStyle = shade;
       context.fill();
       context.strokeStyle = '#7fb0e340';
+      context.globalAlpha = globeFade;
       context.lineWidth = 1;
       context.stroke();
 
@@ -157,6 +162,7 @@ function run() {
       }
     }
 
+    context.globalAlpha = 1;
     // Edges melt into the page black so the band meets the sections around it without a seam.
     const edge = context.createLinearGradient(0, 0, 0, height);
     edge.addColorStop(0, '#0b0b0b');
@@ -178,7 +184,7 @@ function run() {
     const size = clamp(radius / 30, compact ? 11 : 12, compact ? 16 : 20);
     context.font = `500 ${size}px "Rethink Sans", Arial, sans-serif`;
     context.textBaseline = 'middle';
-    const fade = clamp((radius - 20) / 60);
+    const fade = clamp((radius - 20) / 60) * globeFade;
     for (const [index, city] of cities.entries()) {
       if (geoDistance(city.at, [lon, lat]) > Math.PI * 0.48) continue;
       const [x, y] = projection(city.at);
