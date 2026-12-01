@@ -131,34 +131,16 @@
   const mapButton = (cls) => `<button class="${cls} map-open" type="button" aria-haspopup="dialog" aria-controls="pmap"><span data-i18n="work.map">Projects map</span><span class="map-icon" aria-hidden="true"></span></button>`;
   document.querySelector('.sector-count').insertAdjacentHTML('afterend', mapButton('intro-map'));
 
-  // Frames alternate between one project on the whole screen and two or three side by side.
-  const pattern = [1, 2, 1, 3];
-  const groups = [];
-  for (let i = 0, step = 0; i < list.length; step++) {
-    let size = pattern[step % pattern.length];
-    if (list.length - i - size === 1 && size > 1) size -= 1; // never leave a lone last project after a split
-    groups.push(list.slice(i, i + size));
-    i += size;
-  }
-  let n = 0;
-  frames.innerHTML = groups.map((group, gi) => `
-      <section class="frame frame--${group.length}">
-        <div class="frame-inner">
-${group.map((p) => { n += 1; return `          <a class="panel" href="${projectUrl(p.slug)}">
-            <span class="panel-media"><img src="${p.image}" alt="" ${gi < 2 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></span>
-            <span class="panel-no">${pad(n)} / ${pad(list.length)}</span>
-            <span class="panel-meta">
-              <span class="panel-name">${p.name}</span>
-              <span class="panel-tags">${placeTag(p)}${areaTag(p)}</span>
-            </span>
-          </a>`; }).join('\n')}
-        </div>
-        <div class="frame-tools">
-          <button class="frame-top to-top" type="button"><span data-i18n="footer.top">Back to top</span><span class="top-icon" aria-hidden="true"></span></button>
-          ${mapButton('frame-map')}
-        </div>
-      </section>
-      <div class="frame-hold" aria-hidden="true"></div>`).join('');
+  // Projects in rows of three, like the selected projects on the home page.
+  frames.className = 'wk-grid';
+  frames.innerHTML = list.map((p, i) => `
+      <a class="wk" href="${projectUrl(p.slug)}">
+        <img class="wk-photo" src="${p.image}" alt="" ${i < 6 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">
+        <span class="wk-no">${pad(i + 1)}</span>
+        <span class="wk-meta">${placeTag(p)}${areaTag(p)}</span>
+        <span class="wk-name">${p.name}</span>
+        <span class="wk-arrow" aria-hidden="true"></span>
+      </a>`).join('');
 
   const more = document.getElementById('more-links');
   more.innerHTML = Object.keys(sectors).filter((k) => k !== sector).map((k) => `<a class="more-link" href="sector.html?s=${k}"><span data-i18n="sector.${k}.title">${sectors[k].title}</span><b>${projects.filter((p) => p.sector === k).length}</b><span class="more-arrow" aria-hidden="true"></span></a>`).join('');
@@ -211,21 +193,4 @@ ${list.map((p, i) => `        <a class="pmap-item" href="${projectUrl(p.slug)}">
     if (event.key === 'Escape' && !pmap.hidden) closeMap();
   });
 
-  /* ---- Motion: frames arrive whole; the previous one shrinks and fades underneath ---- */
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  window.addEventListener('DOMContentLoaded', () => {
-    if (reduce || !window.gsap || !window.ScrollTrigger) return;
-    const { gsap, ScrollTrigger } = window;
-    gsap.registerPlugin(ScrollTrigger);
-    document.documentElement.classList.add('has-frame-motion');
-    const all = gsap.utils.toArray('.frame');
-    all.forEach((frame, i) => {
-      const next = all[i + 1] || document.querySelector('.sector-more');
-      gsap.to(frame.querySelector('.frame-inner'), {
-        scale: 0.92, opacity: 0.35, ease: 'none', force3D: true,
-        scrollTrigger: { trigger: next, start: 'top bottom', end: 'top top', scrub: true },
-      });
-    });
-    window.addEventListener('load', () => ScrollTrigger.refresh());
-  });
 })();

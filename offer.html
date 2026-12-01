@@ -7,11 +7,11 @@
   <meta name="description" content="BEPLAN Design + Build services: architecture and interior design, design and build, general contracting and project management.">
   <title>Services — BEPLAN Design + Build</title>
   <link rel="preload" href="assets/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=36">
-  <link rel="stylesheet" href="work.css?v=16">
-  <script type="module" src="offer-globe.js?v=7"></script>
-  <script src="offer.js?v=9" defer></script>
-  <script src="main.js?v=23" defer></script>
+  <link rel="stylesheet" href="styles.css?v=38">
+  <link rel="stylesheet" href="work.css?v=17">
+  <script type="module" src="globe.js?v=14"></script>
+  <script src="offer.js?v=10" defer></script>
+  <script src="main.js?v=24" defer></script>
 </head>
 <body class="work-page">
   <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
@@ -52,7 +52,6 @@
         </div>
         <div class="svc-grid svc-grid--2">
           <article class="svc">
-            <span class="svc-frame" aria-hidden="true"></span>
             <div class="svc-top"><span class="svc-no">01</span><span class="svc-kind" data-i18n="of.svc.design">Design</span></div>
             <div class="svc-body">
               <h3 data-i18n="service.1.title">Architecture &amp; Interior Design</h3>
@@ -60,7 +59,6 @@
             </div>
           </article>
           <article class="svc">
-            <span class="svc-frame" aria-hidden="true"></span>
             <div class="svc-top"><span class="svc-no">02</span><span class="svc-kind" data-i18n="of.svc.both">Design + Build</span></div>
             <div class="svc-body">
               <h3 data-i18n="service.2.title">Design &amp; Build</h3>
@@ -68,7 +66,6 @@
             </div>
           </article>
           <article class="svc">
-            <span class="svc-frame" aria-hidden="true"></span>
             <div class="svc-top"><span class="svc-no">03</span><span class="svc-kind" data-i18n="of.svc.build">Build</span></div>
             <div class="svc-body">
               <h3 data-i18n="service.3.title">General Contracting</h3>
@@ -76,7 +73,6 @@
             </div>
           </article>
           <article class="svc">
-            <span class="svc-frame" aria-hidden="true"></span>
             <div class="svc-top"><span class="svc-no">04</span><span class="svc-kind" data-i18n="of.svc.manage">Manage</span></div>
             <div class="svc-body">
               <h3 data-i18n="service.4.title">Project Management</h3>
@@ -165,37 +161,45 @@
       </div>
     </section>
 
-    <section class="offer-space" aria-labelledby="space-title">
-      <div class="space-stick">
-        <canvas class="space-canvas" aria-hidden="true"></canvas>
-        <ul class="space-cities" hidden>
-          <li data-at="21.01,52.23" data-side="r" data-i18n="city.warsaw">Warsaw</li>
-          <li data-at="55.27,25.20" data-side="l" data-i18n="city.dubai">Dubai</li>
-          <li data-at="28.05,-26.20" data-side="r">Johannesburg</li>
-          <li data-at="2.35,48.86" data-side="l" data-i18n="city.paris">Paris</li>
-          <li data-at="2.17,41.39" data-side="r">Barcelona</li>
-          <li data-at="-9.14,38.72" data-side="l" data-i18n="city.lisbon">Lisbon</li>
-          <li data-at="14.51,46.06" data-side="r" data-i18n="city.ljubljana">Ljubljana</li>
-          <li data-at="-3.70,40.42" data-side="-" data-i18n="city.madrid">Madrid</li>
-          <li data-at="-0.38,39.47" data-side="-" data-i18n="city.valencia">Valencia</li>
-          <li data-at="19.94,50.06" data-side="l">Kraków</li>
-          <li data-at="18.65,54.35" data-side="l">Gdańsk</li>
-        </ul>
-        <div class="space-intro wrap">
-          <p class="section-label" data-i18n="of.sp.label">Worldwide</p>
-          <h2 class="statement" id="space-title"><span class="space-big">64</span> <span data-i18n="of.sp.title">projects for clients<br>in 7 countries.</span></h2>
+    <div class="graphite offer-globe-band">
+    <section class="international" id="international" aria-labelledby="international-title">
+      <div class="map" aria-hidden="true"><canvas id="project-globe"></canvas></div>
+      <div class="wrap international-content" data-reveal>
+        <p class="section-label" data-i18n="intl.label">International experience</p>
+        <h2 class="statement" id="international-title" data-i18n="intl.title">One partner.<br>Multiple markets.</h2>
+        <p class="section-description" data-i18n="intl.text">One vision. Multiple markets. Consistent quality. We bring the same design and construction team to projects across Poland, Europe, the Middle East and Africa.</p>
+        <div class="map-actions">
+          <details class="locations">
+            <summary><span data-i18n="intl.explore">Explore project cities</span> <span class="arrow" aria-hidden="true"></span></summary>
+            <ul class="project-cities">
+              <li><a href="project.html?p=glovo-headquarters-warsaw" data-coordinates="21.01,52.23" data-i18n="city.warsaw">Warsaw</a></li>
+              <li><a href="project.html?p=carl-zeiss-offices-dubai-uae" data-coordinates="55.27,25.20" data-i18n="city.dubai">Dubai</a></li>
+              <li><a href="project.html?p=carl-zeiss-academy-africa-johannesburg-south-africa" data-coordinates="28.05,-26.20">Johannesburg</a></li>
+              <li><a href="project.html?p=carl-zeiss-headquarters" data-coordinates="2.35,48.86" data-i18n="city.paris">Paris</a></li>
+              <li><a href="project.html?p=bd-promotors-offices-barcelona" data-coordinates="2.17,41.39">Barcelona</a></li>
+              <li><a href="project.html?p=carl-zeiss-headquarters-lisbon" data-coordinates="-9.14,38.72" data-i18n="city.lisbon">Lisbon</a></li>
+              <li><a href="project.html?p=transporeon-poland" data-coordinates="19.94,50.06">Kraków</a></li>
+              <li><a href="project.html?p=carl-zeiss-center-lljubljana-slovenia" data-coordinates="14.51,46.06" data-i18n="city.ljubljana">Ljubljana</a></li>
+              <li><a href="project.html?p=iwg-coworking" data-coordinates="-0.38,39.47" data-i18n="city.valencia">Valencia</a></li>
+              <li><a href="project.html?p=restaurant-el-madrono-terminal-4-madrid" data-coordinates="-3.70,40.42" data-i18n="city.madrid">Madrid</a></li>
+              <li><a href="project.html?p=house-c" data-coordinates="-4.42,36.72" data-i18n="city.malaga">Málaga</a></li>
+              <li><a href="project.html?p=pzu" data-coordinates="17.04,51.11">Wrocław</a></li>
+              <li><a href="project.html?p=carl-zeiss" data-coordinates="16.93,52.41">Poznań</a></li>
+              <li><a href="project.html?p=pbt" data-coordinates="19.46,51.77">Łódź</a></li>
+              <li><a href="project.html?p=mbank-lb" data-coordinates="18.65,54.35">Gdańsk</a></li>
+              <li><a href="project.html?p=mbank-lb" data-coordinates="14.55,53.43">Szczecin</a></li>
+              <li><a href="project.html?p=mbank-lb" data-coordinates="18.53,54.52">Gdynia</a></li>
+              <li><a href="project.html?p=kolorowe-osiedle" data-coordinates="15.24,52.73">Gorzów Wielkopolski</a></li>
+              <li><a href="project.html?p=hoegl-shoe-fashion" data-coordinates="21.03,52.08">Piaseczno</a></li>
+              <li><a href="project.html?p=residence-konstancin-jeziorna-poland" data-coordinates="21.12,52.09">Konstancin-Jeziorna</a></li>
+            </ul>
+          </details>
+          <button class="globe-toggle" type="button" hidden><span class="when-running" data-i18n="intl.pause">Pause globe</span><span class="when-paused" data-i18n="intl.play">Play globe</span></button>
         </div>
-        <div class="space-end wrap">
-          <p class="section-label" data-i18n="of.cta.label">Let’s talk</p>
-          <p class="statement" data-i18n="of.end.title">Your next space<br>starts here.</p>
-          <div class="space-actions">
-            <a class="button button-light" href="contact.html" data-i18n="of.end.button">Contact us</a>
-            <a class="cta-mail" href="mailto:i.molnar@beplan.pl">i.molnar@beplan.pl</a>
-          </div>
-        </div>
-        <p class="space-scroll" aria-hidden="true"><span data-i18n="of.sp.scroll">Scroll</span><i></i></p>
       </div>
     </section>
+
+    </div>
   </main>
 
   <footer class="site-footer">

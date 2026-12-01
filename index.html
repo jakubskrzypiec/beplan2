@@ -8,9 +8,9 @@
   <title>BEPLAN — Design + Build</title>
   <link rel="preload" href="assets/rethink-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=36">
-  <script src="main.js?v=23" defer></script>
-  <script type="module" src="globe.js?v=14"></script>
+  <link rel="stylesheet" href="styles.css?v=38">
+  <script src="main.js?v=24" defer></script>
+  <script type="module" src="offer-globe.js?v=8"></script>
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
@@ -130,7 +130,7 @@
         <p class="section-description" data-i18n="expertise.text">We design, manage and deliver exceptional spaces, combining architectural creativity, technical expertise and construction excellence from the first concept to final handover.</p>
       </div>
       <div class="service-list">
-        <details name="expertise" open>
+        <details name="expertise">
           <summary><span class="service-title" data-i18n="service.1.title">Architecture &amp; Interior Design</span><span class="toggle-icon" aria-hidden="true"></span></summary>
           <p data-i18n="service.1.text">We create inspiring, functional and distinctive spaces tailored to each client’s identity and business needs. From workplace strategy and space planning to concept development, detailed design and technical documentation, we transform ideas into practical, buildable solutions.</p>
         </details>
@@ -157,78 +157,76 @@
         </div>
         <p class="section-description" data-i18n="sectors.text">From dynamic workplaces to distinctive homes and commercial environments, we create spaces that combine design excellence, functionality and lasting value.</p>
       </div>
-      <div class="sector-grid">
-        <a class="sector" href="sector.html?s=offices" data-reveal>
-          <img class="sector-photo" src="assets/sectors/offices.webp" alt="" width="1200" height="800" loading="lazy" decoding="async">
-          <h3 data-i18n="sector.offices.title">Offices &amp; Workplaces</h3>
-          <p data-i18n="sector.offices.text">We design and deliver innovative workplaces that enhance collaboration, productivity and employee well-being. From corporate headquarters and flexible offices to complete workplace transformations, we create environments that reflect each organization’s identity and evolving business needs.</p>
+      <nav class="hub-branches" aria-label="Sectors">
+        <a class="branch" href="sector.html?s=offices" data-reveal>
+          <img class="branch-photo" src="assets/sectors/offices.webp" alt="" width="1200" height="800" decoding="async">
+          <span class="branch-index">01</span>
+          <span class="branch-body">
+            <span class="branch-title" data-i18n="sector.offices.title">Offices &amp; Workplaces</span>
+            <span class="branch-text" data-i18n="work.offices.short">We design and deliver innovative workplaces that enhance collaboration, productivity and employee well-being.</span>
+            <span class="branch-count"><b>38</b> <span data-i18n="work.count">projects</span></span>
+          </span>
+          <span class="branch-arrow" aria-hidden="true"></span>
         </a>
-        <a class="sector" href="sector.html?s=residential" data-reveal>
-          <img class="sector-photo" src="assets/sectors/residential.webp" alt="" width="1200" height="800" loading="lazy" decoding="async">
-          <h3 data-i18n="sector.residential.title">Residential</h3>
-          <p data-i18n="sector.residential.text">We create distinctive residential spaces that combine contemporary design, comfort and individuality. From luxury apartments and private residences to complete renovations, we deliver thoughtfully designed interiors where aesthetics, functionality and craftsmanship come together.</p>
+        <a class="branch" href="sector.html?s=residential" data-reveal>
+          <img class="branch-photo" src="assets/sectors/residential.webp" alt="" width="1200" height="800" decoding="async">
+          <span class="branch-index">02</span>
+          <span class="branch-body">
+            <span class="branch-title" data-i18n="sector.residential.title">Residential</span>
+            <span class="branch-text" data-i18n="work.residential.short">Distinctive residential spaces that combine contemporary design, comfort and individuality.</span>
+            <span class="branch-count"><b>10</b> <span data-i18n="work.count">projects</span></span>
+          </span>
+          <span class="branch-arrow" aria-hidden="true"></span>
         </a>
-        <a class="sector" href="sector.html?s=retail" data-reveal>
-          <img class="sector-photo" src="assets/sectors/retail.webp" alt="" width="1200" height="800" loading="lazy" decoding="async">
-          <h3 data-i18n="sector.retail.title">Retail &amp; Commercial</h3>
-          <p data-i18n="sector.retail.text">We design and build engaging commercial environments that strengthen brand identity and enhance customer experience. From retail stores and showrooms to hospitality and leisure spaces, we combine creative design with technical expertise to deliver functional, memorable destinations.</p>
+        <a class="branch" href="sector.html?s=retail" data-reveal>
+          <img class="branch-photo" src="assets/sectors/retail.webp" alt="" width="1200" height="800" decoding="async">
+          <span class="branch-index">03</span>
+          <span class="branch-body">
+            <span class="branch-title" data-i18n="sector.retail.title">Retail &amp; Commercial</span>
+            <span class="branch-text" data-i18n="work.retail.short">Engaging commercial environments that strengthen brand identity and enhance customer experience.</span>
+            <span class="branch-count"><b>16</b> <span data-i18n="work.count">projects</span></span>
+          </span>
+          <span class="branch-arrow" aria-hidden="true"></span>
         </a>
-      </div>
+      </nav>
     </section>
 
     </div>
 
-    <div class="graphite">
-    <section class="international" id="international" aria-labelledby="international-title">
-      <div class="map" aria-hidden="true"><canvas id="project-globe"></canvas></div>
-      <div class="wrap international-content" data-reveal>
-        <p class="section-label" data-i18n="intl.label">International experience</p>
-        <h2 class="statement" id="international-title" data-i18n="intl.title">One partner.<br>Multiple markets.</h2>
-        <p class="section-description" data-i18n="intl.text">One vision. Multiple markets. Consistent quality. We bring the same design and construction team to projects across Poland, Europe, the Middle East and Africa.</p>
-        <div class="map-actions">
-          <details class="locations">
-            <summary><span data-i18n="intl.explore">Explore project cities</span> <span class="arrow" aria-hidden="true"></span></summary>
-            <ul class="project-cities">
-              <li><a href="project.html?p=glovo-headquarters-warsaw" data-coordinates="21.01,52.23" data-i18n="city.warsaw">Warsaw</a></li>
-              <li><a href="project.html?p=carl-zeiss-offices-dubai-uae" data-coordinates="55.27,25.20" data-i18n="city.dubai">Dubai</a></li>
-              <li><a href="project.html?p=carl-zeiss-academy-africa-johannesburg-south-africa" data-coordinates="28.05,-26.20">Johannesburg</a></li>
-              <li><a href="project.html?p=carl-zeiss-headquarters" data-coordinates="2.35,48.86" data-i18n="city.paris">Paris</a></li>
-              <li><a href="project.html?p=bd-promotors-offices-barcelona" data-coordinates="2.17,41.39">Barcelona</a></li>
-              <li><a href="project.html?p=carl-zeiss-headquarters-lisbon" data-coordinates="-9.14,38.72" data-i18n="city.lisbon">Lisbon</a></li>
-              <li><a href="project.html?p=transporeon-poland" data-coordinates="19.94,50.06">Kraków</a></li>
-              <li><a href="project.html?p=carl-zeiss-center-lljubljana-slovenia" data-coordinates="14.51,46.06" data-i18n="city.ljubljana">Ljubljana</a></li>
-              <li><a href="project.html?p=iwg-coworking" data-coordinates="-0.38,39.47" data-i18n="city.valencia">Valencia</a></li>
-              <li><a href="project.html?p=restaurant-el-madrono-terminal-4-madrid" data-coordinates="-3.70,40.42" data-i18n="city.madrid">Madrid</a></li>
-              <li><a href="project.html?p=house-c" data-coordinates="-4.42,36.72" data-i18n="city.malaga">Málaga</a></li>
-              <li><a href="project.html?p=pzu" data-coordinates="17.04,51.11">Wrocław</a></li>
-              <li><a href="project.html?p=carl-zeiss" data-coordinates="16.93,52.41">Poznań</a></li>
-              <li><a href="project.html?p=pbt" data-coordinates="19.46,51.77">Łódź</a></li>
-              <li><a href="project.html?p=mbank-lb" data-coordinates="18.65,54.35">Gdańsk</a></li>
-              <li><a href="project.html?p=mbank-lb" data-coordinates="14.55,53.43">Szczecin</a></li>
-              <li><a href="project.html?p=mbank-lb" data-coordinates="18.53,54.52">Gdynia</a></li>
-              <li><a href="project.html?p=kolorowe-osiedle" data-coordinates="15.24,52.73">Gorzów Wielkopolski</a></li>
-              <li><a href="project.html?p=hoegl-shoe-fashion" data-coordinates="21.03,52.08">Piaseczno</a></li>
-              <li><a href="project.html?p=residence-konstancin-jeziorna-poland" data-coordinates="21.12,52.09">Konstancin-Jeziorna</a></li>
-            </ul>
-          </details>
-          <button class="globe-toggle" type="button" hidden><span class="when-running" data-i18n="intl.pause">Pause globe</span><span class="when-paused" data-i18n="intl.play">Play globe</span></button>
+    <section class="offer-space" aria-labelledby="space-title">
+      <div class="space-stick">
+        <canvas class="space-canvas" aria-hidden="true"></canvas>
+        <ul class="space-cities" hidden>
+          <li data-at="21.01,52.23" data-side="r" data-i18n="city.warsaw">Warsaw</li>
+          <li data-at="55.27,25.20" data-side="l" data-i18n="city.dubai">Dubai</li>
+          <li data-at="28.05,-26.20" data-side="r">Johannesburg</li>
+          <li data-at="2.35,48.86" data-side="l" data-i18n="city.paris">Paris</li>
+          <li data-at="2.17,41.39" data-side="r">Barcelona</li>
+          <li data-at="-9.14,38.72" data-side="l" data-i18n="city.lisbon">Lisbon</li>
+          <li data-at="14.51,46.06" data-side="r" data-i18n="city.ljubljana">Ljubljana</li>
+          <li data-at="-3.70,40.42" data-side="-" data-i18n="city.madrid">Madrid</li>
+          <li data-at="-0.38,39.47" data-side="-" data-i18n="city.valencia">Valencia</li>
+          <li data-at="19.94,50.06" data-side="l">Kraków</li>
+          <li data-at="18.65,54.35" data-side="l">Gdańsk</li>
+        </ul>
+        <div class="space-intro wrap">
+          <p class="section-label" data-i18n="of.sp.label">Worldwide</p>
+          <h2 class="statement" id="space-title"><span class="space-big">64</span> <span data-i18n="of.sp.title">projects for clients<br>in 7 countries.</span></h2>
         </div>
+        <div class="space-end wrap">
+          <p class="section-label" data-i18n="of.cta.label">Let’s talk</p>
+          <p class="statement" data-i18n="of.end.title">Your next space<br>starts here.</p>
+          <div class="space-actions">
+            <a class="button button-light" href="#contact-form" data-i18n="of.end.button">Contact us</a>
+            <a class="cta-mail" href="mailto:i.molnar@beplan.pl">i.molnar@beplan.pl</a>
+          </div>
+        </div>
+        <p class="space-scroll" aria-hidden="true"><span data-i18n="of.sp.scroll">Scroll</span><i></i></p>
       </div>
     </section>
 
+    <div class="graphite">
     <section class="contact" id="contact" aria-labelledby="contact-title">
-      <div class="wrap contact-inner" data-reveal>
-        <div>
-          <p class="section-label" data-i18n="contact.label">Get in touch</p>
-          <h2 class="statement" id="contact-title" data-i18n="contact.title">Let’s build<br>something great.</h2>
-          <p class="section-description" data-i18n="contact.text">Tell us what you’re planning. We’ll talk through your space, timeline and next steps.</p>
-        </div>
-        <div class="contact-action">
-          <p data-i18n="contact.offices">Warsaw · Valencia</p>
-          <a class="button" href="#contact-form" data-i18n="contact.cta">Start a conversation</a>
-        </div>
-      </div>
-
       <div class="contact-interlude">
         <img src="assets/contact-interlude.webp" alt="" width="1920" height="640" fetchpriority="low" decoding="async">
         <div class="wrap interlude-content">
