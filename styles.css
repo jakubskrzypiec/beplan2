@@ -1862,15 +1862,3 @@ html[lang="es"] .logo-en { display: none !important; }
 .reel-no { min-width: 22px; }
 @media (max-width: 760px) { .hero-reel { left: var(--page-gutter); right: auto; gap: 16px; } .reel-name { display: none; } }
 @media (prefers-reduced-motion: reduce) { .hero-reel { display: none; } }
-
-/* BEPLAN360 logo built from the vector mark and live text, so the small line stays sharp and readable */
-.brand-logo, .footer-logo { display: inline-flex !important; align-items: center; gap: .55em; color: #fff; text-decoration: none; line-height: 1; }
-.brand-logo { font-size: calc(var(--header-h) * .34); }
-.footer-logo { font-size: clamp(22px, 1.9vw, 30px); }
-.brand-logo .brand-mark, .footer-logo .brand-mark { display: block; width: auto !important; height: 2.15em !important; max-width: none !important; }
-.brand-word { display: grid; gap: .22em; }
-.brand-name { font: 400 1em/1 var(--heading); letter-spacing: .02em; }
-.brand-name b { font-weight: 300; color: #b9b9b9; letter-spacing: 0; }
-.brand-tag { font: 500 .42em/1 var(--heading); letter-spacing: .34em; color: #d6d6d6; white-space: nowrap; }
-html[lang="es"] .brand-tag { letter-spacing: .14em; }
-@media (max-width: 560px) { .brand-logo { font-size: 18px; } }
