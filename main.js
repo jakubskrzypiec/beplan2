@@ -425,11 +425,49 @@ if ('IntersectionObserver' in window && !reducedMotion.matches) {
   document.querySelectorAll('[data-reveal], .service-list details').forEach((element) => reveal.observe(element));
 }
 
-const heroVideo = document.querySelector('.hero-loop');
-if (heroVideo && !reducedMotion.matches && !navigator.connection?.saveData) {
-  heroVideo.src = window.matchMedia('(max-width: 760px)').matches ? heroVideo.dataset.mobileSrc : heroVideo.dataset.src;
-  heroVideo.addEventListener('playing', () => heroVideo.classList.add('is-playing'), { once: true });
-  heroVideo.play().catch(() => {});
+// Hero: the project films play one after another with a soft cross-fade; the numbers pick a film.
+const heroVideos = [...document.querySelectorAll('.hero-loop')];
+const heroReel = document.querySelector('.hero-reel');
+if (heroVideos.length && heroReel && !reducedMotion.matches && !navigator.connection?.saveData) {
+  const mobile = window.matchMedia('(max-width: 760px)').matches;
+  const buttons = [...heroReel.querySelectorAll('button')];
+  let current = -1;
+  let front = 0;
+  heroReel.hidden = false;
+  function playFilm(index) {
+    index = (index + buttons.length) % buttons.length;
+    if (index === current) return;
+    current = index;
+    const button = buttons[index];
+    const incoming = heroVideos[front];
+    const outgoing = heroVideos[1 - front];
+    front = 1 - front;
+    buttons.forEach((b, i) => {
+      b.classList.toggle('is-active', i === index);
+      if (i === index) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+      b.style.setProperty('--p', 0);
+    });
+    incoming.src = mobile ? button.dataset.mobileSrc : button.dataset.src;
+    incoming.currentTime = 0;
+    incoming.addEventListener('playing', () => {
+      incoming.classList.add('is-playing');
+      incoming.style.zIndex = 2;
+      outgoing.style.zIndex = 1;
+      outgoing.classList.remove('is-playing');
+      setTimeout(() => { if (!outgoing.classList.contains('is-playing')) outgoing.pause(); }, 900);
+    }, { once: true });
+    incoming.play().catch(() => {});
+  }
+  heroVideos.forEach((video) => {
+    video.addEventListener('timeupdate', () => {
+      if (video !== heroVideos[1 - front] || !video.duration) return;
+      buttons[current]?.style.setProperty('--p', (video.currentTime / video.duration).toFixed(3));
+      if (video.duration - video.currentTime < 0.6) playFilm(current + 1);
+    });
+    video.addEventListener('ended', () => { if (video === heroVideos[1 - front]) playFilm(current + 1); });
+  });
+  buttons.forEach((button, i) => button.addEventListener('click', () => playFilm(i)));
+  playFilm(0);
 }
 
 // Header: transparent over the hero, hides while scrolling down, comes back on the way up.

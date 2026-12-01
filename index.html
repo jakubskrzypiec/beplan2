@@ -8,8 +8,8 @@
   <title>BEPLAN — Design + Build</title>
   <link rel="preload" href="assets/rethink-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=42">
-  <script src="main.js?v=26" defer></script>
+  <link rel="stylesheet" href="styles.css?v=43">
+  <script src="main.js?v=27" defer></script>
   <script type="module" src="world-globe.js?v=3"></script>
 </head>
 <body>
@@ -44,8 +44,17 @@
             <source media="(max-width: 760px)" srcset="assets/hero-mobile.webp?v=5">
             <img src="assets/hero.webp?v=5" alt="" width="1920" height="1080" fetchpriority="high">
           </picture>
-          <video class="hero-loop" muted loop playsinline preload="none" poster="assets/hero.webp?v=5" data-src="assets/hero-loop.mp4" data-mobile-src="assets/hero-loop-mobile.mp4"></video>
+          <video class="hero-loop" muted playsinline preload="none" poster="assets/hero.webp?v=5"></video>
+          <video class="hero-loop" muted playsinline preload="none"></video>
         </div>
+        <nav class="hero-reel" aria-label="Films" hidden>
+          <button type="button" data-src="assets/hero-loop.mp4" data-mobile-src="assets/hero-loop-mobile.mp4" aria-label="Transporeon"><span class="reel-no">01</span><span class="reel-name">Transporeon</span><i></i></button>
+          <button type="button" data-src="assets/hero-glovo.mp4" data-mobile-src="assets/hero-glovo-mobile.mp4" aria-label="Glovo"><span class="reel-no">02</span><span class="reel-name">Glovo</span><i></i></button>
+          <button type="button" data-src="assets/hero-zeiss-dubai.mp4" data-mobile-src="assets/hero-zeiss-dubai-mobile.mp4" aria-label="Carl Zeiss Dubai"><span class="reel-no">03</span><span class="reel-name">Carl Zeiss Dubai</span><i></i></button>
+          <button type="button" data-src="assets/hero-groupon.mp4" data-mobile-src="assets/hero-groupon-mobile.mp4" aria-label="Groupon"><span class="reel-no">04</span><span class="reel-name">Groupon</span><i></i></button>
+          <button type="button" data-src="assets/hero-zeiss-poznan.mp4" data-mobile-src="assets/hero-zeiss-poznan-mobile.mp4" aria-label="Carl Zeiss Poznań"><span class="reel-no">05</span><span class="reel-name">Carl Zeiss Poznań</span><i></i></button>
+          <button type="button" data-src="assets/hero-glovo-cafe.mp4" data-mobile-src="assets/hero-glovo-cafe-mobile.mp4" aria-label="Glovo"><span class="reel-no">06</span><span class="reel-name">Glovo</span><i></i></button>
+        </nav>
         <div class="wrap hero-content">
           <h1 class="statement" id="hero-title" data-i18n="hero.title">We design.<br>We build.<br>We deliver.</h1>
           <div class="hero-actions">

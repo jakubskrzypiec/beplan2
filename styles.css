@@ -1847,3 +1847,18 @@ html, body { overflow-x: clip; }
 .logo-es { display: none !important; }
 html[lang="es"] .logo-es { display: block !important; }
 html[lang="es"] .logo-en { display: none !important; }
+
+/* Hero film picker: numbers bottom right, a thin blue line shows the playing film's progress */
+.hero-loop:not(.is-playing) { z-index: 1; }
+.hero-reel { position: absolute; z-index: 3; right: max(var(--page-gutter), calc((100% - 1560px) / 2)); bottom: clamp(24px, 4vh, 44px); display: flex; gap: clamp(14px, 1.6vw, 26px); }
+.hero-reel[hidden] { display: none; }
+.hero-reel button { position: relative; display: grid; justify-items: start; gap: 6px; padding: 6px 0 10px; border: 0; background: none; color: #ffffff8c; font: 500 12px/1 var(--heading); letter-spacing: .14em; cursor: pointer; transition: color .3s ease; text-shadow: 0 1px 10px #0009; }
+.hero-reel button:hover, .hero-reel button.is-active { color: #fff; }
+.hero-reel i { position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: #ffffff40; }
+.hero-reel i::after { content: ""; position: absolute; inset: 0; background: var(--blue); transform: scaleX(var(--p, 0)); transform-origin: left; }
+.hero-reel button:not(.is-active) i::after { transform: scaleX(0); }
+.reel-name { position: absolute; bottom: calc(100% + 6px); right: 0; white-space: nowrap; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; opacity: 0; transform: translateY(4px); transition: opacity .3s ease, transform .3s ease; pointer-events: none; }
+.hero-reel button:hover .reel-name, .hero-reel button:focus-visible .reel-name { opacity: 1; transform: none; }
+.reel-no { min-width: 22px; }
+@media (max-width: 760px) { .hero-reel { left: var(--page-gutter); right: auto; gap: 16px; } .reel-name { display: none; } }
+@media (prefers-reduced-motion: reduce) { .hero-reel { display: none; } }
