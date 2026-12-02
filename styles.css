@@ -1862,3 +1862,7 @@ html[lang="es"] .logo-en { display: none !important; }
 .reel-no { min-width: 22px; }
 @media (max-width: 760px) { .hero-reel { left: var(--page-gutter); right: auto; gap: 16px; } .reel-name { display: none; } }
 @media (prefers-reduced-motion: reduce) { .hero-reel { display: none; } }
+
+/* BEPLAN360 logo a touch larger in the header so the tagline reads */
+.brand-logo img { height: calc(var(--header-h) * .86) !important; }
+@media (max-width: 560px) { .brand-logo img { height: 46px !important; } }
