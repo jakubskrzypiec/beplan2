@@ -109,11 +109,21 @@ window.BEPLAN_DETAILS = {
   "photos": 10
  },
  "carl-zeiss-ankara-turkey": {
-  "blocks": [],
+  "blocks": [
+   {
+    "type": "p",
+    "text": "New Carl Zeiss offices in Ankara, built to ZEISS global standards. A bright reception, a technical demonstration area, meeting rooms and a comfortable client lounge make a clean, efficient workplace."
+   }
+  ],
   "photos": 10
  },
  "carl-zeiss-belgrade-serbia": {
-  "blocks": [],
+  "blocks": [
+   {
+    "type": "p",
+    "text": "A new Carl Zeiss facility in Belgrade combining offices with a technical service area. Wood slats, greenery and branded screens give the workspaces a warm, contemporary ZEISS identity."
+   }
+  ],
   "photos": 11
  },
  "unicredit-main-headquarters": {
@@ -234,7 +244,12 @@ window.BEPLAN_DETAILS = {
   "photos": 18
  },
  "mckinsey-offices-barcelona": {
-  "blocks": [],
+  "blocks": [
+   {
+    "type": "p",
+    "text": "Offices for McKinsey & Company in Barcelona. A curved wooden reception, glass partitions, focus rooms and warm oak finishes create a calm, professional workplace."
+   }
+  ],
   "photos": 13
  },
  "bbc": {
@@ -337,11 +352,21 @@ window.BEPLAN_DETAILS = {
   "photos": 26
  },
  "residence-aboo-konstancin": {
-  "blocks": [],
+  "blocks": [
+   {
+    "type": "p",
+    "text": "A family residence in Konstancin with timber ceilings, warm wooden floors and large windows to the garden. Comfortable living and dining areas, a bright kitchen and calm bathrooms make a welcoming home."
+   }
+  ],
   "photos": 18
  },
  "residence-barcelona": {
-  "blocks": [],
+  "blocks": [
+   {
+    "type": "p",
+    "text": "A contemporary residence with terraces, a garden pool and an indoor spa pool. Stone, wood and glass connect the light-filled interiors with the landscape around them."
+   }
+  ],
   "photos": 22
  },
  "penthouse-passeig-de-gracia": {
@@ -489,7 +514,12 @@ window.BEPLAN_DETAILS = {
   "photos": 10
  },
  "sol-club-barcelona": {
-  "blocks": [],
+  "blocks": [
+   {
+    "type": "p",
+    "text": "A nightlife venue in Barcelona built around a long illuminated bar and lounge seating on two levels. Deep reds, blue lighting and glossy floors create a vibrant, sophisticated atmosphere."
+   }
+  ],
   "photos": 7
  },
  "hoegl-shoe-fashion": {
@@ -511,7 +541,12 @@ window.BEPLAN_DETAILS = {
   "photos": 11
  },
  "nestle-shop": {
-  "blocks": [],
+  "blocks": [
+   {
+    "type": "p",
+    "text": "A Nestlé brand shop with a bold, colourful display wall, product islands and coffee machine presentations. Bright lighting and clear shelving make the full range easy to explore."
+   }
+  ],
   "photos": 6
  },
  "mbank-lb": {
