@@ -24,8 +24,8 @@
 
   // Place names in Polish and Spanish; anything not listed stays as on the old site.
   const places = {
-    pl: { Warsaw: 'Warszawa', Paris: 'Paryż', Lisbon: 'Lizbona', Madrid: 'Madryt', Dubai: 'Dubaj', UAE: 'ZEA', Spain: 'Hiszpania', Poland: 'Polska', Slovenia: 'Słowenia', Ljubljana: 'Lublana', 'South Africa': 'RPA', Valencia: 'Walencja', Málaga: 'Malaga', Malaga: 'Malaga' },
-    es: { Warsaw: 'Varsovia', Paris: 'París', Lisbon: 'Lisboa', Dubai: 'Dubái', UAE: 'EAU', Spain: 'España', Poland: 'Polonia', Slovenia: 'Eslovenia', Ljubljana: 'Liubliana', 'South Africa': 'Sudáfrica', 'Kraków': 'Cracovia', 'Poznań': 'Poznan', 'Łódź': 'Lodz', Malaga: 'Málaga' },
+    pl: { Warsaw: 'Warszawa', Paris: 'Paryż', Lisbon: 'Lizbona', Madrid: 'Madryt', Dubai: 'Dubaj', UAE: 'ZEA', Spain: 'Hiszpania', Poland: 'Polska', Slovenia: 'Słowenia', Ljubljana: 'Lublana', 'South Africa': 'RPA', Valencia: 'Walencja', Málaga: 'Malaga', Malaga: 'Malaga', Turkey: 'Turcja', Belgrade: 'Belgrad', Serbia: 'Serbia', 'Madrid-Barajas Airport': 'Lotnisko Madryt-Barajas' },
+    es: { Warsaw: 'Varsovia', Paris: 'París', Lisbon: 'Lisboa', Dubai: 'Dubái', UAE: 'EAU', Spain: 'España', Poland: 'Polonia', Slovenia: 'Eslovenia', Ljubljana: 'Liubliana', 'South Africa': 'Sudáfrica', 'Kraków': 'Cracovia', 'Poznań': 'Poznan', 'Łódź': 'Lodz', Malaga: 'Málaga', Turkey: 'Turquía', Belgrade: 'Belgrado', 'Madrid-Barajas Airport': 'Aeropuerto Madrid-Barajas', 'Wrocław': 'Breslavia' },
   };
   const localPlace = (place, lang) => {
     const map = places[lang];
@@ -45,6 +45,13 @@
   function relabel(lang) {
     for (const el of document.querySelectorAll('[data-place]')) el.textContent = localPlace(el.dataset.place, lang);
     for (const el of document.querySelectorAll('[data-area]')) el.textContent = localArea(Number(el.dataset.area), lang);
+    // project description in the chosen language
+    for (const el of document.querySelectorAll('[data-tx]')) {
+      const [slug, i] = el.dataset.tx.split('|');
+      const block = details[slug]?.blocks[Number(i)];
+      if (block) el.textContent = (lang !== 'en' && block[lang]) || block.text;
+      el.closest('[lang]')?.setAttribute('lang', lang);
+    }
     const heading = document.getElementById('sector-title') || document.getElementById('hub-title') || document.getElementById('pj-name') || document.getElementById('legal-title');
     if (heading) document.title = `${heading.textContent.trim()} — BEPLAN Design + Build`;
   }
@@ -77,11 +84,12 @@
     // description: paragraphs, headings and lists from the original project page
     let html = '';
     let inList = false;
-    for (const b of d.blocks) {
-      if (b.type === 'li') { if (!inList) { html += '<ul>'; inList = true; } html += `<li>${b.text}</li>`; continue; }
+    d.blocks.forEach((b, i) => {
+      const tx = `data-tx="${p.slug}|${i}"`;
+      if (b.type === 'li') { if (!inList) { html += '<ul>'; inList = true; } html += `<li ${tx}>${b.text}</li>`; return; }
       if (inList) { html += '</ul>'; inList = false; }
-      html += b.type === 'h' ? `<h3>${b.text}</h3>` : `<p>${b.text}</p>`;
-    }
+      html += b.type === 'h' ? `<h3 ${tx}>${b.text}</h3>` : `<p ${tx}>${b.text}</p>`;
+    });
     if (inList) html += '</ul>';
     const body = document.getElementById('pj-body');
     body.innerHTML = html;
