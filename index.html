@@ -10,7 +10,7 @@
   <link rel="preload" href="assets/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css?v=45">
   <script src="main.js?v=27" defer></script>
-  <script type="module" src="world-globe.js?v=3"></script>
+  <script type="module" src="globe.js?v=15"></script>
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
@@ -202,30 +202,45 @@
 
     </div>
 
-    <section class="world" aria-labelledby="world-title">
-      <div class="world-stick">
-        <canvas class="world-canvas" aria-hidden="true"></canvas>
-        <div class="world-shade" aria-hidden="true"></div>
-        <div class="world-head">
-          <p class="section-label" data-i18n="of.sp.label">Worldwide</p>
-          <h2 class="world-title" id="world-title" data-i18n="gl.title">64 projects<br>for clients in 7 countries.</h2>
+    <div class="graphite offer-globe-band">
+    <section class="international" id="international" aria-labelledby="international-title">
+      <div class="map" aria-hidden="true"><canvas id="project-globe"></canvas></div>
+      <div class="wrap international-content" data-reveal>
+        <p class="section-label" data-i18n="intl.label">International experience</p>
+        <h2 class="statement" id="international-title" data-i18n="intl.title">One partner.<br>Multiple markets.</h2>
+        <p class="section-description" data-i18n="intl.text">One vision. Multiple markets. Consistent quality. We bring the same design and construction team to projects across Poland, Europe, the Middle East and Africa.</p>
+        <div class="map-actions">
+          <details class="locations">
+            <summary><span data-i18n="intl.explore">Explore project cities</span> <span class="arrow" aria-hidden="true"></span></summary>
+            <ul class="project-cities">
+              <li><a href="project.html?p=glovo-headquarters-warsaw" data-coordinates="21.01,52.23" data-i18n="city.warsaw">Warsaw</a></li>
+              <li><a href="project.html?p=carl-zeiss-offices-dubai-uae" data-coordinates="55.27,25.20" data-i18n="city.dubai">Dubai</a></li>
+              <li><a href="project.html?p=carl-zeiss-academy-africa-johannesburg-south-africa" data-coordinates="28.05,-26.20">Johannesburg</a></li>
+              <li><a href="project.html?p=carl-zeiss-headquarters" data-coordinates="2.35,48.86" data-i18n="city.paris">Paris</a></li>
+              <li><a href="project.html?p=bd-promotors-offices-barcelona" data-coordinates="2.17,41.39">Barcelona</a></li>
+              <li><a href="project.html?p=carl-zeiss-headquarters-lisbon" data-coordinates="-9.14,38.72" data-i18n="city.lisbon">Lisbon</a></li>
+              <li><a href="project.html?p=transporeon-poland" data-coordinates="19.94,50.06">Kraków</a></li>
+              <li><a href="project.html?p=carl-zeiss-center-lljubljana-slovenia" data-coordinates="14.51,46.06" data-i18n="city.ljubljana">Ljubljana</a></li>
+              <li><a href="project.html?p=iwg-coworking" data-coordinates="-0.38,39.47" data-i18n="city.valencia">Valencia</a></li>
+              <li><a href="project.html?p=restaurant-el-madrono-terminal-4-madrid" data-coordinates="-3.70,40.42" data-i18n="city.madrid">Madrid</a></li>
+              <li><a href="project.html?p=house-c" data-coordinates="-4.42,36.72" data-i18n="city.malaga">Málaga</a></li>
+              <li><a href="project.html?p=pzu" data-coordinates="17.04,51.11">Wrocław</a></li>
+              <li><a href="project.html?p=carl-zeiss" data-coordinates="16.93,52.41">Poznań</a></li>
+              <li><a href="project.html?p=pbt" data-coordinates="19.46,51.77">Łódź</a></li>
+              <li><a href="project.html?p=mbank-lb" data-coordinates="18.65,54.35">Gdańsk</a></li>
+              <li><a href="project.html?p=mbank-lb" data-coordinates="14.55,53.43">Szczecin</a></li>
+              <li><a href="project.html?p=mbank-lb" data-coordinates="18.53,54.52">Gdynia</a></li>
+              <li><a href="project.html?p=kolorowe-osiedle" data-coordinates="15.24,52.73">Gorzów Wielkopolski</a></li>
+              <li><a href="project.html?p=hoegl-shoe-fashion" data-coordinates="21.03,52.08">Piaseczno</a></li>
+              <li><a href="project.html?p=residence-konstancin-jeziorna-poland" data-coordinates="21.12,52.09">Konstancin-Jeziorna</a></li>
+            </ul>
+          </details>
+          <button class="globe-toggle" type="button" hidden><span class="when-running" data-i18n="intl.pause">Pause globe</span><span class="when-paused" data-i18n="intl.play">Play globe</span></button>
         </div>
-        <div class="world-list">
-          <ol class="world-track">
-            <li class="world-item" data-at="21.01,52.23"><a class="world-link" href="project.html?p=glovo-headquarters-warsaw"><span class="world-type" data-i18n="gl.t1">Corporate headquarters</span><span class="world-meta">Glovo · <span class="world-city" data-i18n="city.warsaw">Warsaw</span></span><span class="world-arrow" aria-hidden="true"></span></a></li>
-            <li class="world-item" data-at="2.35,48.86"><a class="world-link" href="project.html?p=carl-zeiss-headquarters"><span class="world-type" data-i18n="gl.t2">International offices</span><span class="world-meta">Carl Zeiss · <span class="world-city" data-i18n="city.paris">Paris</span></span><span class="world-arrow" aria-hidden="true"></span></a></li>
-            <li class="world-item" data-at="55.27,25.20"><a class="world-link" href="project.html?p=carl-zeiss-offices-dubai-uae"><span class="world-type" data-i18n="gl.t3">Regional offices</span><span class="world-meta">Carl Zeiss · <span class="world-city" data-i18n="city.dubai">Dubai</span></span><span class="world-arrow" aria-hidden="true"></span></a></li>
-            <li class="world-item" data-at="28.05,-26.20"><a class="world-link" href="project.html?p=carl-zeiss-academy-africa-johannesburg-south-africa"><span class="world-type" data-i18n="gl.t4">Training centres</span><span class="world-meta">Carl Zeiss Academy · <span class="world-city">Johannesburg</span></span><span class="world-arrow" aria-hidden="true"></span></a></li>
-            <li class="world-item" data-at="-0.38,39.47"><a class="world-link" href="project.html?p=iwg-coworking"><span class="world-type" data-i18n="gl.t5">Coworking</span><span class="world-meta">IWG · <span class="world-city" data-i18n="city.valencia">Valencia</span></span><span class="world-arrow" aria-hidden="true"></span></a></li>
-            <li class="world-item" data-at="2.17,41.39"><a class="world-link" href="project.html?p=mercedes-benz"><span class="world-type" data-i18n="gl.t6">Showrooms</span><span class="world-meta">Mercedes-Benz · <span class="world-city">Barcelona</span></span><span class="world-arrow" aria-hidden="true"></span></a></li>
-            <li class="world-item" data-at="-3.70,40.42"><a class="world-link" href="project.html?p=restaurant-el-madrono-terminal-4-madrid"><span class="world-type" data-i18n="gl.t7">Restaurants</span><span class="world-meta">El Madroño · <span class="world-city" data-i18n="city.madrid">Madrid</span></span><span class="world-arrow" aria-hidden="true"></span></a></li>
-            <li class="world-item" data-at="21.12,52.09"><a class="world-link" href="project.html?p=residence-konstancin-jeziorna-poland"><span class="world-type" data-i18n="gl.t8">Private residences</span><span class="world-meta">Residence Konstancin · <span class="world-city">Konstancin</span></span><span class="world-arrow" aria-hidden="true"></span></a></li>
-          </ol>
-        </div>
-        <p class="world-desc" data-i18n="gl.desc">Offices, commercial interiors and homes across Poland, Europe, the Middle East and Africa — designed and built by one team.</p>
-        <p class="world-count" aria-hidden="true"><span class="world-now">01</span> / 08</p>
       </div>
     </section>
+
+    </div>
 
     <section class="world-end" aria-labelledby="world-end-title">
       <div class="wrap world-end-inner">

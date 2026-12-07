@@ -74,6 +74,9 @@ function drawProjectGlobe(context) {
     fill(highlighted, '#bababa30');
     stroke(land, '#b1b1b168');
     stroke(borders, '#b1b1b160');
+    context.lineWidth = 1.1;
+    stroke(highlighted, '#4785c5d9');
+    context.lineWidth = 0.75;
     drawCities(context, projection, cities, [longitude, latitude], width, height, step);
     step = 0;
   }
@@ -171,6 +174,12 @@ function drawCities(context, projection, cities, globeCenter, width, height, ste
     }
 
     context.globalAlpha = city.dot;
+    const pulse = ((performance.now() / 1000 + index * 0.41) % 2.6) / 2.6;
+    context.beginPath();
+    context.arc(x, y, 3 + pulse * 13, 0, Math.PI * 2);
+    context.strokeStyle = `rgba(111,163,218,${(0.55 * (1 - pulse) * city.dot).toFixed(3)})`;
+    context.lineWidth = 1;
+    context.stroke();
     context.beginPath();
     context.arc(x, y, index < 3 ? 3.2 : 2.2, 0, Math.PI * 2);
     context.shadowBlur = 12;
