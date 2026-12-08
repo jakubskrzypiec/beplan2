@@ -10,7 +10,7 @@ if (section && context) run();
 function run() {
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   const countries = world.objects.countries;
-  const projectCountries = new Set(['616', '724', '250', '620', '705', '784', '710']);
+  const projectCountries = new Set(['616', '724', '250', '620', '705', '784', '710', '792', '688']);
   const highlighted = {
     type: 'FeatureCollection',
     features: feature(world, countries).features.filter((country) => projectCountries.has(String(country.id))),

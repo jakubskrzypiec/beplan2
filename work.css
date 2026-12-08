@@ -680,3 +680,12 @@
 
 /* Offer: the spinning globe band at the bottom */
 .offer-globe-band .international { border-top: 0; }
+
+/* Project gallery: justified rows, every photo shown whole (vertical ones too) */
+.pj-jrow { display: flex; gap: var(--gap); width: 100%; max-width: calc(var(--sum) * 82vh); margin-inline: auto; }
+.pj-jrow .pj-photo { min-width: 0; }
+.pj-jrow .pj-photo img { object-fit: cover; }
+@media (max-width: 760px) {
+  .pj-jrow { flex-direction: column; max-width: none; }
+  .pj-jrow .pj-photo { flex: none !important; width: 100%; }
+}

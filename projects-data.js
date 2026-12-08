@@ -6,7 +6,7 @@ window.BEPLAN_PROJECTS = [
   "name": "Glovo Headquarters",
   "place": "Warsaw",
   "area": 1400,
-  "image": "assets/work/glovo-headquarters-warsaw.webp"
+  "image": "assets/work/glovo-headquarters-warsaw.webp?v=2"
  },
  {
   "slug": "carl-zeiss-offices-dubai-uae",
@@ -14,7 +14,7 @@ window.BEPLAN_PROJECTS = [
   "name": "Carl Zeiss Headquarters & Vision Showroom",
   "place": "Dubai, UAE",
   "area": 1500,
-  "image": "assets/work/carl-zeiss-offices-dubai-uae.webp"
+  "image": "assets/work/carl-zeiss-offices-dubai-uae.webp?v=2"
  },
  {
   "slug": "t-mobile",
@@ -22,7 +22,7 @@ window.BEPLAN_PROJECTS = [
   "name": "T-Mobile Offices",
   "place": "Warsaw",
   "area": 4000,
-  "image": "assets/work/t-mobile.webp"
+  "image": "assets/work/t-mobile.webp?v=2"
  },
  {
   "slug": "transporeon-poland",
@@ -30,15 +30,15 @@ window.BEPLAN_PROJECTS = [
   "name": "Transporeon Offices",
   "place": "Porto Office, Kraków",
   "area": 2000,
-  "image": "assets/work/transporeon-poland.webp"
+  "image": "assets/work/transporeon-poland.webp?v=2"
  },
  {
   "slug": "groupon-headquarters",
   "sector": "offices",
   "name": "Groupon Headquarters",
   "place": "Atlas Tower, Warsaw",
-  "area": "",
-  "image": "assets/work/groupon-headquarters.webp"
+  "area": 2700,
+  "image": "assets/work/groupon-headquarters.webp?v=2"
  },
  {
   "slug": "tik-tok-bytedance-offices",
@@ -46,7 +46,7 @@ window.BEPLAN_PROJECTS = [
   "name": "ByteDance Offices",
   "place": "Grzybowska 60, Warsaw",
   "area": 600,
-  "image": "assets/work/tik-tok-bytedance-offices.webp"
+  "image": "assets/work/tik-tok-bytedance-offices.webp?v=2"
  },
  {
   "slug": "carl-zeiss-warsaw",
@@ -54,7 +54,7 @@ window.BEPLAN_PROJECTS = [
   "name": "Carl Zeiss Offices",
   "place": "Warsaw",
   "area": 1800,
-  "image": "assets/work/carl-zeiss-warsaw.webp"
+  "image": "assets/work/carl-zeiss-warsaw.webp?v=2"
  },
  {
   "slug": "carl-zeiss",
@@ -62,7 +62,7 @@ window.BEPLAN_PROJECTS = [
   "name": "Carl Zeiss Shared Services",
   "place": "Poznań",
   "area": 1500,
-  "image": "assets/work/carl-zeiss.webp"
+  "image": "assets/work/carl-zeiss.webp?v=2"
  },
  {
   "slug": "carl-zeiss-headquarters-lisbon",
@@ -70,7 +70,7 @@ window.BEPLAN_PROJECTS = [
   "name": "Carl Zeiss Offices",
   "place": "Lisbon",
   "area": 450,
-  "image": "assets/work/carl-zeiss-headquarters-lisbon.webp"
+  "image": "assets/work/carl-zeiss-headquarters-lisbon.webp?v=2"
  },
  {
   "slug": "carl-zeiss-headquarters",
@@ -78,7 +78,7 @@ window.BEPLAN_PROJECTS = [
   "name": "Carl Zeiss Meditec S.A.S.",
   "place": "Paris",
   "area": 800,
-  "image": "assets/work/carl-zeiss-headquarters.webp"
+  "image": "assets/work/carl-zeiss-headquarters.webp?v=2"
  },
  {
   "slug": "carl-zeiss-center-lljubljana-slovenia",
@@ -86,7 +86,7 @@ window.BEPLAN_PROJECTS = [
   "name": "Carl Zeiss Offices",
   "place": "Ljubljana, Slovenia",
   "area": 300,
-  "image": "assets/work/carl-zeiss-center-lljubljana-slovenia.webp"
+  "image": "assets/work/carl-zeiss-center-lljubljana-slovenia.webp?v=2"
  },
  {
   "slug": "carl-zeiss-academy-africa-johannesburg-south-africa",
@@ -94,23 +94,23 @@ window.BEPLAN_PROJECTS = [
   "name": "ZEISS Academy Africa",
   "place": "Johannesburg, South Africa",
   "area": 290,
-  "image": "assets/work/carl-zeiss-academy-africa-johannesburg-south-africa.webp"
+  "image": "assets/work/carl-zeiss-academy-africa-johannesburg-south-africa.webp?v=2"
  },
  {
   "slug": "carl-zeiss-ankara-turkey",
   "sector": "offices",
   "name": "Carl Zeiss Offices",
   "place": "Ankara, Turkey",
-  "area": "",
-  "image": "assets/work/carl-zeiss-ankara-turkey.webp"
+  "area": 1900,
+  "image": "assets/work/carl-zeiss-ankara-turkey.webp?v=2"
  },
  {
   "slug": "carl-zeiss-belgrade-serbia",
   "sector": "offices",
   "name": "Carl Zeiss Offices",
   "place": "Belgrade, Serbia",
-  "area": "",
-  "image": "assets/work/carl-zeiss-belgrade-serbia.webp"
+  "area": 370,
+  "image": "assets/work/carl-zeiss-belgrade-serbia.webp?v=2"
  },
  {
   "slug": "unicredit-main-headquarters",
@@ -118,7 +118,7 @@ window.BEPLAN_PROJECTS = [
   "name": "UniCredit Offices",
   "place": "Business Garden, Warsaw",
   "area": 1400,
-  "image": "assets/work/unicredit-main-headquarters.webp"
+  "image": "assets/work/unicredit-main-headquarters.webp?v=2"
  },
  {
   "slug": "nespresso-main-offices",
@@ -126,7 +126,7 @@ window.BEPLAN_PROJECTS = [
   "name": "Nespresso Offices",
   "place": "UBC, Warsaw",
   "area": 1100,
-  "image": "assets/work/nespresso-main-offices.webp"
+  "image": "assets/work/nespresso-main-offices.webp?v=2"
  },
  {
   "slug": "chep-polska-main-headquarters",
@@ -134,7 +134,7 @@ window.BEPLAN_PROJECTS = [
   "name": "CHEP Polska Offices",
   "place": "Mokotów Business Center, Warsaw",
   "area": 1400,
-  "image": "assets/work/chep-polska-main-headquarters.webp"
+  "image": "assets/work/chep-polska-main-headquarters.webp?v=2"
  },
  {
   "slug": "eiffage-polska-main-headquarters",
@@ -142,7 +142,7 @@ window.BEPLAN_PROJECTS = [
   "name": "Eiffage Offices",
   "place": "Warsaw",
   "area": 1500,
-  "image": "assets/work/eiffage-polska-main-headquarters.webp"
+  "image": "assets/work/eiffage-polska-main-headquarters.webp?v=2"
  },
  {
   "slug": "elli-lilly-main-offices",
@@ -150,7 +150,7 @@ window.BEPLAN_PROJECTS = [
   "name": "Lilly Laboratories",
   "place": "Business Garden, Warsaw",
   "area": 1200,
-  "image": "assets/work/elli-lilly-main-offices.webp"
+  "image": "assets/work/elli-lilly-main-offices.webp?v=2"
  },
  {
   "slug": "amundi",
@@ -158,7 +158,7 @@ window.BEPLAN_PROJECTS = [
   "name": "Amundi Offices",
   "place": "Business Garden, Warsaw",
   "area": 1000,
-  "image": "assets/work/amundi.webp"
+  "image": "assets/work/amundi.webp?v=2"
  },
  {
   "slug": "bouygues-immobilier-main-offices",
@@ -166,7 +166,7 @@ window.BEPLAN_PROJECTS = [
   "name": "Bouygues Immobilier Offices",
   "place": "IBC, Warsaw",
   "area": 2400,
-  "image": "assets/work/bouygues-immobilier-main-offices.webp"
+  "image": "assets/work/bouygues-immobilier-main-offices.webp?v=2"
  },
  {
   "slug": "sttas-europe-main-offices",
@@ -174,7 +174,7 @@ window.BEPLAN_PROJECTS = [
   "name": "STTAS Offices",
   "place": "Business Garden, Warsaw",
   "area": 1600,
-  "image": "assets/work/sttas-europe-main-offices.webp"
+  "image": "assets/work/sttas-europe-main-offices.webp?v=2"
  },
  {
   "slug": "idg-poland-sa-main-offices",
@@ -182,7 +182,7 @@ window.BEPLAN_PROJECTS = [
   "name": "IDG Offices",
   "place": "Business Garden, Warsaw",
   "area": 1900,
-  "image": "assets/work/idg-poland-sa-main-offices.webp"
+  "image": "assets/work/idg-poland-sa-main-offices.webp?v=2"
  },
  {
   "slug": "pzu",
@@ -190,7 +190,7 @@ window.BEPLAN_PROJECTS = [
   "name": "PZU Offices",
   "place": "Quattro Forum, Wrocław",
   "area": 2500,
-  "image": "assets/work/pzu.webp"
+  "image": "assets/work/pzu.webp?v=2"
  },
  {
   "slug": "pbt",
@@ -198,7 +198,7 @@ window.BEPLAN_PROJECTS = [
   "name": "mBank MCO",
   "place": "Park Business Teofilów, Łódź",
   "area": 4000,
-  "image": "assets/work/pbt.webp"
+  "image": "assets/work/pbt.webp?v=2"
  },
  {
   "slug": "mbank-senatorska",
@@ -206,7 +206,7 @@ window.BEPLAN_PROJECTS = [
   "name": "mBank Senatorska",
   "place": "Warsaw",
   "area": 900,
-  "image": "assets/work/mbank-senatorska.webp"
+  "image": "assets/work/mbank-senatorska.webp?v=2"
  },
  {
   "slug": "bd-promotors-offices-barcelona",
@@ -214,15 +214,15 @@ window.BEPLAN_PROJECTS = [
   "name": "BD Promotors Offices",
   "place": "Barcelona",
   "area": 1300,
-  "image": "assets/work/bd-promotors-offices-barcelona.webp"
+  "image": "assets/work/bd-promotors-offices-barcelona.webp?v=2"
  },
  {
   "slug": "mckinsey-offices-barcelona",
   "sector": "offices",
   "name": "McKinsey Offices",
   "place": "Barcelona",
-  "area": "",
-  "image": "assets/work/mckinsey-offices-barcelona.webp"
+  "area": 800,
+  "image": "assets/work/mckinsey-offices-barcelona.webp?v=2"
  },
  {
   "slug": "bbc",
@@ -230,7 +230,7 @@ window.BEPLAN_PROJECTS = [
   "name": "Balmes Business Center",
   "place": "Barcelona",
   "area": 1000,
-  "image": "assets/work/bbc.webp"
+  "image": "assets/work/bbc.webp?v=2"
  },
  {
   "slug": "iwg-coworking",
@@ -238,7 +238,7 @@ window.BEPLAN_PROJECTS = [
   "name": "IWG Coworking",
   "place": "Valencia",
   "area": 980,
-  "image": "assets/work/iwg-coworking.webp"
+  "image": "assets/work/iwg-coworking.webp?v=2"
  },
  {
   "slug": "wework-bacardi",
@@ -246,7 +246,7 @@ window.BEPLAN_PROJECTS = [
   "name": "WeWork Bacardi",
   "place": "Warsaw",
   "area": 450,
-  "image": "assets/work/wework-bacardi.webp"
+  "image": "assets/work/wework-bacardi.webp?v=2"
  },
  {
   "slug": "webcon-wework-warsaw",
@@ -254,7 +254,7 @@ window.BEPLAN_PROJECTS = [
   "name": "WEBCON",
   "place": "WeWork, Grzybowska 60, Warsaw",
   "area": 300,
-  "image": "assets/work/webcon-wework-warsaw.webp"
+  "image": "assets/work/webcon-wework-warsaw.webp?v=2"
  },
  {
   "slug": "bloober-offices",
@@ -262,7 +262,7 @@ window.BEPLAN_PROJECTS = [
   "name": "Bloober Offices",
   "place": "Warsaw",
   "area": 900,
-  "image": "assets/work/bloober-offices.webp"
+  "image": "assets/work/bloober-offices.webp?v=2"
  },
  {
   "slug": "optident-wisniowy-business-park-warsaw",
@@ -270,7 +270,7 @@ window.BEPLAN_PROJECTS = [
   "name": "Optident Offices",
   "place": "Wiśniowy Business Park, Warsaw",
   "area": 300,
-  "image": "assets/work/optident-wisniowy-business-park-warsaw.webp"
+  "image": "assets/work/optident-wisniowy-business-park-warsaw.webp?v=2"
  },
  {
   "slug": "nestle-retail-learning-center",
@@ -278,7 +278,7 @@ window.BEPLAN_PROJECTS = [
   "name": "Nestlé Retail Learning Center",
   "place": "UBC, Warsaw",
   "area": 950,
-  "image": "assets/work/nestle-retail-learning-center.webp"
+  "image": "assets/work/nestle-retail-learning-center.webp?v=2"
  },
  {
   "slug": "trinity-park-main-reception-area",
@@ -286,7 +286,7 @@ window.BEPLAN_PROJECTS = [
   "name": "Trinity Park Reception",
   "place": "Warsaw",
   "area": 400,
-  "image": "assets/work/trinity-park-main-reception-area.webp"
+  "image": "assets/work/trinity-park-main-reception-area.webp?v=2"
  },
  {
   "slug": "ernst-young",
@@ -294,7 +294,7 @@ window.BEPLAN_PROJECTS = [
   "name": "EY Reception Area",
   "place": "Rondo 1, Warsaw",
   "area": 200,
-  "image": "assets/work/ernst-young.webp"
+  "image": "assets/work/ernst-young.webp?v=2"
  },
  {
   "slug": "residence-of-the-ambassador-of-the-republic-of-indonesia",
@@ -302,7 +302,7 @@ window.BEPLAN_PROJECTS = [
   "name": "Residence of the Ambassador of Indonesia",
   "place": "Warsaw",
   "area": 2500,
-  "image": "assets/work/residence-of-the-ambassador-of-the-republic-of-indonesia.webp"
+  "image": "assets/work/residence-of-the-ambassador-of-the-republic-of-indonesia.webp?v=2"
  },
  {
   "slug": "residence-konstancin-jeziorna-poland",
@@ -310,23 +310,23 @@ window.BEPLAN_PROJECTS = [
   "name": "Residence Konstancin",
   "place": "Konstancin-Jeziorna",
   "area": 900,
-  "image": "assets/work/residence-konstancin-jeziorna-poland.webp"
+  "image": "assets/work/residence-konstancin-jeziorna-poland.webp?v=2"
  },
  {
   "slug": "residence-aboo-konstancin",
   "sector": "residential",
   "name": "Residence Aboo",
   "place": "Konstancin-Jeziorna",
-  "area": "",
-  "image": "assets/work/residence-aboo-konstancin.webp"
+  "area": 980,
+  "image": "assets/work/residence-aboo-konstancin.webp?v=2"
  },
  {
   "slug": "residence-barcelona",
   "sector": "residential",
   "name": "Residence Barcelona",
   "place": "Barcelona",
-  "area": "",
-  "image": "assets/work/residence-barcelona.webp"
+  "area": 2200,
+  "image": "assets/work/residence-barcelona.webp?v=2"
  },
  {
   "slug": "penthouse-passeig-de-gracia",
@@ -334,7 +334,7 @@ window.BEPLAN_PROJECTS = [
   "name": "Penthouse Passeig de Gràcia",
   "place": "Barcelona",
   "area": 800,
-  "image": "assets/work/penthouse-passeig-de-gracia.webp"
+  "image": "assets/work/penthouse-passeig-de-gracia.webp?v=2"
  },
  {
   "slug": "zlota-44-level-46",
@@ -342,7 +342,7 @@ window.BEPLAN_PROJECTS = [
   "name": "Złota 44, 46th floor",
   "place": "Warsaw",
   "area": 220,
-  "image": "assets/work/zlota-44-level-46.webp"
+  "image": "assets/work/zlota-44-level-46.webp?v=2"
  },
  {
   "slug": "zlota-44-residential-building",
@@ -350,7 +350,7 @@ window.BEPLAN_PROJECTS = [
   "name": "Złota 44, 42nd floor",
   "place": "Warsaw",
   "area": 400,
-  "image": "assets/work/zlota-44-residential-building.webp"
+  "image": "assets/work/zlota-44-residential-building.webp?v=2"
  },
  {
   "slug": "kolorowe-osiedle",
@@ -358,7 +358,7 @@ window.BEPLAN_PROJECTS = [
   "name": "Residential Project Gorzów",
   "place": "Gorzów Wielkopolski",
   "area": 15000,
-  "image": "assets/work/kolorowe-osiedle.webp"
+  "image": "assets/work/kolorowe-osiedle.webp?v=2"
  },
  {
   "slug": "mercedes-benz",
@@ -366,7 +366,7 @@ window.BEPLAN_PROJECTS = [
   "name": "Mercedes-Benz Flagship Store",
   "place": "Barcelona",
   "area": 1500,
-  "image": "assets/work/mercedes-benz.webp"
+  "image": "assets/work/mercedes-benz.webp?v=2"
  },
  {
   "slug": "galeria-gastronomica-barcelona",
@@ -374,7 +374,7 @@ window.BEPLAN_PROJECTS = [
   "name": "Galería Gastronómica",
   "place": "Barcelona",
   "area": 1900,
-  "image": "assets/work/galeria-gastronomica-barcelona.webp"
+  "image": "assets/work/galeria-gastronomica-barcelona.webp?v=2"
  },
  {
   "slug": "restaurant-el-madrono-terminal-4-madrid",
@@ -382,7 +382,7 @@ window.BEPLAN_PROJECTS = [
   "name": "El Madroño Restaurant",
   "place": "Madrid-Barajas Airport, T4",
   "area": 500,
-  "image": "assets/work/restaurant-el-madrono-terminal-4-madrid.webp"
+  "image": "assets/work/restaurant-el-madrono-terminal-4-madrid.webp?v=2"
  },
  {
   "slug": "rabat-jewelry-barcelona",
@@ -390,7 +390,7 @@ window.BEPLAN_PROJECTS = [
   "name": "Rabat Jewellers",
   "place": "Barcelona",
   "area": 350,
-  "image": "assets/work/rabat-jewelry-barcelona.webp"
+  "image": "assets/work/rabat-jewelry-barcelona.webp?v=2"
  },
  {
   "slug": "max-sylt-brewery-barcelona",
@@ -398,7 +398,7 @@ window.BEPLAN_PROJECTS = [
   "name": "Max Sylt",
   "place": "Barcelona",
   "area": 250,
-  "image": "assets/work/max-sylt-brewery-barcelona.webp"
+  "image": "assets/work/max-sylt-brewery-barcelona.webp?v=2"
  },
  {
   "slug": "polski-semon-gourmet-malaga-spain",
@@ -406,7 +406,7 @@ window.BEPLAN_PROJECTS = [
   "name": "Semon Restaurant",
   "place": "Marbella, Spain",
   "area": 400,
-  "image": "assets/work/polski-semon-gourmet-malaga-spain.webp"
+  "image": "assets/work/polski-semon-gourmet-malaga-spain.webp?v=2"
  },
  {
   "slug": "tuset",
@@ -414,7 +414,7 @@ window.BEPLAN_PROJECTS = [
   "name": "Restaurant Tuset",
   "place": "Barcelona",
   "area": 1900,
-  "image": "assets/work/tuset.webp"
+  "image": "assets/work/tuset.webp?v=2"
  },
  {
   "slug": "restaurant-museu-olympic",
@@ -422,7 +422,7 @@ window.BEPLAN_PROJECTS = [
   "name": "Restaurant Museu Olímpic",
   "place": "Barcelona",
   "area": 130,
-  "image": "assets/work/restaurant-museu-olympic.webp"
+  "image": "assets/work/restaurant-museu-olympic.webp?v=2"
  },
  {
   "slug": "vinyarroel",
@@ -430,7 +430,7 @@ window.BEPLAN_PROJECTS = [
   "name": "Restaurant Vinyarroel",
   "place": "Barcelona",
   "area": 1200,
-  "image": "assets/work/vinyarroel.webp"
+  "image": "assets/work/vinyarroel.webp?v=2"
  },
  {
   "slug": "restaurant-romeo-juliet",
@@ -438,7 +438,7 @@ window.BEPLAN_PROJECTS = [
   "name": "Restaurant Romeo & Juliet",
   "place": "Barcelona",
   "area": 650,
-  "image": "assets/work/restaurant-romeo-juliet.webp"
+  "image": "assets/work/restaurant-romeo-juliet.webp?v=2"
  },
  {
   "slug": "restaurant-in-madrid",
@@ -446,7 +446,7 @@ window.BEPLAN_PROJECTS = [
   "name": "Restaurant Telirium",
   "place": "Barcelona",
   "area": 890,
-  "image": "assets/work/restaurant-in-madrid.webp"
+  "image": "assets/work/restaurant-in-madrid.webp?v=2"
  },
  {
   "slug": "club-uno-barcelona",
@@ -454,15 +454,15 @@ window.BEPLAN_PROJECTS = [
   "name": "UNO Barcelona",
   "place": "Barcelona",
   "area": 290,
-  "image": "assets/work/club-uno-barcelona.webp"
+  "image": "assets/work/club-uno-barcelona.webp?v=2"
  },
  {
   "slug": "sol-club-barcelona",
   "sector": "retail",
   "name": "Sol Club",
   "place": "Barcelona",
-  "area": "",
-  "image": "assets/work/sol-club-barcelona.webp"
+  "area": 300,
+  "image": "assets/work/sol-club-barcelona.webp?v=2"
  },
  {
   "slug": "hoegl-shoe-fashion",
@@ -470,7 +470,7 @@ window.BEPLAN_PROJECTS = [
   "name": "Högl Shoes",
   "place": "Designer Outlet, Piaseczno",
   "area": 150,
-  "image": "assets/work/hoegl-shoe-fashion.webp"
+  "image": "assets/work/hoegl-shoe-fashion.webp?v=2"
  },
  {
   "slug": "nestle-coffee-degustation-warsaw",
@@ -478,22 +478,22 @@ window.BEPLAN_PROJECTS = [
   "name": "Nestlé Coffee Lab",
   "place": "Warsaw",
   "area": 90,
-  "image": "assets/work/nestle-coffee-degustation-warsaw.webp"
+  "image": "assets/work/nestle-coffee-degustation-warsaw.webp?v=2"
  },
  {
   "slug": "nestle-shop",
   "sector": "retail",
   "name": "Nestlé Shop",
   "place": "Warsaw",
-  "area": "",
-  "image": "assets/work/nestle-shop.webp"
+  "area": 120,
+  "image": "assets/work/nestle-shop.webp?v=2"
  },
  {
   "slug": "mbank-lb",
   "sector": "retail",
   "name": "mBank Light Branch",
   "place": "Łódź, Szczecin, Gdynia, Gdańsk",
-  "area": "",
-  "image": "assets/work/mbank-lb.webp"
+  "area": "150–250",
+  "image": "assets/work/mbank-lb.webp?v=2"
  }
 ];

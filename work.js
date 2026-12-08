@@ -34,6 +34,8 @@
   };
   const localArea = (area, lang) => {
     if (!area) return '';
+    if (typeof area === 'string' && Number.isNaN(Number(area))) return `${area} m²`;
+    area = Number(area);
     const locale = { pl: 'pl-PL', es: 'es-ES' }[lang] || 'en-GB';
     return `${area.toLocaleString(locale, { useGrouping: area >= 1000 }).replace(/ /g, ' ')} m²`;
   };
@@ -44,7 +46,7 @@
 
   function relabel(lang) {
     for (const el of document.querySelectorAll('[data-place]')) el.textContent = localPlace(el.dataset.place, lang);
-    for (const el of document.querySelectorAll('[data-area]')) el.textContent = localArea(Number(el.dataset.area), lang);
+    for (const el of document.querySelectorAll('[data-area]')) el.textContent = localArea(el.dataset.area, lang);
     // project description in the chosen language
     for (const el of document.querySelectorAll('[data-tx]')) {
       const [slug, i] = el.dataset.tx.split('|');
@@ -95,14 +97,17 @@
     body.innerHTML = html;
     body.lang = 'en';
 
-    // photos: one wide, then two side by side, repeating
-    const photos = Array.from({ length: d.photos }, (_, i) => `assets/work/${p.slug}/${i + 1}.webp`);
+    // photos in justified rows: each photo keeps its own proportions, so nothing is cut,
+    // vertical photos sit next to others at the same height
+    const ratios = (window.BEPLAN_RATIOS || {})[p.slug] || [];
+    const photos = Array.from({ length: d.photos }, (_, i) => ({ src: `assets/work/${p.slug}/${i + 1}.webp`, ar: ratios[i] || 1.5 }));
     let g = '';
     for (let i = 0, row = 0; i < photos.length; row++) {
-      const take = (row % 2 === 0 || i === photos.length - 1) ? 1 : 2;
-      const group = photos.slice(i, i + take);
-      g += `<div class="pj-row pj-row--${group.length}">${group.map((src) => `<figure class="pj-photo" data-reveal><img src="${src}" alt="${p.name}" loading="lazy" decoding="async"></figure>`).join('')}</div>`;
-      i += take;
+      const target = row % 2 === 0 ? 1.4 : 2.6;
+      const group = [];
+      let sum = 0;
+      while (i < photos.length && group.length < 3 && (sum < target || group.length === 0)) { group.push(photos[i]); sum += photos[i].ar; i += 1; }
+      g += `<div class="pj-row pj-jrow" style="--sum:${sum.toFixed(3)}">${group.map((ph) => `<figure class="pj-photo" data-reveal style="flex:${ph.ar} 1 0;aspect-ratio:${ph.ar}"><img src="${ph.src}" alt="${p.name}" loading="lazy" decoding="async"></figure>`).join('')}</div>`;
     }
     document.getElementById('pj-gallery').innerHTML = g;
 
@@ -112,7 +117,7 @@
     const prev = same[(at - 1 + same.length) % same.length];
     const next = same[(at + 1) % same.length];
     const navItem = (x, cls, label, text) => `<a class="pj-nav-item ${cls}" href="${projectUrl(x.slug)}">
-        <img src="assets/work/thumbs/${x.slug}.webp" alt="" loading="lazy" decoding="async">
+        <img src="assets/work/thumbs/${x.slug}.webp?v=2" alt="" loading="lazy" decoding="async">
         <span class="pj-nav-label" data-i18n="${label}">${text}</span>
         <span class="pj-nav-name">${x.name}</span>
       </a>`;
@@ -165,7 +170,7 @@
       </div>
       <div class="pmap-grid wrap">
 ${list.map((p, i) => `        <a class="pmap-item" href="${projectUrl(p.slug)}">
-          <span class="pmap-thumb"><img src="assets/work/thumbs/${p.slug}.webp" alt="" loading="lazy" decoding="async"></span>
+          <span class="pmap-thumb"><img src="assets/work/thumbs/${p.slug}.webp?v=2" alt="" loading="lazy" decoding="async"></span>
           <span class="pmap-no">${pad(i + 1)}</span>
           <span class="pmap-name">${p.name}</span>
           <span class="pmap-place">${placeTag(p)}</span>

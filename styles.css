@@ -1866,3 +1866,8 @@ html[lang="es"] .logo-en { display: none !important; }
 /* BEPLAN360 logo a touch larger in the header so the tagline reads */
 .brand-logo img { height: calc(var(--header-h) * .86) !important; }
 @media (max-width: 560px) { .brand-logo img { height: 46px !important; } }
+
+/* Home: nine selected projects in three rows */
+.project-band:nth-child(2) { grid-template-columns: 4fr 4.6fr 3.4fr; }
+.project-band:nth-child(3) { grid-template-columns: 3.4fr 5fr 3.6fr; }
+.project-brand:not(.has-mark):not(.is-wide) > span:only-child { font-size: clamp(16px, 1.45vw, 22px); }
