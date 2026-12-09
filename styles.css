@@ -1875,3 +1875,6 @@ html[lang="es"] .logo-en { display: none !important; }
 /* Retail sector photo: keep the mBank sign and counter in the narrow strips */
 .branch-photo[src*="sectors/retail"] { object-position: 8% 40%; }
 .sx-media img[src*="sectors/retail"], .sector-photo[src*="sectors/retail"] { object-position: 30% 40%; }
+
+/* Home tiles: logos for Transporeon, Lilly, Bacardi */
+.project-brand.is-script img { height: clamp(30px, 2.6vw, 42px) !important; max-width: clamp(70px, 6vw, 100px) !important; }
