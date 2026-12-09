@@ -1871,3 +1871,7 @@ html[lang="es"] .logo-en { display: none !important; }
 .project-band:nth-child(2) { grid-template-columns: 4fr 4.6fr 3.4fr; }
 .project-band:nth-child(3) { grid-template-columns: 3.4fr 5fr 3.6fr; }
 .project-brand:not(.has-mark):not(.is-wide) > span:only-child { font-size: clamp(16px, 1.45vw, 22px); }
+
+/* Retail sector photo: keep the mBank sign and counter in the narrow strips */
+.branch-photo[src*="sectors/retail"] { object-position: 8% 40%; }
+.sx-media img[src*="sectors/retail"], .sector-photo[src*="sectors/retail"] { object-position: 30% 40%; }
