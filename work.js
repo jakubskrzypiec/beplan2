@@ -24,8 +24,8 @@
 
   // Place names in Polish and Spanish; anything not listed stays as on the old site.
   const places = {
-    pl: { Warsaw: 'Warszawa', Paris: 'Paryż', Lisbon: 'Lizbona', Madrid: 'Madryt', Dubai: 'Dubaj', UAE: 'ZEA', Spain: 'Hiszpania', Poland: 'Polska', Slovenia: 'Słowenia', Ljubljana: 'Lublana', 'South Africa': 'RPA', Valencia: 'Walencja', Málaga: 'Malaga', Malaga: 'Malaga', Turkey: 'Turcja', Belgrade: 'Belgrad', Serbia: 'Serbia', 'Madrid-Barajas Airport': 'Lotnisko Madryt-Barajas' },
-    es: { Warsaw: 'Varsovia', Paris: 'París', Lisbon: 'Lisboa', Dubai: 'Dubái', UAE: 'EAU', Spain: 'España', Poland: 'Polonia', Slovenia: 'Eslovenia', Ljubljana: 'Liubliana', 'South Africa': 'Sudáfrica', 'Kraków': 'Cracovia', 'Poznań': 'Poznan', 'Łódź': 'Lodz', Malaga: 'Málaga', Turkey: 'Turquía', Belgrade: 'Belgrado', 'Madrid-Barajas Airport': 'Aeropuerto Madrid-Barajas', 'Wrocław': 'Breslavia' },
+    pl: { Warsaw: 'Warszawa', Paris: 'Paryż', Lisbon: 'Lizbona', Madrid: 'Madryt', Dubai: 'Dubaj', UAE: 'ZEA', Spain: 'Hiszpania', Poland: 'Polska', Slovenia: 'Słowenia', Ljubljana: 'Lublana', 'South Africa': 'RPA', Valencia: 'Walencja', Málaga: 'Malaga', Malaga: 'Malaga', Turkey: 'Turcja', 'Türkiye': 'Turcja', Belgrade: 'Belgrad', Serbia: 'Serbia', 'Madrid-Barajas Airport': 'Lotnisko Madryt-Barajas' },
+    es: { Warsaw: 'Varsovia', Paris: 'París', Lisbon: 'Lisboa', Dubai: 'Dubái', UAE: 'EAU', Spain: 'España', Poland: 'Polonia', Slovenia: 'Eslovenia', Ljubljana: 'Liubliana', 'South Africa': 'Sudáfrica', 'Kraków': 'Cracovia', 'Poznań': 'Poznan', 'Łódź': 'Lodz', Malaga: 'Málaga', Turkey: 'Turquía', 'Türkiye': 'Turquía', Belgrade: 'Belgrado', 'Madrid-Barajas Airport': 'Aeropuerto Madrid-Barajas', 'Wrocław': 'Breslavia' },
   };
   const localPlace = (place, lang) => {
     const map = places[lang];
@@ -51,7 +51,7 @@
     for (const el of document.querySelectorAll('[data-tx]')) {
       const [slug, i] = el.dataset.tx.split('|');
       const block = details[slug]?.blocks[Number(i)];
-      if (block) el.textContent = (lang !== 'en' && block[lang]) || block.text;
+      if (block) el.innerHTML = (lang !== 'en' && block[lang]) || block.text; // our own copy, may contain <b>
       el.closest('[lang]')?.setAttribute('lang', lang);
     }
     const heading = document.getElementById('sector-title') || document.getElementById('hub-title') || document.getElementById('pj-name') || document.getElementById('legal-title');

@@ -1878,3 +1878,13 @@ html[lang="es"] .logo-en { display: none !important; }
 
 /* Home tiles: logos for Transporeon, Lilly, Bacardi */
 .project-brand.is-script img { height: clamp(30px, 2.6vw, 42px) !important; max-width: clamp(70px, 6vw, 100px) !important; }
+
+/* Home tiles: client-supplied logos with their own colours */
+.project-grid .project .project-brand.is-box img { width: auto; height: clamp(44px, 3.8vw, 62px); max-width: none; }
+.project-grid .project .project-brand.is-box-wide img { height: clamp(48px, 4vw, 66px); }
+
+/* Project cities: the list unfolds city by city */
+.locations[open] .project-cities li { animation: city-in .5s cubic-bezier(.2, .7, .2, 1) backwards; }
+.locations[open] .project-cities li:nth-child(n) { animation-delay: calc(var(--i, 0) * 18ms); }
+@keyframes city-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .locations[open] .project-cities li { animation: none; } }

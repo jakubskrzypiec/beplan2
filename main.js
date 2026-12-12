@@ -520,3 +520,21 @@ if ('IntersectionObserver' in window && !reducedMotion.matches) {
   }, { threshold: 0.6 });
   labels.forEach((label) => ruleObserver.observe(label));
 }
+
+// Project cities: the list opens when the pointer moves over "Explore project cities" and closes when it leaves.
+(() => {
+  const hover = window.matchMedia('(hover: hover) and (pointer: fine)');
+  document.querySelectorAll('details.locations').forEach((box) => {
+    let timer;
+    box.addEventListener('mouseenter', () => {
+      if (!hover.matches) return;
+      clearTimeout(timer);
+      box.open = true;
+    });
+    box.addEventListener('mouseleave', () => {
+      if (!hover.matches) return;
+      clearTimeout(timer);
+      timer = setTimeout(() => { if (!box.matches(':focus-within')) box.open = false; }, 450);
+    });
+  });
+})();

@@ -3,7 +3,7 @@ window.BEPLAN_PROJECTS = [
  {
   "slug": "glovo-headquarters-warsaw",
   "sector": "offices",
-  "name": "Glovo Headquarters",
+  "name": "GLOVO Headquarters",
   "place": "Warsaw",
   "area": 1400,
   "image": "assets/work/glovo-headquarters-warsaw.webp?v=2"
@@ -11,7 +11,7 @@ window.BEPLAN_PROJECTS = [
  {
   "slug": "carl-zeiss-offices-dubai-uae",
   "sector": "offices",
-  "name": "Carl Zeiss Headquarters & Vision Showroom",
+  "name": "ZEISS Vision Care Middle East & Africa – Head Office",
   "place": "Dubai, UAE",
   "area": 1500,
   "image": "assets/work/carl-zeiss-offices-dubai-uae.webp?v=2"
@@ -19,7 +19,7 @@ window.BEPLAN_PROJECTS = [
  {
   "slug": "t-mobile",
   "sector": "offices",
-  "name": "T-Mobile Offices",
+  "name": "T MOBILE Offices",
   "place": "Warsaw",
   "area": 4000,
   "image": "assets/work/t-mobile.webp?v=2"
@@ -27,7 +27,7 @@ window.BEPLAN_PROJECTS = [
  {
   "slug": "transporeon-poland",
   "sector": "offices",
-  "name": "Transporeon Offices",
+  "name": "TRANSPOREON Headquarters",
   "place": "Porto Office, Kraków",
   "area": 2000,
   "image": "assets/work/transporeon-poland.webp?v=2"
@@ -35,7 +35,7 @@ window.BEPLAN_PROJECTS = [
  {
   "slug": "groupon-headquarters",
   "sector": "offices",
-  "name": "Groupon Headquarters",
+  "name": "GROUPON Offices",
   "place": "Atlas Tower, Warsaw",
   "area": 2700,
   "image": "assets/work/groupon-headquarters.webp?v=2"
@@ -43,7 +43,7 @@ window.BEPLAN_PROJECTS = [
  {
   "slug": "tik-tok-bytedance-offices",
   "sector": "offices",
-  "name": "ByteDance Offices",
+  "name": "BYTEDANCE Offices",
   "place": "Grzybowska 60, Warsaw",
   "area": 600,
   "image": "assets/work/tik-tok-bytedance-offices.webp?v=2"
@@ -51,7 +51,7 @@ window.BEPLAN_PROJECTS = [
  {
   "slug": "carl-zeiss-warsaw",
   "sector": "offices",
-  "name": "Carl Zeiss Offices",
+  "name": "ZEISS Offices & Quality Excellence Center WARSAW",
   "place": "Warsaw",
   "area": 1800,
   "image": "assets/work/carl-zeiss-warsaw.webp?v=2"
@@ -59,7 +59,7 @@ window.BEPLAN_PROJECTS = [
  {
   "slug": "carl-zeiss",
   "sector": "offices",
-  "name": "Carl Zeiss Shared Services",
+  "name": "ZEISS Shared Services",
   "place": "Poznań",
   "area": 1500,
   "image": "assets/work/carl-zeiss.webp?v=2"
@@ -67,7 +67,7 @@ window.BEPLAN_PROJECTS = [
  {
   "slug": "carl-zeiss-headquarters-lisbon",
   "sector": "offices",
-  "name": "Carl Zeiss Offices",
+  "name": "ZEISS Vision Offices LISBON",
   "place": "Lisbon",
   "area": 450,
   "image": "assets/work/carl-zeiss-headquarters-lisbon.webp?v=2"
@@ -75,7 +75,7 @@ window.BEPLAN_PROJECTS = [
  {
   "slug": "carl-zeiss-headquarters",
   "sector": "offices",
-  "name": "Carl Zeiss Meditec S.A.S.",
+  "name": "ZEISS MEDITEC S.A.S PARIS",
   "place": "Paris",
   "area": 800,
   "image": "assets/work/carl-zeiss-headquarters.webp?v=2"
@@ -83,7 +83,7 @@ window.BEPLAN_PROJECTS = [
  {
   "slug": "carl-zeiss-center-lljubljana-slovenia",
   "sector": "offices",
-  "name": "Carl Zeiss Offices",
+  "name": "ZEISS Quality Excellence Center SLOVENIA",
   "place": "Ljubljana, Slovenia",
   "area": 300,
   "image": "assets/work/carl-zeiss-center-lljubljana-slovenia.webp?v=2"
@@ -91,7 +91,7 @@ window.BEPLAN_PROJECTS = [
  {
   "slug": "carl-zeiss-academy-africa-johannesburg-south-africa",
   "sector": "offices",
-  "name": "ZEISS Academy Africa",
+  "name": "ZEISS South Africa Learning Center",
   "place": "Johannesburg, South Africa",
   "area": 290,
   "image": "assets/work/carl-zeiss-academy-africa-johannesburg-south-africa.webp?v=2"
@@ -99,15 +99,15 @@ window.BEPLAN_PROJECTS = [
  {
   "slug": "carl-zeiss-ankara-turkey",
   "sector": "offices",
-  "name": "Carl Zeiss Offices",
-  "place": "Ankara, Turkey",
+  "name": "Carl Zeiss Excellence Centre",
+  "place": "Ankara, Türkiye",
   "area": 1900,
   "image": "assets/work/carl-zeiss-ankara-turkey.webp?v=2"
  },
  {
   "slug": "carl-zeiss-belgrade-serbia",
   "sector": "offices",
-  "name": "Carl Zeiss Offices",
+  "name": "ZEISS Quality Excellence Center",
   "place": "Belgrade, Serbia",
   "area": 370,
   "image": "assets/work/carl-zeiss-belgrade-serbia.webp?v=2"
@@ -115,7 +115,7 @@ window.BEPLAN_PROJECTS = [
  {
   "slug": "unicredit-main-headquarters",
   "sector": "offices",
-  "name": "UniCredit Offices",
+  "name": "UNICREDIT Offices",
   "place": "Business Garden, Warsaw",
   "area": 1400,
   "image": "assets/work/unicredit-main-headquarters.webp?v=2"
@@ -123,7 +123,7 @@ window.BEPLAN_PROJECTS = [
  {
   "slug": "nespresso-main-offices",
   "sector": "offices",
-  "name": "Nespresso Offices",
+  "name": "Nespresso Headquarters",
   "place": "UBC, Warsaw",
   "area": 1100,
   "image": "assets/work/nespresso-main-offices.webp?v=2"
@@ -131,7 +131,7 @@ window.BEPLAN_PROJECTS = [
  {
   "slug": "chep-polska-main-headquarters",
   "sector": "offices",
-  "name": "CHEP Polska Offices",
+  "name": "Chep Polska Headquarters",
   "place": "Mokotów Business Center, Warsaw",
   "area": 1400,
   "image": "assets/work/chep-polska-main-headquarters.webp?v=2"
@@ -139,7 +139,7 @@ window.BEPLAN_PROJECTS = [
  {
   "slug": "eiffage-polska-main-headquarters",
   "sector": "offices",
-  "name": "Eiffage Offices",
+  "name": "Eiffage Poland",
   "place": "Warsaw",
   "area": 1500,
   "image": "assets/work/eiffage-polska-main-headquarters.webp?v=2"
@@ -163,7 +163,7 @@ window.BEPLAN_PROJECTS = [
  {
   "slug": "bouygues-immobilier-main-offices",
   "sector": "offices",
-  "name": "Bouygues Immobilier Offices",
+  "name": "Bouygues Immobilier Main Offices",
   "place": "IBC, Warsaw",
   "area": 2400,
   "image": "assets/work/bouygues-immobilier-main-offices.webp?v=2"
@@ -171,7 +171,7 @@ window.BEPLAN_PROJECTS = [
  {
   "slug": "sttas-europe-main-offices",
   "sector": "offices",
-  "name": "STTAS Offices",
+  "name": "STTAS Headquarters",
   "place": "Business Garden, Warsaw",
   "area": 1600,
   "image": "assets/work/sttas-europe-main-offices.webp?v=2"
@@ -211,7 +211,7 @@ window.BEPLAN_PROJECTS = [
  {
   "slug": "bd-promotors-offices-barcelona",
   "sector": "offices",
-  "name": "BD Promotors Offices",
+  "name": "BD Promotors",
   "place": "Barcelona",
   "area": 1300,
   "image": "assets/work/bd-promotors-offices-barcelona.webp?v=2"
@@ -283,7 +283,7 @@ window.BEPLAN_PROJECTS = [
  {
   "slug": "trinity-park-main-reception-area",
   "sector": "offices",
-  "name": "Trinity Park Reception",
+  "name": "Trinity Park reception area",
   "place": "Warsaw",
   "area": 400,
   "image": "assets/work/trinity-park-main-reception-area.webp?v=2"
@@ -291,7 +291,7 @@ window.BEPLAN_PROJECTS = [
  {
   "slug": "ernst-young",
   "sector": "offices",
-  "name": "EY Reception Area",
+  "name": "EY reception area",
   "place": "Rondo 1, Warsaw",
   "area": 200,
   "image": "assets/work/ernst-young.webp?v=2"
