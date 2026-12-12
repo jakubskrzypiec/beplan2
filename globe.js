@@ -105,6 +105,11 @@ function drawProjectGlobe(context) {
       lastDraw = null;
       return;
     }
+    // The globe turns slowly, so 60 redraws a second are plenty even on 120/144 Hz screens.
+    if (lastDraw !== null && now - lastDraw < 15) {
+      request = requestAnimationFrame(tick);
+      return;
+    }
     if (lastDraw !== null) {
       step = Math.min(now - lastDraw, 64);
       elapsed += step;
@@ -180,13 +185,16 @@ function drawCities(context, projection, cities, globeCenter, width, height, ste
     context.strokeStyle = `rgba(111,163,218,${(0.55 * (1 - pulse) * city.dot).toFixed(3)})`;
     context.lineWidth = 1;
     context.stroke();
+    // Soft glow as a plain translucent disc: canvas shadowBlur is costly when redrawn every frame.
+    const core = index < 3 ? 3.2 : 2.2;
     context.beginPath();
-    context.arc(x, y, index < 3 ? 3.2 : 2.2, 0, Math.PI * 2);
-    context.shadowBlur = 12;
-    context.shadowColor = '#4785c5';
+    context.arc(x, y, core * 2.6, 0, Math.PI * 2);
+    context.fillStyle = 'rgba(71,133,197,.28)';
+    context.fill();
+    context.beginPath();
+    context.arc(x, y, core, 0, Math.PI * 2);
     context.fillStyle = '#6fa3da';
     context.fill();
-    context.shadowBlur = 0;
 
     if (index >= (compact ? 8 : 11)) continue;
     const textWidth = context.measureText(city.name).width;

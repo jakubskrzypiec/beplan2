@@ -17,10 +17,10 @@
     const delay = Math.min(order, 6) * 90;
     const k = kind.get(el);
     el.style.removeProperty('opacity');
+    // Only opacity and transform are animated: the GPU handles them without repainting the page.
     if (k === 'statement') {
       el.animate(
-        [{ opacity: 0, transform: 'translateY(.35em)', clipPath: 'inset(0 0 100% 0)' },
-         { opacity: 1, transform: 'none', clipPath: 'inset(0 0 -20% 0)' }],
+        [{ opacity: 0, transform: 'translateY(.45em)' }, { opacity: 1, transform: 'none' }],
         { duration: 1100, delay, easing: ease, fill: 'backwards' },
       );
     } else if (k === 'text') {
@@ -34,9 +34,13 @@
         { duration: 950, delay, easing: ease, fill: 'backwards' },
       );
     } else if (k === 'photo') {
+      // Start from the photo's own resting transform (some are already scaled slightly), so the
+      // animation stays on the compositor ('add' compositing would push it back to the main thread).
+      const base = getComputedStyle(el).transform;
+      const rest = base && base !== 'none' ? base : 'scale(1)';
       el.animate(
-        [{ transform: 'scale(1.1)' }, { transform: 'scale(1)' }],
-        { duration: 1700, delay, easing: ease, fill: 'backwards', composite: 'add' },
+        [{ transform: `${rest} scale(1.08)` }, { transform: rest }],
+        { duration: 1500, delay, easing: ease, fill: 'backwards' },
       );
     }
   }

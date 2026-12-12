@@ -272,14 +272,12 @@
   align-items: center;
   gap: 10px;
   border: 1px solid #ffffff8c;
-  background: #0000004d;
+  background: #000000a6;
   color: #fff;
   font: 500 12px/1 var(--heading);
   letter-spacing: .14em;
   text-transform: uppercase;
   cursor: pointer;
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
   transition: background .3s ease, border-color .3s ease, color .3s ease;
 }
 .map-open:hover, .map-open:focus-visible { background: var(--blue); border-color: var(--blue); }
@@ -413,14 +411,12 @@
   gap: 10px;
   padding: 11px 14px;
   border: 1px solid #ffffff8c;
-  background: #0000004d;
+  background: #000000a6;
   color: #fff;
   font: 500 12px/1 var(--heading);
   letter-spacing: .14em;
   text-transform: uppercase;
   cursor: pointer;
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
   transition: background .3s ease, border-color .3s ease;
 }
 .frame-top:hover, .frame-top:focus-visible { background: #fff; border-color: #fff; color: #0b0b0b; }

@@ -482,6 +482,14 @@ if (heroVideos.length && heroReel && !reducedMotion.matches && !navigator.connec
   });
   buttons.forEach((button, i) => button.addEventListener('click', () => playFilm(i)));
   playFilm(0);
+  // Pause the film while the hero is off screen, so decoding video does not compete with scrolling.
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      const film = heroVideos[1 - front];
+      if (entry.isIntersecting) film.play().catch(() => {});
+      else heroVideos.forEach((video) => video.pause());
+    }).observe(heroReel.closest('section') || heroVideos[0]);
+  }
 }
 
 // Header: transparent over the hero, hides while scrolling down, comes back on the way up.
