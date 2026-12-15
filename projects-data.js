@@ -331,7 +331,7 @@ window.BEPLAN_PROJECTS = [
  {
   "slug": "penthouse-passeig-de-gracia",
   "sector": "residential",
-  "name": "Penthouse Passeig de Gràcia",
+  "name": "Penthouse Paseo de Gracia",
   "place": "Barcelona",
   "area": 800,
   "image": "assets/work/penthouse-passeig-de-gracia.webp?v=2"
@@ -339,7 +339,7 @@ window.BEPLAN_PROJECTS = [
  {
   "slug": "zlota-44-level-46",
   "sector": "residential",
-  "name": "Złota 44, 46th floor",
+  "name": "Złota 44, floor 46",
   "place": "Warsaw",
   "area": 220,
   "image": "assets/work/zlota-44-level-46.webp?v=2"
@@ -347,7 +347,7 @@ window.BEPLAN_PROJECTS = [
  {
   "slug": "zlota-44-residential-building",
   "sector": "residential",
-  "name": "Złota 44, 42nd floor",
+  "name": "Złota 44, floor 42",
   "place": "Warsaw",
   "area": 400,
   "image": "assets/work/zlota-44-residential-building.webp?v=2"
@@ -355,7 +355,7 @@ window.BEPLAN_PROJECTS = [
  {
   "slug": "kolorowe-osiedle",
   "sector": "residential",
-  "name": "Residential Project Gorzów",
+  "name": "Residential Development",
   "place": "Gorzów Wielkopolski",
   "area": 15000,
   "image": "assets/work/kolorowe-osiedle.webp?v=2"

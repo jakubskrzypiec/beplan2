@@ -765,9 +765,33 @@ window.BEPLAN_DETAILS = {
   "blocks": [
    {
     "type": "p",
-    "text": "A four-storey residence blending traditional Indonesian architecture with modern design. Marble floors, upholstered fabric walls and refined bathrooms give it a calm, luxurious character.",
-    "pl": "Czterokondygnacyjna rezydencja łącząca tradycyjną architekturę Indonezji z nowoczesnym designem. Marmurowe posadzki, ściany obite tkaniną i wyrafinowane łazienki nadają jej spokojny, luksusowy charakter.",
-    "es": "Una residencia de cuatro plantas que une la arquitectura tradicional indonesia con el diseño moderno. Suelos de mármol, paredes tapizadas y baños refinados le dan un carácter sereno y lujoso."
+    "text": "The design and construction of the Indonesian Ambassador’s Residence in Warsaw is an extraordinary project, a four-story single-family home that harmoniously blends traditional Indonesian architectural elements with modern design. This residence reflects the rich cultural heritage of Indonesia while embracing contemporary comforts and functionality.",
+    "pl": "Projekt i budowa rezydencji Ambasadora Indonezji w Warszawie to wyjątkowa realizacja: czterokondygnacyjny dom jednorodzinny, który harmonijnie łączy tradycyjne elementy architektury indonezyjskiej z nowoczesnym designem. Rezydencja oddaje bogate dziedzictwo kulturowe Indonezji, zapewniając jednocześnie współczesny komfort i funkcjonalność.",
+    "es": "El diseño y la construcción de la Residencia del Embajador de Indonesia en Varsovia es un proyecto extraordinario: una vivienda unifamiliar de cuatro plantas que combina en armonía elementos de la arquitectura tradicional indonesia con un diseño moderno. La residencia refleja el rico patrimonio cultural de Indonesia sin renunciar al confort y la funcionalidad contemporáneos."
+   },
+   {
+    "type": "p",
+    "text": "The floors are elegantly finished with marble, adding a sense of luxury and sophistication to the entire residence. The walls are adorned with high-quality, upholstered fabric, creating a soft, refined atmosphere throughout the space.",
+    "pl": "Posadzki wykończono elegancko marmurem, co nadaje całej rezydencji luksusowy i wyrafinowany charakter. Ściany pokrywa wysokiej jakości tapicerowana tkanina, tworząc we wnętrzach miękką, wysmakowaną atmosferę.",
+    "es": "Los suelos están elegantemente acabados en mármol, lo que aporta lujo y sofisticación a toda la residencia. Las paredes se revisten con tejido tapizado de alta calidad, creando un ambiente suave y refinado en todos los espacios."
+   },
+   {
+    "type": "p",
+    "text": "The residence includes six bathrooms, each designed with exquisite attention to detail, incorporating high-end fixtures and finishes to ensure both style and comfort. The spacious living room is an open and airy area, ideal for both relaxation and entertaining, with large windows offering ample natural light.",
+    "pl": "Rezydencja ma sześć łazienek, zaprojektowanych z ogromną dbałością o detal, z armaturą i wykończeniami najwyższej klasy, które łączą styl i komfort. Przestronny salon to otwarta, pełna powietrza strefa, idealna zarówno do odpoczynku, jak i przyjmowania gości, a duże okna wpuszczają mnóstwo światła dziennego.",
+    "es": "La residencia cuenta con seis baños, diseñados con una exquisita atención al detalle y con griferías y acabados de alta gama que garantizan estilo y confort. El amplio salón es un espacio abierto y diáfano, ideal tanto para descansar como para recibir, con grandes ventanales que aportan abundante luz natural."
+   },
+   {
+    "type": "p",
+    "text": "In total, the residence features seven bedrooms, two of which are specifically designed as guest rooms, offering privacy and comfort for visitors. Each room is carefully designed with unique touches that reflect the traditional Indonesian aesthetic, such as intricate woodwork and artisanal craftsmanship, while still maintaining a modern flair.",
+    "pl": "W sumie rezydencja ma siedem sypialni, z czego dwie zaprojektowano jako pokoje gościnne, zapewniające odwiedzającym prywatność i wygodę. Każde pomieszczenie ma niepowtarzalne akcenty nawiązujące do tradycyjnej estetyki indonezyjskiej — misterne zdobienia w drewnie i rzemieślnicze wykonanie — zachowując przy tym nowoczesny charakter.",
+    "es": "En total, la residencia dispone de siete dormitorios, dos de ellos concebidos como habitaciones de invitados que ofrecen privacidad y comodidad a las visitas. Cada estancia está cuidadosamente diseñada con detalles únicos que evocan la estética tradicional indonesia, como la minuciosa carpintería y la artesanía, sin perder un aire moderno."
+   },
+   {
+    "type": "p",
+    "text": "The overall architectural design and interior layout of the residence represent a seamless fusion of cultural heritage and modern luxury, making it a truly unique and exceptional home for the Ambassador.",
+    "pl": "Architektura i układ wnętrz rezydencji tworzą płynne połączenie dziedzictwa kulturowego i nowoczesnego luksusu, czyniąc ją naprawdę wyjątkowym domem dla Ambasadora.",
+    "es": "El diseño arquitectónico y la distribución interior de la residencia logran una fusión perfecta entre patrimonio cultural y lujo moderno, convirtiéndola en un hogar verdaderamente único y excepcional para el Embajador."
    }
   ],
   "photos": 50
@@ -776,9 +800,21 @@ window.BEPLAN_DETAILS = {
   "blocks": [
    {
     "type": "p",
-    "text": "A private residence combining contemporary comfort with timeless elegance. Wooden ceilings, timber floors, custom furniture and large windows to the garden create a warm, natural home.",
-    "pl": "Prywatna rezydencja łącząca współczesny komfort z ponadczasową elegancją. Drewniane stropy, podłogi z drewna, meble na zamówienie i duże okna na ogród tworzą ciepły, naturalny dom.",
-    "es": "Una residencia privada que une confort contemporáneo y elegancia atemporal. Techos y suelos de madera, mobiliario a medida y grandes ventanales al jardín crean un hogar cálido y natural."
+    "text": "This family home in Konstancin-Jeziorna pairs refined European detailing with the generous proportions of an American-style residence. On the ground floor, a central hall connects the living room, dining room and kitchen. Two open staircases lead to an upper-level bridge that provides access to four bedrooms, including the principal suite.",
+    "pl": "Ten rodzinny dom w Konstancinie-Jeziornie łączy wyrafinowane europejskie detale z hojnymi proporcjami rezydencji w amerykańskim stylu. Na parterze centralny hol łączy salon, jadalnię i kuchnię. Dwie otwarte klatki schodowe prowadzą na kładkę na piętrze, z której wchodzi się do czterech sypialni, w tym do głównego apartamentu.",
+    "es": "Esta vivienda familiar en Konstancin-Jeziorna combina un refinado detalle europeo con las generosas proporciones de una residencia de estilo americano. En la planta baja, un vestíbulo central conecta el salón, el comedor y la cocina. Dos escaleras abiertas conducen a una pasarela en la planta superior que da acceso a cuatro dormitorios, incluida la suite principal."
+   },
+   {
+    "type": "p",
+    "text": "In the private quarters, marble and onyx sit alongside brass, bronze, lacquer and mirrored glass. Silk and wool soften these finishes, bringing warmth and texture to the bedrooms.",
+    "pl": "W części prywatnej marmur i onyks sąsiadują z mosiądzem, brązem, lakierem i lustrzanym szkłem. Jedwab i wełna łagodzą te wykończenia, wnosząc do sypialni ciepło i fakturę.",
+    "es": "En la zona privada, el mármol y el ónice conviven con latón, bronce, laca y vidrio espejado. La seda y la lana suavizan estos acabados y aportan calidez y textura a los dormitorios."
+   },
+   {
+    "type": "p",
+    "text": "The central hall and open staircases bring a sense of occasion to the shared spaces, while the softer textures upstairs give the bedrooms a quieter, more intimate character. Together, these spaces give the family room to gather and retreat throughout the day.",
+    "pl": "Centralny hol i otwarte schody nadają wspólnym przestrzeniom odświętny charakter, a miększe faktury na piętrze sprawiają, że sypialnie są cichsze i bardziej kameralne. Razem dają rodzinie miejsce, by w ciągu dnia spotykać się i odpoczywać we własnym gronie.",
+    "es": "El vestíbulo central y las escaleras abiertas dan solemnidad a los espacios comunes, mientras que las texturas más suaves de la planta superior otorgan a los dormitorios un carácter más tranquilo e íntimo. En conjunto, ofrecen a la familia lugares para reunirse y para retirarse a lo largo del día."
    }
   ],
   "photos": 26
@@ -787,9 +823,21 @@ window.BEPLAN_DETAILS = {
   "blocks": [
    {
     "type": "p",
-    "text": "A family residence in Konstancin with timber ceilings, warm wooden floors and large windows to the garden. Comfortable living and dining areas, a bright kitchen and calm bathrooms make a welcoming home.",
-    "pl": "Rodzinna rezydencja w Konstancinie z drewnianymi stropami, ciepłymi podłogami z drewna i dużymi oknami na ogród. Wygodne strefy dzienne i jadalnia, jasna kuchnia i spokojne łazienki tworzą przytulny dom.",
-    "es": "Una residencia familiar en Konstancin con techos de madera, cálidos suelos de madera y grandes ventanales al jardín. Cómodas zonas de estar y comedor, una cocina luminosa y baños tranquilos crean un hogar acogedor."
+    "text": "This private residence in Konstancin-Jeziorna combines contemporary comfort with timeless elegance and a warm, natural character. The interior design features exposed wooden ceilings, natural timber flooring, custom-made furniture, and carefully integrated architectural lighting, creating a harmonious and welcoming living environment.",
+    "pl": "Ta prywatna rezydencja w Konstancinie-Jeziornie łączy współczesny komfort z ponadczasową elegancją i ciepłym, naturalnym charakterem. We wnętrzach pojawiają się odsłonięte drewniane stropy, podłogi z naturalnego drewna, meble na wymiar i starannie zintegrowane oświetlenie architektoniczne, tworząc harmonijne i przyjazne miejsce do życia.",
+    "es": "Esta residencia privada en Konstancin-Jeziorna combina el confort contemporáneo con una elegancia atemporal y un carácter cálido y natural. El interiorismo incluye techos de madera vista, suelos de madera natural, mobiliario a medida y una iluminación arquitectónica cuidadosamente integrada, creando un entorno armonioso y acogedor."
+   },
+   {
+    "type": "p",
+    "text": "The project includes spacious living and dining areas, a functional kitchen, comfortable bedrooms, and elegant bathrooms. Large windows establish a strong connection between the interiors and the surrounding garden, bringing natural light into the living spaces.",
+    "pl": "Projekt obejmuje przestronny salon i jadalnię, funkcjonalną kuchnię, wygodne sypialnie i eleganckie łazienki. Duże okna mocno łączą wnętrza z otaczającym ogrodem i wpuszczają światło dzienne do części dziennej.",
+    "es": "El proyecto incluye amplias zonas de estar y comedor, una cocina funcional, dormitorios confortables y baños elegantes. Los grandes ventanales crean una fuerte conexión entre los interiores y el jardín que los rodea, llevando luz natural a las estancias."
+   },
+   {
+    "type": "p",
+    "text": "A refined combination of natural materials, warm colours, decorative artwork, and carefully selected furnishings creates a sophisticated yet relaxed atmosphere, balancing functionality, comfort, and individual character.",
+    "pl": "Wyrafinowane połączenie naturalnych materiałów, ciepłych kolorów, dzieł sztuki i starannie dobranego wyposażenia tworzy wysmakowaną, a zarazem swobodną atmosferę, w której funkcjonalność i komfort idą w parze z indywidualnym charakterem.",
+    "es": "Una refinada combinación de materiales naturales, colores cálidos, obras de arte y mobiliario cuidadosamente seleccionado crea un ambiente sofisticado y a la vez relajado, que equilibra funcionalidad, confort y carácter propio."
    }
   ],
   "photos": 18
@@ -809,9 +857,15 @@ window.BEPLAN_DETAILS = {
   "blocks": [
    {
     "type": "p",
-    "text": "An 800 m² penthouse with views across Paseo de Gràcia. Stucco and mahogany, leather-clad doors, Thassos marble and a Bulthaup kitchen make it one of the city’s most refined residences.",
-    "pl": "Penthouse o powierzchni 800 m² z widokiem na Paseo de Gràcia. Stiuk i mahoń, drzwi obite skórą, marmur Thassos i kuchnia Bulthaup czynią go jedną z najbardziej wyrafinowanych rezydencji w mieście.",
-    "es": "Un ático de 800 m² con vistas al Paseo de Gràcia. Estuco y caoba, puertas tapizadas en piel, mármol Thassos y una cocina Bulthaup lo convierten en una de las residencias más refinadas de la ciudad."
+    "text": "Overlooking Barcelona’s Passeig de Gràcia, this penthouse pairs sweeping city views with a restrained, monochromatic palette. Stucco and richly grained mahogany bring texture to the living spaces, while leather-clad doors add a tactile detail.",
+    "pl": "Ten penthouse z widokiem na barceloński Passeig de Gràcia łączy rozległą panoramę miasta z powściągliwą, monochromatyczną paletą barw. Stiuk i mahoń o wyrazistym usłojeniu nadają fakturę strefom dziennym, a drzwi obite skórą dodają detalu, który chce się dotknąć.",
+    "es": "Con vistas al Passeig de Gràcia de Barcelona, este ático combina amplias panorámicas de la ciudad con una paleta monocromática y contenida. El estuco y la caoba de veta intensa aportan textura a las zonas de estar, y las puertas revestidas de piel añaden un detalle táctil."
+   },
+   {
+    "type": "p",
+    "text": "White Thassos marble gives the main bathroom a luminous finish, and a fully equipped bulthaup kitchen continues the clean lines of the interior. Across the 800 m² residence, the material detailing gives the generous spaces the warmth and intimacy of a family home.",
+    "pl": "Biały marmur Thassos nadaje głównej łazience jasne, świetliste wykończenie, a w pełni wyposażona kuchnia bulthaup kontynuuje czyste linie wnętrza. Na całych 800 m² dbałość o materiały i detale daje przestronnym wnętrzom ciepło i intymność domu rodzinnego.",
+    "es": "El mármol blanco de Thassos da al baño principal un acabado luminoso, y una cocina bulthaup totalmente equipada continúa las líneas limpias del interior. En los 800 m² de la residencia, el detalle de los materiales aporta a los amplios espacios la calidez y la intimidad de un hogar familiar."
    }
   ],
   "photos": 17
@@ -820,9 +874,15 @@ window.BEPLAN_DETAILS = {
   "blocks": [
    {
     "type": "p",
-    "text": "A 220 m² apartment on the 46th floor of Złota 44 with panoramic views of Warsaw. American walnut floors and white marble bathrooms bring warmth and elegance to the interior.",
-    "pl": "Apartament o powierzchni 220 m² na 46. piętrze Złotej 44 z panoramicznym widokiem na Warszawę. Podłogi z orzecha amerykańskiego i łazienki z białego marmuru dodają wnętrzu ciepła i elegancji.",
-    "es": "Un apartamento de 220 m² en la planta 46 de Złota 44 con vistas panorámicas de Varsovia. Suelos de nogal americano y baños de mármol blanco aportan calidez y elegancia."
+    "text": "Located on the 46th floor of Warsaw’s landmark Złota 44 tower, this 220 m² apartment pairs panoramic skyline views with warm, contemporary interiors. Floor-to-ceiling windows bring natural light deep into the living spaces, highlighting the grain of the American walnut herringbone flooring. Bespoke cabinetry and custom-made furniture carry the same attention to detail from the kitchen and living areas through to the dressing room.",
+    "pl": "Ten apartament o powierzchni 220 m² na 46. piętrze warszawskiego wieżowca Złota 44 łączy panoramiczne widoki na miasto z ciepłymi, współczesnymi wnętrzami. Okna od podłogi do sufitu wpuszczają światło dzienne głęboko do strefy dziennej, podkreślając usłojenie jodełki z amerykańskiego orzecha. Zabudowy i meble na wymiar przenoszą tę samą dbałość o detal z kuchni i salonu aż do garderoby.",
+    "es": "Situado en la planta 46 de la emblemática torre Złota 44 de Varsovia, este apartamento de 220 m² combina vistas panorámicas del skyline con unos interiores cálidos y contemporáneos. Los ventanales de suelo a techo llevan la luz natural hasta el fondo de las zonas de estar y realzan la veta del suelo en espiga de nogal americano. Los armarios y el mobiliario a medida mantienen la misma atención al detalle desde la cocina y el salón hasta el vestidor."
+   },
+   {
+    "type": "p",
+    "text": "In the bathrooms, white Carrara marble wraps the floors, walls and vanity tops. Its subtle veining is brought out by soft lighting and complemented by Dornbracht fittings, also used in the kitchen. The richness of the walnut and the quiet tones of the marble give the apartment an understated elegance, leaving the Warsaw skyline as the focal point.",
+    "pl": "W łazienkach biały marmur Carrara pokrywa posadzki, ściany i blaty umywalek. Jego delikatne użylenie wydobywa miękkie światło, a dopełnia armatura Dornbracht, zastosowana także w kuchni. Bogactwo orzecha i spokojne tony marmuru nadają apartamentowi stonowaną elegancję, pozostawiając główną rolę panoramie Warszawy.",
+    "es": "En los baños, el mármol blanco de Carrara reviste suelos, paredes y encimeras. Su sutil veteado se realza con una iluminación suave y se complementa con la grifería Dornbracht, utilizada también en la cocina. La riqueza del nogal y los tonos serenos del mármol dan al apartamento una elegancia discreta, dejando el skyline de Varsovia como protagonista."
    }
   ],
   "photos": 9
@@ -831,9 +891,15 @@ window.BEPLAN_DETAILS = {
   "blocks": [
    {
     "type": "p",
-    "text": "Fit-out of an apartment on the 42nd floor of the Złota 44 tower in Warsaw.",
-    "pl": "Wykończenie apartamentu na 42. piętrze wieżowca Złota 44 w Warszawie.",
-    "es": "Acondicionamiento de un apartamento en la planta 42 de la torre Złota 44 de Varsovia."
+    "text": "On the 42nd floor of Złota 44, wraparound windows frame panoramic views of Warsaw, with the Palace of Culture and Science just beyond the dining table. The kitchen, dining and living areas share an open plan, linked by warm herringbone flooring. Exposed concrete columns give the interior a more architectural feel, softened by curved seating, textured fabrics and warm lighting.",
+    "pl": "Na 42. piętrze Złotej 44 okna otaczające mieszkanie kadrują panoramę Warszawy, z Pałacem Kultury i Nauki tuż za stołem jadalnym. Kuchnia, jadalnia i salon tworzą otwartą przestrzeń połączoną ciepłą podłogą w jodełkę. Odsłonięte betonowe słupy nadają wnętrzu bardziej architektoniczny charakter, złagodzony obłymi siedziskami, fakturowanymi tkaninami i ciepłym światłem.",
+    "es": "En la planta 42 de Złota 44, unos ventanales envolventes enmarcan vistas panorámicas de Varsovia, con el Palacio de la Cultura y la Ciencia justo detrás de la mesa del comedor. Cocina, comedor y salón comparten una planta abierta unida por un cálido suelo en espiga. Los pilares de hormigón visto dan al interior un carácter más arquitectónico, suavizado por asientos curvos, tejidos con textura y una iluminación cálida."
+   },
+   {
+    "type": "p",
+    "text": "In the kitchen, white cabinetry and a timber-clad island are paired with dark, veined stone. The bathroom carries that interplay of light and dark into a more intimate space, with white marble surfaces, a black feature wall and a floating timber vanity. Concealed lighting picks out the veining, while the living area takes on a warmer glow as the city lights come on.",
+    "pl": "W kuchni białe szafki i wyspa obłożona drewnem zestawione są z ciemnym, użylonym kamieniem. Łazienka przenosi tę grę jasności i ciemności do bardziej kameralnej przestrzeni: białe marmurowe powierzchnie, czarna ściana akcentowa i podwieszana drewniana szafka umywalkowa. Ukryte oświetlenie wydobywa użylenie kamienia, a salon nabiera cieplejszego blasku, gdy zapalają się światła miasta.",
+    "es": "En la cocina, los armarios blancos y una isla revestida de madera se combinan con una piedra oscura y veteada. El baño lleva ese juego de claros y oscuros a un espacio más íntimo, con superficies de mármol blanco, una pared negra protagonista y un mueble de lavabo suspendido de madera. La iluminación oculta resalta el veteado, mientras el salón adquiere un brillo más cálido cuando se encienden las luces de la ciudad."
    }
   ],
   "photos": 4
@@ -842,9 +908,21 @@ window.BEPLAN_DETAILS = {
   "blocks": [
    {
     "type": "p",
-    "text": "A residential estate with modern architecture, eco-friendly materials and green areas. The first stage delivered two four-storey buildings with 110 apartments, out of 400 planned.",
-    "pl": "Osiedle mieszkaniowe z nowoczesną architekturą, ekologicznymi materiałami i terenami zielonymi. Pierwszy etap to dwa czterokondygnacyjne budynki ze 110 mieszkaniami z 400 planowanych.",
-    "es": "Un conjunto residencial con arquitectura moderna, materiales ecológicos y zonas verdes. La primera fase entregó dos edificios de cuatro plantas con 110 viviendas de las 400 previstas."
+    "text": "Set in a quiet residential neighbourhood, the development combines contemporary architecture and environmentally considerate materials with generous landscaped spaces. The site has easy connections to the city centre, with shopping centres and leisure facilities nearby.",
+    "pl": "Osiedle położone w spokojnej, mieszkaniowej okolicy łączy współczesną architekturę i przyjazne środowisku materiały z dużą ilością zagospodarowanej zieleni. Ma dobre połączenie z centrum miasta, a w pobliżu znajdują się centra handlowe i miejsca rekreacji.",
+    "es": "Situada en un tranquilo barrio residencial, la promoción combina arquitectura contemporánea y materiales respetuosos con el medio ambiente con amplios espacios ajardinados. Tiene buenas conexiones con el centro de la ciudad y cuenta con centros comerciales e instalaciones de ocio en las cercanías."
+   },
+   {
+    "type": "p",
+    "text": "Glazed balconies and bold red accents give the four-storey buildings a distinctive identity. At ground level, private terraces open onto planted areas, while shared courtyards, pedestrian paths and a children’s playground give residents space to relax and spend time outdoors. The layout leaves room between buildings for lawns, trees and seating.",
+    "pl": "Przeszklone balkony i wyraziste czerwone akcenty nadają czterokondygnacyjnym budynkom rozpoznawalny charakter. Na parterze prywatne tarasy wychodzą na zieleń, a wspólne dziedzińce, ścieżki piesze i plac zabaw dają mieszkańcom miejsce do odpoczynku na świeżym powietrzu. Między budynkami zostawiono przestrzeń na trawniki, drzewa i ławki.",
+    "es": "Los balcones acristalados y los intensos acentos rojos dan a los edificios de cuatro plantas una identidad propia. En planta baja, las terrazas privadas se abren a zonas ajardinadas, y los patios comunes, los caminos peatonales y un parque infantil ofrecen a los vecinos espacio para relajarse y pasar tiempo al aire libre. La distribución deja espacio entre los edificios para césped, árboles y bancos."
+   },
+   {
+    "type": "p",
+    "text": "Completed in April 2011, the first phase delivered 110 apartments across two four-storey buildings. The wider development was planned in stages to accommodate 400 apartments.",
+    "pl": "Pierwszy etap, ukończony w kwietniu 2011 roku, objął 110 mieszkań w dwóch czterokondygnacyjnych budynkach. Całe osiedle zaplanowano etapami na 400 mieszkań.",
+    "es": "La primera fase, terminada en abril de 2011, entregó 110 viviendas en dos edificios de cuatro plantas. El conjunto se planificó por fases para albergar 400 viviendas."
    }
   ],
   "photos": 10
