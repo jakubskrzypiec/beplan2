@@ -37,7 +37,7 @@ window.BEPLAN_PROJECTS = [
   "sector": "offices",
   "name": "GROUPON Offices",
   "place": "Atlas Tower, Warsaw",
-  "area": 2700,
+  "area": "3000",
   "image": "assets/work/groupon-headquarters.webp?v=2"
  },
  {
@@ -403,7 +403,7 @@ window.BEPLAN_PROJECTS = [
  {
   "slug": "polski-semon-gourmet-malaga-spain",
   "sector": "retail",
-  "name": "Semon Restaurant",
+  "name": "Semon Restaurant & Gourmet Deli",
   "place": "Marbella, Spain",
   "area": 400,
   "image": "assets/work/polski-semon-gourmet-malaga-spain.webp?v=2"

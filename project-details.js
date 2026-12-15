@@ -931,9 +931,15 @@ window.BEPLAN_DETAILS = {
   "blocks": [
    {
     "type": "p",
-    "text": "A 1,500 m² state-of-the-art dealership with a service facility, client lounges and a merchandise shop. BEPLAN delivered the execution design and project management.",
-    "pl": "Nowoczesny salon o powierzchni 1500 m² z serwisem, strefami dla klientów i sklepem z gadżetami marki. BEPLAN odpowiadał za projekt wykonawczy i zarządzanie projektem.",
-    "es": "Un concesionario de 1.500 m² de última generación con taller, zonas para clientes y tienda de productos de la marca. BEPLAN realizó el proyecto de ejecución y la dirección del proyecto."
+    "text": "A full-height glazed façade turns the Mercedes-Benz showroom into a street-facing gallery, with illuminated circular platforms drawing attention to featured vehicles. Inside, an open display floor gives visitors room to walk around the cars, while a curved glass-and-metal boutique showcases branded merchandise, accessories and vehicle finish samples.",
+    "pl": "Przeszklona na całą wysokość fasada zamienia salon Mercedes-Benz w galerię otwartą na ulicę, a podświetlane okrągłe podesty przyciągają uwagę do wyróżnionych aut. W środku otwarta strefa ekspozycji pozwala swobodnie obejść samochody, a wygięty butik ze szkła i metalu prezentuje gadżety marki, akcesoria i próbki wykończeń pojazdów.",
+    "es": "Una fachada acristalada de altura completa convierte el concesionario Mercedes-Benz en una galería abierta a la calle, con plataformas circulares iluminadas que destacan los vehículos expuestos. En el interior, una zona de exposición abierta permite a los visitantes recorrer los coches, mientras que una boutique curva de vidrio y metal muestra artículos de la marca, accesorios y muestras de acabados."
+   },
+   {
+    "type": "p",
+    "text": "Brushed metal, dark ceilings and blue accent lighting give the exhibition areas a crisp, technical character. Timber flooring and bold orange seating bring warmth to the customer lounges, including a waiting area with a direct view into the service workshop. Glass partitions keep the sales areas and the upper-level meeting room visually connected to the showroom, carrying the sense of openness across both floors.",
+    "pl": "Szczotkowany metal, ciemne sufity i niebieskie akcenty świetlne nadają strefom ekspozycji wyrazisty, techniczny charakter. Drewniana podłoga i intensywnie pomarańczowe siedziska ocieplają strefy dla klientów, w tym poczekalnię z widokiem prosto na warsztat serwisowy. Szklane ścianki łączą wizualnie strefy sprzedaży i salę spotkań na piętrze z salonem, przenosząc poczucie otwartości na obie kondygnacje.",
+    "es": "El metal cepillado, los techos oscuros y la iluminación de acento azul dan a las zonas de exposición un carácter nítido y técnico. El suelo de madera y los asientos en naranja intenso aportan calidez a las zonas de clientes, incluida una sala de espera con vista directa al taller. Las mamparas de vidrio mantienen las zonas de venta y la sala de reuniones de la planta superior conectadas visualmente con la exposición, llevando la sensación de apertura a ambas plantas."
    }
   ],
   "photos": 17
@@ -941,10 +947,22 @@ window.BEPLAN_DETAILS = {
  "galeria-gastronomica-barcelona": {
   "blocks": [
    {
+    "type": "h",
+    "text": "Interior Design & Art Collaboration with Estrella Salietti and Lorenzo Quinn",
+    "pl": "Projekt wnętrz i współpraca artystyczna z Estrellą Salietti i Lorenzo Quinnem",
+    "es": "Interiorismo y colaboración artística con Estrella Salietti y Lorenzo Quinn"
+   },
+   {
     "type": "p",
-    "text": "A restaurant and art gallery combining fine dining with sculptures by Lorenzo Quinn. Natural stone, concrete columns, warm light and glass create an elegant, intimate atmosphere.",
-    "pl": "Restauracja i galeria sztuki łącząca wykwintną kuchnię z rzeźbami Lorenzo Quinna. Naturalny kamień, betonowe kolumny, ciepłe światło i szkło tworzą elegancką, kameralną atmosferę.",
-    "es": "Un restaurante y galería de arte que une alta cocina y esculturas de Lorenzo Quinn. Piedra natural, columnas de hormigón, luz cálida y vidrio crean un ambiente elegante e íntimo."
+    "text": "Conceived as both a fine dining restaurant and a contemporary art gallery, Galería Gastronómica made sculpture part of the dining experience. Developed in collaboration with interior designer Estrella Salietti, the project incorporated works by sculptor Lorenzo Quinn into exhibition areas within the restaurant, allowing guests to encounter the pieces throughout their visit.",
+    "pl": "Pomyślana jednocześnie jako restauracja fine dining i galeria sztuki współczesnej, Galería Gastronómica uczyniła rzeźbę częścią doświadczenia przy stole. Projekt powstał we współpracy z projektantką wnętrz Estrellą Salietti i wprowadził prace rzeźbiarza Lorenzo Quinna do stref ekspozycji w restauracji, tak że goście spotykali je przez cały czas pobytu.",
+    "es": "Concebida a la vez como restaurante de alta cocina y galería de arte contemporáneo, Galería Gastronómica hizo de la escultura parte de la experiencia gastronómica. Desarrollado en colaboración con la interiorista Estrella Salietti, el proyecto integró obras del escultor Lorenzo Quinn en zonas expositivas dentro del restaurante, de modo que los comensales las encontraban a lo largo de su visita."
+   },
+   {
+    "type": "p",
+    "text": "Natural stone and exposed concrete columns gave the interior a textured, understated backdrop for the artwork. Glass elements preserved sightlines through the space, while warm ambient lighting created an intimate setting for dining. The materials and lighting gave the sculptures room to stand out while keeping the restaurant welcoming.",
+    "pl": "Naturalny kamień i odsłonięte betonowe słupy tworzyły dla sztuki fakturowe, stonowane tło. Szklane elementy zachowywały otwarte widoki w głąb wnętrza, a ciepłe światło tworzyło kameralną atmosferę do jedzenia. Materiały i oświetlenie pozwalały rzeźbom się wyróżnić, a restauracja pozostawała przytulna.",
+    "es": "La piedra natural y los pilares de hormigón visto daban al interior un fondo texturizado y sobrio para las obras. Los elementos de vidrio mantenían las visuales a través del espacio, y una cálida iluminación ambiental creaba un entorno íntimo para comer. Los materiales y la luz dejaban destacar a las esculturas sin restar calidez al restaurante."
    }
   ],
   "photos": 23
@@ -953,9 +971,21 @@ window.BEPLAN_DETAILS = {
   "blocks": [
    {
     "type": "p",
-    "text": "A restaurant in Terminal 4 of Madrid-Barajas Airport with views over the terminal. Warm wood, glass partitions, sculptural lighting and red upholstery create a refined place to dine.",
-    "pl": "Restauracja w Terminalu 4 lotniska Madryt-Barajas z widokiem na terminal. Ciepłe drewno, szklane ścianki, rzeźbiarskie oświetlenie i czerwona tapicerka tworzą wyrafinowane miejsce na posiłek.",
-    "es": "Un restaurante en la Terminal 4 del aeropuerto de Madrid-Barajas con vistas a la terminal. Madera cálida, mamparas de vidrio, iluminación escultórica y tapicería roja crean un lugar refinado para comer."
+    "text": "Located in Terminal 4 of Madrid-Barajas Airport, El Madroño Restaurant combines contemporary interior design with a refined and welcoming dining atmosphere.",
+    "pl": "Restauracja El Madroño w Terminalu 4 lotniska Madryt-Barajas łączy współczesny projekt wnętrz z wyrafinowaną i przyjazną atmosferą.",
+    "es": "Situado en la Terminal 4 del Aeropuerto Madrid-Barajas, el restaurante El Madroño combina un interiorismo contemporáneo con un ambiente refinado y acogedor."
+   },
+   {
+    "type": "p",
+    "text": "The project integrates elegant dining areas, intimate private seating, and panoramic views of the airport terminal. Warm natural wood finishes, glass partitions, sophisticated lighting, and carefully selected furnishings create a harmonious balance between comfort, functionality, and architectural character.",
+    "pl": "Projekt łączy eleganckie sale, kameralne miejsca dla mniejszych grup i panoramiczne widoki na terminal. Ciepłe naturalne drewno, szklane ścianki, wyrafinowane oświetlenie i starannie dobrane meble tworzą harmonijną równowagę między komfortem, funkcjonalnością i charakterem architektury.",
+    "es": "El proyecto integra elegantes comedores, zonas reservadas más íntimas y vistas panorámicas a la terminal. Los cálidos acabados de madera natural, las mamparas de vidrio, una iluminación sofisticada y un mobiliario cuidadosamente seleccionado logran un equilibrio armonioso entre confort, funcionalidad y carácter arquitectónico."
+   },
+   {
+    "type": "p",
+    "text": "Distinctive design elements include sculptural lighting features, curved architectural details, rich red upholstery, and bespoke furniture. The restaurant’s layout offers both open dining spaces overlooking the terminal and more intimate areas, creating a premium hospitality experience within the dynamic airport environment.",
+    "pl": "Wyróżniają ją rzeźbiarskie oprawy oświetleniowe, obłe detale architektoniczne, głęboko czerwone obicia i meble na zamówienie. Układ restauracji oferuje zarówno otwarte sale z widokiem na terminal, jak i bardziej kameralne strefy, tworząc gościnność na wysokim poziomie w dynamicznym otoczeniu lotniska.",
+    "es": "Entre sus elementos más característicos destacan las luminarias escultóricas, los detalles arquitectónicos curvos, la tapicería en rojo intenso y el mobiliario a medida. La distribución ofrece tanto comedores abiertos con vistas a la terminal como zonas más íntimas, creando una experiencia de hostelería premium en el dinámico entorno del aeropuerto."
    }
   ],
   "photos": 26
@@ -964,9 +994,21 @@ window.BEPLAN_DETAILS = {
   "blocks": [
    {
     "type": "p",
-    "text": "A luxury jewellery store designed around its displays of fine jewellery and watches. Refined materials and elegant lighting create an intimate, welcoming shopping experience.",
-    "pl": "Luksusowy salon jubilerski zaprojektowany wokół ekspozycji biżuterii i zegarków. Szlachetne materiały i eleganckie oświetlenie tworzą kameralne, gościnne wnętrze.",
-    "es": "Una joyería de lujo diseñada en torno a sus vitrinas de joyas y relojes. Materiales nobles e iluminación elegante crean una experiencia de compra íntima y acogedora."
+    "text": "Behind a carved timber storefront with stained-glass panels, the RABAT boutique offers an intimate setting for fine jewellery and luxury watches. Dark timber panelling, deep red seating and warm ambient lighting carry the warmth of the entrance into the interior. An illuminated glass staircase adds a contemporary detail, its translucent treads set against the rich wood finishes.",
+    "pl": "Za rzeźbioną drewnianą witryną z witrażami butik RABAT tworzy kameralną oprawę dla biżuterii i luksusowych zegarków. Ciemne drewniane boazerie, głęboko czerwone siedziska i ciepłe światło przenoszą przytulność wejścia do wnętrza. Podświetlane szklane schody dodają współczesnego akcentu, a ich półprzezroczyste stopnie kontrastują z bogatym drewnem.",
+    "es": "Tras un escaparate de madera tallada con vidrieras, la boutique RABAT ofrece un entorno íntimo para la alta joyería y la relojería de lujo. Los paneles de madera oscura, los asientos en rojo intenso y la cálida luz ambiental trasladan la calidez de la entrada al interior. Una escalera de vidrio iluminada aporta un detalle contemporáneo, con sus peldaños translúcidos frente a los ricos acabados de madera."
+   },
+   {
+    "type": "p",
+    "text": "Glass display cases are integrated into the cabinetry, with focused lighting that brings out the detail of each piece. Freestanding vitrines invite customers to browse, while seated consultation areas give them a comfortable place to try on jewellery and compare watches at their own pace.",
+    "pl": "Szklane gabloty wbudowano w zabudowę meblową, a punktowe światło wydobywa detale każdego przedmiotu. Wolnostojące witryny zachęcają do oglądania, a miejsca konsultacji z siedziskami pozwalają w spokoju przymierzyć biżuterię i porównać zegarki.",
+    "es": "Las vitrinas de vidrio están integradas en el mobiliario, con una iluminación focal que resalta el detalle de cada pieza. Las vitrinas exentas invitan a recorrer la tienda, y las zonas de asesoramiento con asientos ofrecen un lugar cómodo para probarse joyas y comparar relojes con calma."
+   },
+   {
+    "type": "p",
+    "text": "I contributed to the interior design in collaboration with Barcelona-based designer Estrella Salietti.",
+    "pl": "Współtworzyłem projekt wnętrz we współpracy z barcelońską projektantką Estrellą Salietti.",
+    "es": "Participé en el diseño interior en colaboración con la diseñadora barcelonesa Estrella Salietti."
    }
   ],
   "photos": 13
@@ -975,9 +1017,21 @@ window.BEPLAN_DETAILS = {
   "blocks": [
    {
     "type": "p",
-    "text": "A bar-restaurant with an industrial character and a warm atmosphere. Natural wood, exposed copper beer pipes and yellow accents give it a strong identity around a central bar.",
-    "pl": "Bar-restauracja o industrialnym charakterze i ciepłej atmosferze. Naturalne drewno, odsłonięte miedziane rury piwne i żółte akcenty budują wyrazistą tożsamość wokół centralnego baru.",
-    "es": "Un bar-restaurante de carácter industrial y ambiente cálido. Madera natural, tuberías de cerveza de cobre vistas y acentos amarillos crean una identidad fuerte en torno a la barra central."
+    "text": "A timber-clad bar anchors the interior of Max Sylt. Exposed copper beer pipes run beneath the dark ceiling and curve down to the taps, turning the dispensing system into the room’s most distinctive feature. Warm lighting draws out the tones of the copper and timber, while bright yellow accents and oversized beer graphics carry the bar’s character into the dining area.",
+    "pl": "Sercem wnętrza Max Sylt jest bar obłożony drewnem. Odsłonięte miedziane rury z piwem biegną pod ciemnym sufitem i schodzą łukiem do nalewaków, zamieniając instalację w najbardziej charakterystyczny element sali. Ciepłe światło wydobywa odcienie miedzi i drewna, a jaskrawożółte akcenty i duże piwne grafiki przenoszą charakter baru do części restauracyjnej.",
+    "es": "Una barra revestida de madera preside el interior de Max Sylt. Las tuberías de cerveza de cobre vistas recorren el techo oscuro y bajan en curva hasta los grifos, convirtiendo el sistema de tiraje en el rasgo más característico del local. La luz cálida realza los tonos del cobre y la madera, y los acentos en amarillo intenso y los grandes gráficos cerveceros llevan el carácter del bar a la zona de comedor."
+   },
+   {
+    "type": "p",
+    "text": "Custom timber tables and bench seating give guests room to settle in for a meal, while bar stools and a bright yellow communal counter offer a more informal place to stop for a drink or a quick bite.",
+    "pl": "Drewniane stoły na zamówienie i ławy dają gościom miejsce na spokojny posiłek, a hokery i jaskrawożółty wspólny blat to swobodniejsze miejsce na drinka lub szybką przekąskę.",
+    "es": "Las mesas de madera a medida y los bancos invitan a sentarse a comer con calma, mientras que los taburetes y una barra común en amarillo intenso ofrecen un lugar más informal para tomar algo o picar."
+   },
+   {
+    "type": "p",
+    "text": "I contributed to the interior design in collaboration with Barcelona-based designer Estrella Salietti.",
+    "pl": "Współtworzyłem projekt wnętrz we współpracy z barcelońską projektantką Estrellą Salietti.",
+    "es": "Participé en el diseño interior en colaboración con la diseñadora barcelonesa Estrella Salietti."
    }
   ],
   "photos": 10
@@ -986,9 +1040,21 @@ window.BEPLAN_DETAILS = {
   "blocks": [
    {
     "type": "p",
-    "text": "A gourmet restaurant for the Semon brand, founded in Barcelona in 1962. Bamboo textures and warm summer colours bring a relaxed Mediterranean beach feel.",
-    "pl": "Restauracja gourmet marki Semon, założonej w Barcelonie w 1962 roku. Bambusowe faktury i ciepłe, letnie kolory przywołują swobodny klimat śródziemnomorskiej plaży.",
-    "es": "Un restaurante gourmet de la marca Semon, fundada en Barcelona en 1962. Texturas de bambú y cálidos colores de verano evocan un relajado ambiente de playa mediterránea."
+    "text": "Founded in Barcelona in 1962, Semon brought its gourmet food, dining and catering concept to Marbella. The interior draws on the relaxed atmosphere of the Mediterranean coast, pairing bamboo screens and pale timber with burnt-orange upholstery and bronze-toned mosaics. Cylindrical pendant lights echo the form of the bamboo, while concealed lighting brings out the texture of the joinery and tiles.",
+    "pl": "Założony w Barcelonie w 1962 roku Semon przeniósł do Marbelli swoją koncepcję delikatesów, restauracji i cateringu. Wnętrze czerpie ze swobodnej atmosfery śródziemnomorskiego wybrzeża, łącząc bambusowe przesłony i jasne drewno z obiciami w kolorze palonego pomarańczu i mozaikami w odcieniach brązu. Cylindryczne lampy wiszące nawiązują do formy bambusa, a ukryte oświetlenie wydobywa fakturę stolarki i płytek.",
+    "es": "Fundado en Barcelona en 1962, Semon llevó a Marbella su concepto de tienda gourmet, restaurante y catering. El interior se inspira en el ambiente relajado de la costa mediterránea y combina celosías de bambú y madera clara con tapicería en naranja tostado y mosaicos en tonos bronce. Las lámparas colgantes cilíndricas evocan la forma del bambú, mientras la iluminación oculta resalta la textura de la carpintería y los azulejos."
+   },
+   {
+    "type": "p",
+    "text": "Glazed deli counters and illuminated wine shelves put the food and drink on display as part of the dining experience. Curved banquettes create more intimate seating within the open dining room, while the bar and shaded pavement terrace offer informal spots for a coffee or a light meal.",
+    "pl": "Przeszklone lady delikatesowe i podświetlane regały z winem eksponują jedzenie i napoje jako część doświadczenia restauracji. Obłe kanapy tworzą bardziej kameralne miejsca w otwartej sali, a bar i zacieniony ogródek na chodniku to swobodne miejsca na kawę lub lekki posiłek.",
+    "es": "Los mostradores acristalados y las estanterías de vino iluminadas exhiben la comida y la bebida como parte de la experiencia. Las banquetas curvas crean rincones más íntimos dentro del comedor abierto, y la barra y la terraza sombreada en la acera ofrecen lugares informales para un café o una comida ligera."
+   },
+   {
+    "type": "p",
+    "text": "I contributed to the interior design in collaboration with Barcelona-based designer Estrella Salietti.",
+    "pl": "Współtworzyłem projekt wnętrz we współpracy z barcelońską projektantką Estrellą Salietti.",
+    "es": "Participé en el diseño interior en colaboración con la diseñadora barcelonesa Estrella Salietti."
    }
   ],
   "photos": 17
@@ -997,9 +1063,21 @@ window.BEPLAN_DETAILS = {
   "blocks": [
    {
     "type": "p",
-    "text": "A restaurant in the Eixample with no boundaries between kitchen and dining room, so guests watch the cooks at work. Low LED pendants give every table a warm golden glow.",
-    "pl": "Restauracja w Eixample bez granic między kuchnią a salą, więc goście widzą pracę kucharzy. Nisko zawieszone lampy LED dają każdemu stołowi ciepły, złoty blask.",
-    "es": "Un restaurante en el Eixample sin barreras entre cocina y comedor, donde los clientes ven trabajar a los cocineros. Lámparas LED bajas dan a cada mesa un cálido brillo dorado."
+    "text": "The restaurant opened in Barcelona’s fashionable Eixample district and was considered a welcome addition to the city’s thriving restaurant scene.",
+    "pl": "Restauracja została otwarta w modnej barcelońskiej dzielnicy Eixample i była uznana za cenne uzupełnienie kwitnącej gastronomii miasta.",
+    "es": "El restaurante abrió en el elegante distrito barcelonés del Eixample y fue considerado una gran incorporación a la próspera escena gastronómica de la ciudad."
+   },
+   {
+    "type": "p",
+    "text": "We decided to create an interior where people could have lunch or dinner within the kitchen. We created no boundaries between the kitchen and the dining rooms. The fully open kitchen allows diners to appreciate the preparation of food and the skill of the cooks. The low-hanging LED pendant lamps add a sparkling gleam above each table, attracting customers with a warm golden glow. Huge wine cellars store over 2,000 bottles of the best Spanish and international wines.",
+    "pl": "Postanowiliśmy stworzyć wnętrze, w którym goście jedzą lunch lub kolację w samej kuchni. Nie wyznaczyliśmy granic między kuchnią a salami. W pełni otwarta kuchnia pozwala obserwować przygotowanie potraw i umiejętności kucharzy. Nisko zawieszone lampy LED dodają nad każdym stołem migoczącego blasku, przyciągając gości ciepłym, złotym światłem. W ogromnych piwniczkach przechowywanych jest ponad 2000 butelek najlepszych win hiszpańskich i zagranicznych.",
+    "es": "Decidimos crear un interior donde la gente pudiera comer o cenar dentro de la cocina. No pusimos límites entre la cocina y los comedores. La cocina totalmente abierta permite a los comensales apreciar la preparación de los platos y la destreza de los cocineros. Las lámparas colgantes LED a baja altura añaden un brillo chispeante sobre cada mesa y atraen a los clientes con un cálido resplandor dorado. Las enormes bodegas guardan más de 2.000 botellas de los mejores vinos españoles e internacionales."
+   },
+   {
+    "type": "p",
+    "text": "I participated in the interior design in collaboration with renowned Barcelona-based designer Estrella Salietti, contributing to the creation of a sophisticated and functional hospitality environment.",
+    "pl": "Uczestniczyłem w projektowaniu wnętrz we współpracy z cenioną barcelońską projektantką Estrellą Salietti, współtworząc wyrafinowaną i funkcjonalną przestrzeń gastronomiczną.",
+    "es": "Participé en el diseño interior en colaboración con la reconocida diseñadora barcelonesa Estrella Salietti, contribuyendo a crear un espacio de hostelería sofisticado y funcional."
    }
   ],
   "photos": 10
@@ -1008,9 +1086,15 @@ window.BEPLAN_DETAILS = {
   "blocks": [
    {
     "type": "p",
-    "text": "A restaurant overlooking a hall of the Olympic Museum. Bell-shaped lamps with bronze, silver and gold-leaf interiors refer to the history of the Olympic medals.",
-    "pl": "Restauracja z widokiem na salę Muzeum Olimpijskiego. Lampy w kształcie dzwonów z wnętrzem z brązu, srebra i złota nawiązują do historii olimpijskich medali.",
-    "es": "Un restaurante con vistas a una sala del Museo Olímpico. Lámparas en forma de campana con interior de bronce, plata y pan de oro evocan la historia del medallero olímpico."
+    "text": "BEPLAN was commissioned to manage and deliver the construction of the restaurant in collaboration with Pepe Cortés. The dining room looks inward through a glazed side overlooking one of the museum galleries. The bar, kitchen and restrooms sit along the opposite wall, keeping the view into the museum open from the dining area.",
+    "pl": "BEPLAN otrzymał zlecenie poprowadzenia i realizacji budowy restauracji we współpracy z Pepe Cortésem. Sala zwraca się do wnętrza muzeum przez przeszkloną ścianę z widokiem na jedną z galerii. Bar, kuchnia i toalety znajdują się wzdłuż przeciwległej ściany, dzięki czemu z sali zawsze widać muzeum.",
+    "es": "BEPLAN recibió el encargo de gestionar y ejecutar la construcción del restaurante en colaboración con Pepe Cortés. El comedor mira hacia el interior a través de un lateral acristalado que da a una de las salas del museo. La barra, la cocina y los aseos se sitúan a lo largo de la pared opuesta, manteniendo abierta la vista al museo desde el comedor."
+   },
+   {
+    "type": "p",
+    "text": "Bell-shaped pendant lights give the restaurant a subtle connection to Olympic history. Their black exteriors blend into the suspended acoustic ceiling, while bronze, silver and gold leaf line the interiors, evoking the three Olympic medals and casting a warm glow over the tables.",
+    "pl": "Lampy wiszące w kształcie dzwonów subtelnie łączą restaurację z historią olimpijską. Ich czarne klosze zlewają się z podwieszanym sufitem akustycznym, a od środka wyłożone są płatkami brązu, srebra i złota, nawiązując do trzech medali olimpijskich i rzucając na stoły ciepłe światło.",
+    "es": "Las lámparas colgantes en forma de campana dan al restaurante un sutil vínculo con la historia olímpica. Su exterior negro se funde con el falso techo acústico, mientras que el interior está revestido de pan de bronce, plata y oro, evocando las tres medallas olímpicas y proyectando un cálido resplandor sobre las mesas."
    }
   ],
   "photos": 9
@@ -1019,9 +1103,15 @@ window.BEPLAN_DETAILS = {
   "blocks": [
    {
     "type": "p",
-    "text": "A 1,200 m² restaurant and winery built around a large glass cellar holding more than 1,000 wines. A wooden ceiling gives the feeling of dining under barrels.",
-    "pl": "Restauracja i winiarnia o powierzchni 1200 m² zbudowana wokół dużej szklanej piwnicy z ponad 1000 win. Drewniany sufit daje wrażenie jedzenia pod beczkami.",
-    "es": "Un restaurante y bodega de 1.200 m² en torno a una gran bodega de vidrio con más de 1.000 vinos. Un techo de madera da la sensación de comer bajo las barricas."
+    "text": "A glass-enclosed wine cellar forms the centrepiece of this 1,200 m² restaurant in Barcelona. Housing more than 1,000 wine labels, the cellar is visible from the surrounding dining areas, each with its own design and atmosphere.",
+    "pl": "Sercem tej barcelońskiej restauracji o powierzchni 1200 m² jest przeszklona piwniczka na wino. Mieści ponad 1000 etykiet i jest widoczna z otaczających ją sal, z których każda ma własny charakter i atmosferę.",
+    "es": "Una bodega acristalada es la pieza central de este restaurante de 1.200 m² en Barcelona. Con más de 1.000 referencias de vino, la bodega se ve desde los comedores que la rodean, cada uno con su propio diseño y ambiente."
+   },
+   {
+    "type": "p",
+    "text": "A continuous band of timber runs overhead, evoking the wooden staves of wine barrels and giving guests the feeling of dining beneath them. The timber brings warmth to the dining spaces, while the transparent cellar keeps the wine collection in view.",
+    "pl": "Nad głowami biegnie ciągły pas drewna, przywołujący klepki beczek na wino i dający gościom wrażenie, że jedzą pod nimi. Drewno ociepla sale, a przezroczysta piwniczka sprawia, że kolekcja win jest zawsze w zasięgu wzroku.",
+    "es": "Una banda continua de madera recorre el techo, evocando las duelas de las barricas y dando a los comensales la sensación de comer bajo ellas. La madera aporta calidez a los comedores, mientras la bodega transparente mantiene a la vista la colección de vinos."
    }
   ],
   "photos": 19
@@ -1030,9 +1120,15 @@ window.BEPLAN_DETAILS = {
   "blocks": [
    {
     "type": "p",
-    "text": "A 650 m² restaurant on two levels for a young crowd. Epoxy floors, ceiling inscriptions and clean lines balance places to be seen with intimate corners.",
-    "pl": "Restauracja o powierzchni 650 m² na dwóch poziomach dla młodej klienteli. Żywiczne posadzki, napisy na sufitach i czyste linie łączą miejsca „na widoku” z kameralnymi kątami.",
-    "es": "Un restaurante de 650 m² en dos niveles para un público joven. Suelos de epoxi, inscripciones en los techos y líneas limpias equilibran zonas para ver y ser visto con rincones íntimos."
+    "text": "A long, backlit yellow bar anchors the double-height dining room at Romeo & Juliet. Its warm glow is echoed in the oversized pendant lights, while charcoal columns, pale timber tables and generous planting give the restaurant a relaxed feel. Tall street-facing windows draw daylight deep into the room and give diners a view of the street.",
+    "pl": "Długi, podświetlany od tyłu żółty bar wyznacza centrum dwukondygnacyjnej sali Romeo & Juliet. Jego ciepły blask powtarzają duże lampy wiszące, a grafitowe słupy, jasne drewniane stoły i bujna zieleń nadają restauracji swobodny charakter. Wysokie okna od ulicy wpuszczają światło dzienne głęboko do sali i dają gościom widok na ulicę.",
+    "es": "Una larga barra amarilla retroiluminada preside el comedor de doble altura de Romeo & Juliet. Su cálido resplandor se repite en las grandes lámparas colgantes, mientras que los pilares en gris carbón, las mesas de madera clara y la abundante vegetación dan al restaurante un aire relajado. Los altos ventanales a la calle llevan la luz natural hasta el fondo de la sala y ofrecen vistas a la calle."
+   },
+   {
+    "type": "p",
+    "text": "Above the main dining area, a mezzanine offers more intimate seating while keeping an open view of the bar below. Bold typography across the ceiling plays with the restaurant’s name, carrying its identity through both levels.",
+    "pl": "Nad główną salą antresola oferuje bardziej kameralne miejsca, zachowując otwarty widok na bar poniżej. Wyrazista typografia na suficie gra z nazwą restauracji, przenosząc jej tożsamość na oba poziomy.",
+    "es": "Sobre el comedor principal, un altillo ofrece asientos más íntimos sin perder la vista abierta a la barra inferior. Una tipografía rotunda en el techo juega con el nombre del restaurante y lleva su identidad a ambos niveles."
    }
   ],
   "photos": 8
@@ -1041,9 +1137,15 @@ window.BEPLAN_DETAILS = {
   "blocks": [
    {
     "type": "p",
-    "text": "A contemporary Mediterranean restaurant in Les Corts with private dining rooms and a terrace. Elegant materials and modern furniture create a refined, welcoming space.",
-    "pl": "Nowoczesna restauracja śródziemnomorska w dzielnicy Les Corts z prywatnymi salami i tarasem. Eleganckie materiały i nowoczesne meble tworzą wyrafinowane, gościnne wnętrze.",
-    "es": "Un restaurante mediterráneo contemporáneo en Les Corts con comedores privados y terraza. Materiales elegantes y mobiliario moderno crean un espacio refinado y acogedor."
+    "text": "Located in Barcelona’s Les Corts district, Telirium was a contemporary restaurant combining Mediterranean cuisine with a refined and welcoming atmosphere. The interior design featured elegant materials, modern furnishings, and versatile dining areas, including private spaces and an outdoor terrace.",
+    "pl": "Telirium w barcelońskiej dzielnicy Les Corts był współczesną restauracją, która łączyła kuchnię śródziemnomorską z wyrafinowaną i przyjazną atmosferą. Wnętrze wyróżniały eleganckie materiały, nowoczesne meble i różnorodne strefy, w tym sale prywatne i taras na świeżym powietrzu.",
+    "es": "Situado en el distrito barcelonés de Les Corts, Telirium era un restaurante contemporáneo que combinaba la cocina mediterránea con un ambiente refinado y acogedor. El interiorismo destacaba por sus materiales elegantes, su mobiliario moderno y sus versátiles comedores, incluidos reservados y una terraza exterior."
+   },
+   {
+    "type": "p",
+    "text": "I participated in the interior design in collaboration with renowned Barcelona-based designer Estrella Salietti, contributing to the creation of a sophisticated and functional hospitality environment.",
+    "pl": "Uczestniczyłem w projektowaniu wnętrz we współpracy z cenioną barcelońską projektantką Estrellą Salietti, współtworząc wyrafinowaną i funkcjonalną przestrzeń gastronomiczną.",
+    "es": "Participé en el diseño interior en colaboración con la reconocida diseñadora barcelonesa Estrella Salietti, contribuyendo a crear un espacio de hostelería sofisticado y funcional."
    }
   ],
   "photos": 7
@@ -1052,9 +1154,9 @@ window.BEPLAN_DETAILS = {
   "blocks": [
    {
     "type": "p",
-    "text": "An immersive nightlife venue in deep red and black. Atmospheric lighting, intimate lounges and a stylish bar create a sophisticated yet energetic club.",
-    "pl": "Klub nocny utrzymany w głębokiej czerwieni i czerni. Nastrojowe światło, kameralne loże i stylowy bar tworzą wyrafinowane, a zarazem energetyczne miejsce.",
-    "es": "Un local nocturno inmersivo en rojo intenso y negro. Iluminación atmosférica, reservados íntimos y una barra con estilo crean un club sofisticado y lleno de energía."
+    "text": "Club Uno, Barcelona is a design & build project conceived as a bold, immersive nightlife venue with a strong contemporary identity. The space combines dramatic red and black tones, atmospheric lighting, intimate lounge seating, and a stylish bar area to create a sophisticated yet energetic club experience. Carefully designed to enhance mood, movement, and social interaction, Club Uno offers a distinctive environment that blends comfort, visual impact, and a vibrant urban character.",
+    "pl": "Club Uno w Barcelonie to projekt design & build pomyślany jako odważny, wciągający lokal nocny o wyrazistej, współczesnej tożsamości. Przestrzeń łączy dramatyczne odcienie czerwieni i czerni, nastrojowe światło, kameralne strefy lounge i stylowy bar, tworząc wyrafinowany, a zarazem energetyczny klub. Starannie zaprojektowany, by budować nastrój, ruch i kontakty między gośćmi, Club Uno oferuje niepowtarzalne otoczenie, w którym komfort i efekt wizualny spotykają się z miejskim charakterem.",
+    "es": "Club Uno, en Barcelona, es un proyecto de diseño y construcción concebido como un local nocturno atrevido e inmersivo con una fuerte identidad contemporánea. El espacio combina intensos tonos rojos y negros, una iluminación atmosférica, zonas lounge íntimas y una elegante barra para crear una experiencia de club sofisticada y llena de energía. Cuidadosamente diseñado para potenciar el ambiente, el movimiento y la interacción social, Club Uno ofrece un entorno singular que une confort, impacto visual y un vibrante carácter urbano."
    }
   ],
   "photos": 10
@@ -1063,9 +1165,15 @@ window.BEPLAN_DETAILS = {
   "blocks": [
    {
     "type": "p",
-    "text": "A nightlife venue in Barcelona built around a long illuminated bar and lounge seating on two levels. Deep reds, blue lighting and glossy floors create a vibrant, sophisticated atmosphere.",
-    "pl": "Klub nocny w Barcelonie zbudowany wokół długiego, podświetlanego baru i loży na dwóch poziomach. Głęboka czerwień, niebieskie światło i błyszczące posadzki tworzą żywą, elegancką atmosferę.",
-    "es": "Un local nocturno en Barcelona en torno a una larga barra iluminada y reservados en dos niveles. Rojos intensos, luz azul y suelos brillantes crean un ambiente vibrante y sofisticado."
+    "text": "Lighting shapes the interior of Club Sol, from the cool blue glow of the bar to the warm spotlights that wash over deep red walls. Polished dark floors pick up reflections from the illuminated counters and metallic pendant lights, while upholstered booths and low sofas create intimate seating areas around the bars.",
+    "pl": "Wnętrze Club Sol kształtuje światło: od chłodnego niebieskiego blasku baru po ciepłe reflektory oświetlające głęboko czerwone ściany. Polerowane ciemne posadzki odbijają podświetlane lady i metalowe lampy wiszące, a tapicerowane boksy i niskie sofy tworzą kameralne strefy wokół barów.",
+    "es": "La luz da forma al interior de Club Sol, desde el frío brillo azul de la barra hasta los cálidos focos que bañan las paredes en rojo intenso. Los suelos oscuros pulidos reflejan las barras iluminadas y las lámparas metálicas, mientras que los reservados tapizados y los sofás bajos crean rincones íntimos alrededor de las barras."
+   },
+   {
+    "type": "p",
+    "text": "An illuminated staircase leads to a mezzanine overlooking the double-height lounge. Glass balustrades keep the two levels visually connected, and a continuous line of blue light traces the upper level, echoing the glow of the bar below.",
+    "pl": "Podświetlane schody prowadzą na antresolę z widokiem na dwukondygnacyjny lounge. Szklane balustrady łączą wizualnie oba poziomy, a ciągła linia niebieskiego światła obrysowuje piętro, powtarzając blask baru poniżej.",
+    "es": "Una escalera iluminada conduce a un altillo que se asoma al lounge de doble altura. Las barandillas de vidrio mantienen ambos niveles conectados visualmente, y una línea continua de luz azul recorre la planta superior, haciendo eco del brillo de la barra inferior."
    }
   ],
   "photos": 7
@@ -1073,10 +1181,28 @@ window.BEPLAN_DETAILS = {
  "hoegl-shoe-fashion": {
   "blocks": [
    {
+    "type": "h",
+    "text": "Project Overview",
+    "pl": "O projekcie",
+    "es": "El proyecto"
+   },
+   {
     "type": "p",
-    "text": "A store reflecting the Austrian brand’s craftsmanship and elegance. Clean lines and a neutral palette put the footwear collections in the spotlight.",
-    "pl": "Salon oddający rzemiosło i elegancję austriackiej marki. Czyste linie i neutralna paleta stawiają kolekcje obuwia w centrum uwagi.",
-    "es": "Una tienda que refleja la artesanía y la elegancia de la marca austriaca. Líneas limpias y una paleta neutra ponen las colecciones de calzado en primer plano."
+    "text": "The design project for Högl Shoe Fashion in the Designer Outlet, Piaseczno, focuses on creating a sophisticated and modern retail space that reflects the brand’s Austrian heritage and dedication to craftsmanship, comfort, and contemporary elegance. The goal was to offer a welcoming and luxurious environment that enhances the customer experience and highlights the premium quality of Högl’s footwear collections.",
+    "pl": "Projekt salonu Högl Shoe Fashion w Designer Outlet w Piasecznie skupia się na stworzeniu wyrafinowanej, nowoczesnej przestrzeni handlowej, która oddaje austriackie dziedzictwo marki i jej przywiązanie do rzemiosła, wygody i współczesnej elegancji. Celem było przyjazne, luksusowe otoczenie, które podnosi komfort zakupów i podkreśla najwyższą jakość kolekcji obuwia Högl.",
+    "es": "El proyecto de Högl Shoe Fashion en el Designer Outlet de Piaseczno se centra en crear un espacio comercial sofisticado y moderno que refleje la herencia austriaca de la marca y su compromiso con la artesanía, la comodidad y la elegancia contemporánea. El objetivo era ofrecer un entorno acogedor y lujoso que mejore la experiencia del cliente y resalte la calidad premium de las colecciones de calzado de Högl."
+   },
+   {
+    "type": "h",
+    "text": "Design Concept",
+    "pl": "Koncepcja",
+    "es": "Concepto de diseño"
+   },
+   {
+    "type": "p",
+    "text": "The concept draws inspiration from the brand’s core values: elegance, femininity, and simplicity. The design emphasizes clean lines, a neutral color palette with soft accents, and high-quality materials such as brushed metals, oak wood finishes, and velvet textiles to create a refined, tactile experience. Custom shelving and display units were designed to showcase products with elegance while maintaining optimal accessibility and flow.",
+    "pl": "Koncepcja czerpie z kluczowych wartości marki: elegancji, kobiecości i prostoty. Projekt stawia na czyste linie, neutralną paletę z delikatnymi akcentami i wysokiej jakości materiały, takie jak szczotkowany metal, dąb i aksamit, tworząc wyrafinowane wrażenia, które chce się poczuć dotykiem. Regały i ekspozytory na zamówienie prezentują produkty z elegancją, zapewniając jednocześnie łatwy dostęp i swobodne poruszanie się po salonie.",
+    "es": "El concepto se inspira en los valores esenciales de la marca: elegancia, feminidad y sencillez. El diseño apuesta por líneas limpias, una paleta neutra con acentos suaves y materiales de gran calidad como metales cepillados, acabados en roble y tejidos de terciopelo, para crear una experiencia refinada y táctil. Las estanterías y expositores a medida muestran los productos con elegancia y garantizan una circulación cómoda y un acceso óptimo."
    }
   ],
   "photos": 5
@@ -1085,9 +1211,9 @@ window.BEPLAN_DETAILS = {
   "blocks": [
    {
     "type": "p",
-    "text": "A tasting and presentation space for Nestlé coffee. Warm materials, integrated coffee equipment and a central tasting bar create a refined setting for hospitality.",
-    "pl": "Przestrzeń degustacji i prezentacji kawy Nestlé. Ciepłe materiały, zintegrowany sprzęt do parzenia i centralny bar degustacyjny tworzą wyrafinowane miejsce przyjmowania gości.",
-    "es": "Un espacio de cata y presentación del café de Nestlé. Materiales cálidos, equipos de café integrados y una barra central de cata crean un entorno refinado para recibir."
+    "text": "Nestlé Coffee Degustation is a dedicated tasting and presentation space designed to welcome clients and showcase the coffee experience in a warm, elegant, and functional environment. The project combines contemporary materials, integrated coffee preparation equipment, and a central degustation area to create a refined setting for product presentation, interaction, and hospitality.",
+    "pl": "Nestlé Coffee Degustation to przestrzeń do degustacji i prezentacji, zaprojektowana, by przyjmować klientów i pokazywać świat kawy w ciepłym, eleganckim i funkcjonalnym otoczeniu. Projekt łączy współczesne materiały, wbudowany sprzęt do przygotowania kawy i centralną strefę degustacji, tworząc wyrafinowane miejsce do prezentacji produktów, rozmów i gościnności.",
+    "es": "Nestlé Coffee Degustation es un espacio dedicado a la degustación y presentación, pensado para recibir a los clientes y mostrar la experiencia del café en un entorno cálido, elegante y funcional. El proyecto combina materiales contemporáneos, equipos integrados de preparación de café y una zona central de degustación para crear un entorno refinado para la presentación de productos, el encuentro y la hospitalidad."
    }
   ],
   "photos": 11
@@ -1096,9 +1222,15 @@ window.BEPLAN_DETAILS = {
   "blocks": [
    {
     "type": "p",
-    "text": "A Nestlé brand shop with a bold, colourful display wall, product islands and coffee machine presentations. Bright lighting and clear shelving make the full range easy to explore.",
-    "pl": "Sklep marki Nestlé z wyrazistą, kolorową ścianą ekspozycyjną, wyspami produktowymi i prezentacją ekspresów do kawy. Jasne światło i czytelne regały ułatwiają poznanie całej oferty.",
-    "es": "Una tienda de Nestlé con un llamativo muro expositor de color, islas de producto y presentación de cafeteras. Una iluminación brillante y estanterías claras facilitan descubrir toda la gama."
+    "text": "A full-height glazed storefront puts the Nescafé Dolce Gusto display front and centre. Coffee machines and capsules sit in illuminated niches framed by red and yellow accents, making the display visible from the corridor and giving the shop a distinctive entrance.",
+    "pl": "Przeszklona na całą wysokość witryna stawia ekspozycję Nescafé Dolce Gusto na pierwszym planie. Ekspresy i kapsułki stoją w podświetlanych niszach obramowanych czerwonymi i żółtymi akcentami, dzięki czemu ekspozycję widać z korytarza, a sklep ma rozpoznawalne wejście.",
+    "es": "Un escaparate acristalado de altura completa sitúa en primer plano la exposición de Nescafé Dolce Gusto. Las cafeteras y cápsulas se colocan en hornacinas iluminadas enmarcadas por acentos rojos y amarillos, de modo que la exposición se ve desde el pasillo y la tienda tiene una entrada inconfundible."
+   },
+   {
+    "type": "p",
+    "text": "Inside, black perimeter shelving and rounded freestanding displays organise the wider Nestlé range into clear, easy-to-browse aisles. White track lighting picks out the products against the dark open-grid ceiling, while warm wood-toned flooring softens the interior.",
+    "pl": "W środku czarne regały przyścienne i obłe wolnostojące ekspozytory porządkują szerszą ofertę Nestlé w czytelne, łatwe do przeglądania alejki. Białe oświetlenie szynowe wydobywa produkty na tle ciemnego sufitu z otwartego rastra, a podłoga w ciepłym odcieniu drewna łagodzi wnętrze.",
+    "es": "En el interior, las estanterías perimetrales negras y los expositores exentos redondeados organizan la gama Nestlé en pasillos claros y fáciles de recorrer. La iluminación blanca sobre carriles destaca los productos frente al techo oscuro de rejilla abierta, y el suelo en tono madera cálido suaviza el interior."
    }
   ],
   "photos": 6
@@ -1107,9 +1239,15 @@ window.BEPLAN_DETAILS = {
   "blocks": [
    {
     "type": "p",
-    "text": "Light, ultra-modern mBank branches in shopping centres with touch screens and Kinect technology. Four locations were built at the same time.",
-    "pl": "Lekkie, nowoczesne placówki mBanku w centrach handlowych z ekranami dotykowymi i technologią Kinect. Cztery lokalizacje powstały w tym samym czasie.",
-    "es": "Sucursales ligeras y ultramodernas de mBank en centros comerciales, con pantallas táctiles y tecnología Kinect. Se construyeron cuatro a la vez."
+    "text": "As part of a multi-year transformation of its retail network, mBank introduced a new generation of banking outlets in shopping centres. The concept featured bright, contemporary interiors and interactive displays with touch and Kinect motion-sensing technology. The rollout formed part of a broader reorganisation that established redesigned branches and dedicated advisory centres as distinct formats within the bank’s network.",
+    "pl": "W ramach wieloletniej przebudowy sieci placówek mBank wprowadził nową generację punktów w centrach handlowych. Koncepcja opierała się na jasnych, współczesnych wnętrzach i interaktywnych ekranach z obsługą dotykiem i technologią rozpoznawania ruchu Kinect. Wdrożenie było częścią szerszej reorganizacji, w której przeprojektowane oddziały i wyspecjalizowane centra doradcze stały się odrębnymi formatami w sieci banku.",
+    "es": "Como parte de una transformación plurianual de su red comercial, mBank introdujo una nueva generación de oficinas bancarias en centros comerciales. El concepto se basaba en interiores luminosos y contemporáneos y en pantallas interactivas con tecnología táctil y de detección de movimiento Kinect. El despliegue formó parte de una reorganización más amplia que estableció las sucursales rediseñadas y los centros de asesoramiento como formatos diferenciados dentro de la red del banco."
+   },
+   {
+    "type": "p",
+    "text": "BEPLAN carried out the construction and fit-out of four outlets simultaneously in Łódź, Szczecin, Gdynia and Gdańsk. The team coordinated works across all four sites, bringing the same design concept to each location and creating a consistent customer experience across the rollout.",
+    "pl": "BEPLAN zrealizował jednocześnie budowę i wykończenie czterech placówek w Łodzi, Szczecinie, Gdyni i Gdańsku. Zespół koordynował prace we wszystkich czterech lokalizacjach, wprowadzając w każdej tę samą koncepcję i zapewniając klientom spójne doświadczenie w całej sieci.",
+    "es": "BEPLAN ejecutó simultáneamente la construcción y el acondicionamiento de cuatro oficinas en Łódź, Szczecin, Gdynia y Gdańsk. El equipo coordinó los trabajos en los cuatro emplazamientos, llevando el mismo concepto de diseño a cada uno y ofreciendo una experiencia de cliente coherente en todo el despliegue."
    }
   ],
   "photos": 4
