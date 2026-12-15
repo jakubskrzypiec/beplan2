@@ -1,4 +1,4 @@
-// Subtle motion across the site: headings, text, cards and photos ease in as they scroll into view.
+// Subtle motion across the site: headings and text slide in, cards with photos fade in, as they scroll into view.
 // Elements that already have their own entrance ([data-reveal], the staircase, the home hero) are left alone.
 (() => {
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -7,7 +7,6 @@
   const ease = 'cubic-bezier(.2,.7,.2,1)';
   const TEXT = 'main .statement, main .section-label, main .section-description, .pj-text p, .ct-big, .sector-count';
   const CARD = '.project, .wk, .svc, .sx-list, .sx-media, .pj-photo, .pj-facts > *, .ct-card, .more-link, .pj-nav-item, .enquiry';
-  const PHOTO = '.project-photo, .wk-photo, .pj-photo img, .svc-img, .branch-photo';
   const SKIP = '[data-reveal], .hero-story, .pmap, .stairs, .stairs-phases, .sx-more';
 
   const seen = new WeakSet();
@@ -28,19 +27,13 @@
         [{ opacity: 0, transform: 'translateY(18px)' }, { opacity: 1, transform: 'none' }],
         { duration: 800, delay: delay + 120, easing: ease, fill: 'backwards' },
       );
+    } else if (k === 'fade') {
+      // Cards with photos simply fade in: no movement or zoom, so no edges can show while they appear.
+      el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 900, delay, easing: 'ease-out', fill: 'backwards' });
     } else if (k === 'card') {
       el.animate(
         [{ opacity: 0, transform: 'translateY(40px)' }, { opacity: 1, transform: 'none' }],
         { duration: 950, delay, easing: ease, fill: 'backwards' },
-      );
-    } else if (k === 'photo') {
-      // Start from the photo's own resting transform (some are already scaled slightly), so the
-      // animation stays on the compositor ('add' compositing would push it back to the main thread).
-      const base = getComputedStyle(el).transform;
-      const rest = base && base !== 'none' ? base : 'scale(1)';
-      el.animate(
-        [{ transform: `${rest} scale(1.08)` }, { transform: rest }],
-        { duration: 1500, delay, easing: ease, fill: 'backwards' },
       );
     }
   }
@@ -54,9 +47,8 @@
     const order = new Map();
     batch.forEach((el) => {
       observer.unobserve(el);
-      const k = kind.get(el) === 'photo' ? 'p' : 'x';
-      const n = order.get(k) || 0;
-      order.set(k, n + 1);
+      const n = order.get('x') || 0;
+      order.set('x', n + 1);
       play(el, n);
     });
   }, { threshold: 0.05 });
@@ -65,14 +57,13 @@
     if (seen.has(el) || el.closest(SKIP)) return;
     seen.add(el);
     kind.set(el, k);
-    if (k !== 'photo') el.style.opacity = '0';
+    el.style.opacity = '0';
     observer.observe(el);
   }
 
   function scan(root = document) {
     root.querySelectorAll(TEXT).forEach((el) => add(el, el.classList.contains('statement') ? 'statement' : 'text'));
-    root.querySelectorAll(CARD).forEach((el) => add(el, 'card'));
-    root.querySelectorAll(PHOTO).forEach((el) => { if (!el.closest('[data-reveal]') || el.classList.contains('branch-photo')) { seen.has(el) || (seen.add(el), kind.set(el, 'photo'), observer.observe(el)); } });
+    root.querySelectorAll(CARD).forEach((el) => add(el, el.matches('img') || el.querySelector('img') ? 'fade' : 'card'));
   }
 
   scan();

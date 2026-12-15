@@ -430,8 +430,11 @@ if ('IntersectionObserver' in window && !reducedMotion.matches) {
       observer.unobserve(entry.target);
       if (reducedMotion.matches || entry.target.matches(':focus-within')) continue;
       // Elements that come into view together, such as the service rows, follow one another.
+      // Tiles with a photo only fade, so no edge shows under the picture while it moves in.
+      const still = entry.target.querySelector('img');
       entry.target.animate(
-        [{ opacity: 0, transform: 'translateY(22px)' }, { opacity: 1, transform: 'translateY(0)' }],
+        still ? [{ opacity: 0 }, { opacity: 1 }]
+          : [{ opacity: 0, transform: 'translateY(22px)' }, { opacity: 1, transform: 'translateY(0)' }],
         { duration: 650, delay: 110 * order++, fill: 'backwards', easing: 'cubic-bezier(.2,.7,.2,1)' },
       );
     }
