@@ -547,9 +547,33 @@ window.BEPLAN_DETAILS = {
   "blocks": [
    {
     "type": "p",
-    "text": "Offices for McKinsey & Company in Barcelona. A curved wooden reception, glass partitions, focus rooms and warm oak finishes create a calm, professional workplace.",
-    "pl": "Biura McKinsey & Company w Barcelonie. Zaokrąglona drewniana recepcja, szklane ścianki, pokoje do skupienia i ciepłe dębowe wykończenia tworzą spokojne, profesjonalne miejsce pracy.",
-    "es": "Oficinas de McKinsey & Company en Barcelona. Una recepción curva de madera, mamparas de vidrio, salas de concentración y cálidos acabados de roble crean un espacio sereno y profesional."
+    "text": "Located on Barcelona’s prestigious Avenida Diagonal, the offices of McKinsey & Company were conceived to reflect the professional excellence, discretion and international identity of the global management consulting firm.",
+    "pl": "Biura McKinsey & Company przy prestiżowej Avenida Diagonal w Barcelonie zaprojektowano tak, by oddawały profesjonalizm, dyskrecję i międzynarodowy charakter tej globalnej firmy doradztwa strategicznego.",
+    "es": "Situadas en la prestigiosa Avenida Diagonal de Barcelona, las oficinas de McKinsey & Company se concibieron para reflejar la excelencia profesional, la discreción y la identidad internacional de la consultora global de gestión."
+   },
+   {
+    "type": "p",
+    "text": "The interior design combines contemporary architectural lines with a sophisticated palette of natural wood, glass and stone finishes. Bespoke joinery, integrated indirect lighting and neutral tones create an elegant, welcoming and understated corporate environment.",
+    "pl": "Projekt wnętrz łączy współczesne linie architektoniczne z wyrafinowaną paletą wykończeń z naturalnego drewna, szkła i kamienia. Zabudowa na wymiar, zintegrowane oświetlenie pośrednie i neutralne barwy tworzą eleganckie, przyjazne i powściągliwe środowisko pracy.",
+    "es": "El interiorismo combina líneas arquitectónicas contemporáneas con una sofisticada paleta de acabados en madera natural, vidrio y piedra. La carpintería a medida, la iluminación indirecta integrada y los tonos neutros crean un entorno corporativo elegante, acogedor y sobrio."
+   },
+   {
+    "type": "p",
+    "text": "The spatial layout incorporates representative reception areas, executive meeting rooms, collaborative spaces and private work areas. Glazed partitions maintain visual continuity throughout the workplace while providing the privacy required for confidential discussions and focused work.",
+    "pl": "Układ obejmuje reprezentacyjne strefy recepcji, sale spotkań zarządu, przestrzenie do współpracy i prywatne miejsca pracy. Szklane ścianki zachowują wizualną ciągłość całego biura, zapewniając jednocześnie prywatność potrzebną do poufnych rozmów i skupionej pracy.",
+    "es": "La distribución incluye zonas de recepción representativas, salas de reuniones de dirección, espacios colaborativos y áreas de trabajo privadas. Las mamparas acristaladas mantienen la continuidad visual en toda la oficina y aportan la privacidad necesaria para conversaciones confidenciales y trabajo concentrado."
+   },
+   {
+    "type": "p",
+    "text": "The result is a timeless corporate interior that balances functionality, comfort and refinement, reflecting the company’s commitment to professionalism and excellence.",
+    "pl": "Efektem jest ponadczasowe wnętrze biurowe, które równoważy funkcjonalność, komfort i elegancję, odzwierciedlając przywiązanie firmy do profesjonalizmu i doskonałości.",
+    "es": "El resultado es un interior corporativo atemporal que equilibra funcionalidad, confort y refinamiento, y refleja el compromiso de la firma con la profesionalidad y la excelencia."
+   },
+   {
+    "type": "p",
+    "text": "This project was undertaken by Iñaki Molnar during his professional tenure at Aguirre Newman.",
+    "pl": "Projekt zrealizował Iñaki Molnar w czasie swojej pracy w Aguirre Newman.",
+    "es": "Este proyecto fue realizado por Iñaki Molnar durante su etapa profesional en Aguirre Newman."
    }
   ],
   "photos": 13
@@ -558,9 +582,21 @@ window.BEPLAN_DETAILS = {
   "blocks": [
    {
     "type": "p",
-    "text": "An office in a historic building on Paseo de Gràcia, refurbished into flexible workspaces for rent. Original details, wood floors and warm lighting meet contemporary private offices and meeting rooms.",
-    "pl": "Biuro w zabytkowej kamienicy przy Paseo de Gràcia, przebudowane na elastyczne przestrzenie do wynajęcia. Oryginalne detale, drewniane podłogi i ciepłe światło łączą się z nowoczesnymi gabinetami i salami spotkań.",
-    "es": "Una oficina en un edificio histórico del Paseo de Gràcia, reformada como espacios flexibles de alquiler. Detalles originales, suelos de madera y luz cálida conviven con despachos y salas de reuniones actuales."
+    "text": "Located in a historic building on Barcelona’s prestigious Paseo de Gràcia, Balmes Business Center involved the refurbishment of an existing office into an elegant, flexible workspace offering part-time office rentals.",
+    "pl": "Balmes Business Center mieści się w zabytkowym budynku przy prestiżowym Paseo de Gràcia w Barcelonie. Projekt objął przebudowę istniejącego biura w elegancką, elastyczną przestrzeń z biurami wynajmowanymi na godziny i dni.",
+    "es": "Situado en un edificio histórico del prestigioso Paseo de Gràcia de Barcelona, Balmes Business Center consistió en la reforma de una oficina existente para convertirla en un espacio de trabajo elegante y flexible, con alquiler de despachos por tiempo parcial."
+   },
+   {
+    "type": "p",
+    "text": "The project combines classical architectural character with contemporary functionality, featuring a welcoming reception, private offices, meeting rooms, and shared workspaces.",
+    "pl": "Projekt łączy klasyczny charakter architektury ze współczesną funkcjonalnością. Obejmuje gościnną recepcję, prywatne gabinety, sale spotkań i wspólne strefy pracy.",
+    "es": "El proyecto combina el carácter arquitectónico clásico con la funcionalidad contemporánea e incluye una recepción acogedora, despachos privados, salas de reuniones y espacios de trabajo compartidos."
+   },
+   {
+    "type": "p",
+    "text": "Original architectural details, decorative windows, natural wood flooring, warm lighting, and carefully selected finishes create a sophisticated professional environment that balances the building’s historical identity with the needs of a modern business center.",
+    "pl": "Oryginalne detale architektoniczne, ozdobne okna, podłogi z naturalnego drewna, ciepłe oświetlenie i starannie dobrane wykończenia tworzą wyrafinowane środowisko pracy, które godzi historyczny charakter budynku z potrzebami nowoczesnego centrum biznesowego.",
+    "es": "Los detalles arquitectónicos originales, las ventanas decorativas, los suelos de madera natural, la iluminación cálida y unos acabados cuidadosamente seleccionados crean un entorno profesional sofisticado que equilibra la identidad histórica del edificio con las necesidades de un centro de negocios moderno."
    }
   ],
   "photos": 13
@@ -846,9 +882,27 @@ window.BEPLAN_DETAILS = {
   "blocks": [
    {
     "type": "p",
-    "text": "A contemporary residence with terraces, a garden pool and an indoor spa pool. Stone, wood and glass connect the light-filled interiors with the landscape around them.",
-    "pl": "Współczesna rezydencja z tarasami, basenem w ogrodzie i krytym basenem ze strefą spa. Kamień, drewno i szkło łączą jasne wnętrza z otaczającym krajobrazem.",
-    "es": "Una residencia contemporánea con terrazas, piscina en el jardín y piscina interior con spa. Piedra, madera y vidrio conectan los luminosos interiores con el paisaje que los rodea."
+    "text": "Located in the upper residential area of Barcelona, this exclusive single-family residence enjoys panoramic views over the city, combining contemporary architecture with privacy, elegance and a strong connection to its natural surroundings.",
+    "pl": "Ta ekskluzywna rezydencja jednorodzinna, położona w górnej, mieszkalnej części Barcelony, ma panoramiczny widok na miasto. Łączy współczesną architekturę z prywatnością, elegancją i silną więzią z otaczającą ją naturą.",
+    "es": "Situada en la zona residencial alta de Barcelona, esta exclusiva vivienda unifamiliar disfruta de vistas panorámicas sobre la ciudad y combina arquitectura contemporánea con privacidad, elegancia y una estrecha relación con su entorno natural."
+   },
+   {
+    "type": "p",
+    "text": "The house is strategically positioned on the highest part of the plot, ensuring privacy while accommodating pedestrian and vehicular access. The street-facing façades feature a combination of brickwork and timber lattice screens, creating a discreet architectural envelope.",
+    "pl": "Dom stoi w najwyższej części działki, co zapewnia prywatność i jednocześnie pozwala poprowadzić dojście piesze i dojazd. Elewacje od strony ulicy łączą cegłę z drewnianymi ażurowymi przesłonami, tworząc dyskretną architektoniczną powłokę.",
+    "es": "La casa se sitúa estratégicamente en la parte más alta de la parcela, lo que garantiza la privacidad y permite resolver los accesos peatonal y rodado. Las fachadas a la calle combinan ladrillo y celosías de madera, creando una envolvente arquitectónica discreta."
+   },
+   {
+    "type": "p",
+    "text": "In contrast, the south-facing façade opens towards the landscaped garden through large timber-framed windows, expansive glazed surfaces and generous terraces. Deep cantilevered overhangs provide natural solar protection while reinforcing the building’s distinctive horizontal lines.",
+    "pl": "Południowa elewacja otwiera się natomiast na ogród przez duże okna w drewnianych ramach, rozległe przeszklenia i obszerne tarasy. Głębokie wysunięte okapy chronią wnętrza przed słońcem i podkreślają charakterystyczne poziome linie budynku.",
+    "es": "En contraste, la fachada sur se abre al jardín a través de grandes ventanales con carpintería de madera, amplias superficies acristaladas y generosas terrazas. Los profundos voladizos proporcionan protección solar natural y refuerzan las marcadas líneas horizontales del edificio."
+   },
+   {
+    "type": "p",
+    "text": "The interiors are characterised by rich wooden finishes, refined materials, sophisticated furnishings and carefully integrated lighting. Warm tones and natural textures create an inviting atmosphere, establishing a seamless dialogue between architecture and interior design.",
+    "pl": "We wnętrzach dominują szlachetne drewniane wykończenia, wyrafinowane materiały, eleganckie meble i starannie zintegrowane oświetlenie. Ciepłe barwy i naturalne faktury tworzą przytulną atmosferę i spójny dialog między architekturą a projektem wnętrz.",
+    "es": "Los interiores se caracterizan por ricos acabados de madera, materiales refinados, un mobiliario sofisticado y una iluminación cuidadosamente integrada. Los tonos cálidos y las texturas naturales crean un ambiente acogedor y establecen un diálogo fluido entre arquitectura e interiorismo."
    }
   ],
   "photos": 22

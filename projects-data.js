@@ -323,7 +323,7 @@ window.BEPLAN_PROJECTS = [
  {
   "slug": "residence-barcelona",
   "sector": "residential",
-  "name": "Residence Barcelona",
+  "name": "Iradier House",
   "place": "Barcelona",
   "area": 2200,
   "image": "assets/work/residence-barcelona.webp?v=2"
