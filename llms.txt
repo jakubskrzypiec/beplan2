@@ -1,0 +1,98 @@
+# BEPLAN360 Design + Build
+
+> BEPLAN360 Design + Build is a Design & Build company with offices in Warsaw (Poland) and Valencia (Spain). It provides architecture and interior design, turnkey office fit-out (Design & Build), general contracting and construction project management for offices and workplaces, residential projects, and retail, restaurant and commercial spaces. It has delivered 62 projects for clients such as ZEISS, Glovo, Groupon, ByteDance, PZU, Lilly, Bacardi, Transporeon and Mercedes-Benz in Europe, the Middle East and Africa.
+
+The website is available in English, Polish (?lang=pl) and Spanish (?lang=es).
+
+## Services
+
+- Architecture & Interior Design: office interior design, workplace architecture, space planning.
+- Design & Build: one team designs and builds; turnkey office fit-out ("biura pod klucz", "oficinas llave en mano").
+- General Contracting: fit-out and commercial refurbishment as general contractor ("generalne wykonawstwo", "ejecución de obras").
+- Project Management: construction project management, coordination and site supervision.
+
+## Contact
+
+- Warsaw: ul. Wschodnia 5, 05-090 Raszyn, Poland. +48 666 244 516, i.molnar@beplan.pl
+- Valencia: Av. Francia 47, Valencia, Spain. +34 618 567 136, i.molnar@beplan360.com
+
+## Pages
+
+- [Home](https://www.beplan360.com/)
+- [Services](https://www.beplan360.com/offer.html)
+- [All projects](https://www.beplan360.com/projects.html)
+- [Contact](https://www.beplan360.com/contact.html)
+
+## Offices & Workplaces projects
+
+- [All offices & workplaces projects](https://www.beplan360.com/projects/offices.html)
+- [GLOVO Headquarters](https://www.beplan360.com/projects/glovo-headquarters-warsaw.html): Offices & Workplaces, Warsaw, 1,400 m²
+- [ZEISS Vision Care Middle East & Africa – Head Office](https://www.beplan360.com/projects/zeiss-vision-care-middle-east-and-africa-head-office-dubai.html): Offices & Workplaces, Dubai, UAE, 1,500 m²
+- [T MOBILE Offices](https://www.beplan360.com/projects/t-mobile-offices-warsaw.html): Offices & Workplaces, Warsaw, 4,000 m²
+- [TRANSPOREON Headquarters](https://www.beplan360.com/projects/transporeon-headquarters-porto-office.html): Offices & Workplaces, Porto Office, Kraków, 2,000 m²
+- [GROUPON Offices](https://www.beplan360.com/projects/groupon-offices-atlas-tower.html): Offices & Workplaces, Atlas Tower, Warsaw, 3,000 m²
+- [BYTEDANCE Offices](https://www.beplan360.com/projects/bytedance-offices-grzybowska-60.html): Offices & Workplaces, Grzybowska 60, Warsaw, 600 m²
+- [ZEISS Offices & Quality Excellence Center WARSAW](https://www.beplan360.com/projects/zeiss-offices-and-quality-excellence-center-warsaw.html): Offices & Workplaces, Warsaw, 1,800 m²
+- [ZEISS Shared Services](https://www.beplan360.com/projects/zeiss-shared-services-poznan.html): Offices & Workplaces, Poznań, 1,500 m²
+- [ZEISS Vision Offices LISBON](https://www.beplan360.com/projects/zeiss-vision-offices-lisbon.html): Offices & Workplaces, Lisbon, 450 m²
+- [ZEISS MEDITEC S.A.S PARIS](https://www.beplan360.com/projects/zeiss-meditec-s-a-s-paris.html): Offices & Workplaces, Paris, 800 m²
+- [ZEISS Quality Excellence Center SLOVENIA](https://www.beplan360.com/projects/zeiss-quality-excellence-center-slovenia-ljubljana.html): Offices & Workplaces, Ljubljana, Slovenia, 300 m²
+- [ZEISS South Africa Learning Center](https://www.beplan360.com/projects/zeiss-south-africa-learning-center-johannesburg.html): Offices & Workplaces, Johannesburg, South Africa, 290 m²
+- [Carl Zeiss Excellence Centre](https://www.beplan360.com/projects/carl-zeiss-excellence-centre-ankara.html): Offices & Workplaces, Ankara, Türkiye, 1,900 m²
+- [ZEISS Quality Excellence Center](https://www.beplan360.com/projects/zeiss-quality-excellence-center-belgrade.html): Offices & Workplaces, Belgrade, Serbia, 370 m²
+- [UNICREDIT Offices](https://www.beplan360.com/projects/unicredit-offices-business-garden.html): Offices & Workplaces, Business Garden, Warsaw, 1,400 m²
+- [Nespresso Headquarters](https://www.beplan360.com/projects/nespresso-headquarters-ubc.html): Offices & Workplaces, UBC, Warsaw, 1,100 m²
+- [Chep Polska Headquarters](https://www.beplan360.com/projects/chep-polska-headquarters-mokotow-business-center.html): Offices & Workplaces, Mokotów Business Center, Warsaw, 1,400 m²
+- [Eiffage Poland](https://www.beplan360.com/projects/eiffage-poland-warsaw.html): Offices & Workplaces, Warsaw, 1,500 m²
+- [Lilly Laboratories](https://www.beplan360.com/projects/lilly-laboratories-business-garden.html): Offices & Workplaces, Business Garden, Warsaw, 1,200 m²
+- [Amundi Offices](https://www.beplan360.com/projects/amundi-offices-business-garden.html): Offices & Workplaces, Business Garden, Warsaw, 1,000 m²
+- [Bouygues Immobilier Main Offices](https://www.beplan360.com/projects/bouygues-immobilier-main-offices-ibc.html): Offices & Workplaces, IBC, Warsaw, 2,400 m²
+- [STTAS Headquarters](https://www.beplan360.com/projects/sttas-headquarters-business-garden.html): Offices & Workplaces, Business Garden, Warsaw, 1,600 m²
+- [IDG Offices](https://www.beplan360.com/projects/idg-offices-business-garden.html): Offices & Workplaces, Business Garden, Warsaw, 1,900 m²
+- [PZU Offices](https://www.beplan360.com/projects/pzu-offices-quattro-forum.html): Offices & Workplaces, Quattro Forum, Wrocław, 2,500 m²
+- [mBank MCO](https://www.beplan360.com/projects/mbank-mco-park-business-teofilow.html): Offices & Workplaces, Park Business Teofilów, Łódź, 4,000 m²
+- [mBank Senatorska](https://www.beplan360.com/projects/mbank-senatorska-warsaw.html): Offices & Workplaces, Warsaw, 900 m²
+- [BD Promotors](https://www.beplan360.com/projects/bd-promotors-barcelona.html): Offices & Workplaces, Barcelona, 1,300 m²
+- [McKinsey Offices](https://www.beplan360.com/projects/mckinsey-offices-barcelona.html): Offices & Workplaces, Barcelona, 800 m²
+- [Balmes Business Center](https://www.beplan360.com/projects/balmes-business-center-barcelona.html): Offices & Workplaces, Barcelona, 1,000 m²
+- [IWG Coworking](https://www.beplan360.com/projects/iwg-coworking-valencia.html): Offices & Workplaces, Valencia, 980 m²
+- [WeWork Bacardi](https://www.beplan360.com/projects/wework-bacardi-warsaw.html): Offices & Workplaces, Warsaw, 450 m²
+- [WEBCON](https://www.beplan360.com/projects/webcon-wework.html): Offices & Workplaces, WeWork, Grzybowska 60, Warsaw, 300 m²
+- [Bloober Offices](https://www.beplan360.com/projects/bloober-offices-warsaw.html): Offices & Workplaces, Warsaw, 900 m²
+- [Optident Offices](https://www.beplan360.com/projects/optident-offices-wisniowy-business-park.html): Offices & Workplaces, Wiśniowy Business Park, Warsaw, 300 m²
+- [Nestlé Retail Learning Center](https://www.beplan360.com/projects/nestle-retail-learning-center-ubc.html): Offices & Workplaces, UBC, Warsaw, 950 m²
+- [Trinity Park reception area](https://www.beplan360.com/projects/trinity-park-reception-area-warsaw.html): Offices & Workplaces, Warsaw, 400 m²
+- [EY reception area](https://www.beplan360.com/projects/ey-reception-area-rondo-1.html): Offices & Workplaces, Rondo 1, Warsaw, 200 m²
+
+## Residential projects
+
+- [All residential projects](https://www.beplan360.com/projects/residential.html)
+- [Residence of the Ambassador of Indonesia](https://www.beplan360.com/projects/residence-of-the-ambassador-of-indonesia-warsaw.html): Residential, Warsaw, 2,500 m²
+- [Residence Konstancin](https://www.beplan360.com/projects/residence-konstancin.html): Residential, Konstancin-Jeziorna, 900 m²
+- [Residence Aboo](https://www.beplan360.com/projects/residence-aboo-konstancin-jeziorna.html): Residential, Konstancin-Jeziorna, 980 m²
+- [Iradier House](https://www.beplan360.com/projects/iradier-house-barcelona.html): Residential, Barcelona, 2,200 m²
+- [Penthouse Paseo de Gracia](https://www.beplan360.com/projects/penthouse-paseo-de-gracia-barcelona.html): Residential, Barcelona, 800 m²
+- [Złota 44, floor 46](https://www.beplan360.com/projects/zlota-44-floor-46-warsaw.html): Residential, Warsaw, 220 m²
+- [Złota 44, floor 42](https://www.beplan360.com/projects/zlota-44-floor-42-warsaw.html): Residential, Warsaw, 400 m²
+- [Residential Development](https://www.beplan360.com/projects/residential-development-gorzow-wielkopolski.html): Residential, Gorzów Wielkopolski, 15,000 m²
+
+## Retail & Commercial projects
+
+- [All retail & commercial projects](https://www.beplan360.com/projects/retail.html)
+- [Mercedes-Benz Flagship Store](https://www.beplan360.com/projects/mercedes-benz-flagship-store-barcelona.html): Retail & Commercial, Barcelona, 1,500 m²
+- [Galería Gastronómica](https://www.beplan360.com/projects/galeria-gastronomica-barcelona.html): Retail & Commercial, Barcelona, 1,900 m²
+- [El Madroño Restaurant](https://www.beplan360.com/projects/el-madrono-restaurant-madrid-barajas-airport.html): Retail & Commercial, Madrid-Barajas Airport, T4, 500 m²
+- [Rabat Jewellers](https://www.beplan360.com/projects/rabat-jewellers-barcelona.html): Retail & Commercial, Barcelona, 350 m²
+- [Max Sylt](https://www.beplan360.com/projects/max-sylt-barcelona.html): Retail & Commercial, Barcelona, 250 m²
+- [Semon Restaurant & Gourmet Deli](https://www.beplan360.com/projects/semon-restaurant-and-gourmet-deli-marbella.html): Retail & Commercial, Marbella, Spain, 400 m²
+- [Restaurant Tuset](https://www.beplan360.com/projects/restaurant-tuset-barcelona.html): Retail & Commercial, Barcelona, 1,900 m²
+- [Restaurant Museu Olímpic](https://www.beplan360.com/projects/restaurant-museu-olimpic-barcelona.html): Retail & Commercial, Barcelona, 130 m²
+- [Restaurant Vinyarroel](https://www.beplan360.com/projects/restaurant-vinyarroel-barcelona.html): Retail & Commercial, Barcelona, 1,200 m²
+- [Restaurant Romeo & Juliet](https://www.beplan360.com/projects/restaurant-romeo-and-juliet-barcelona.html): Retail & Commercial, Barcelona, 650 m²
+- [Restaurant Telirium](https://www.beplan360.com/projects/restaurant-telirium-barcelona.html): Retail & Commercial, Barcelona, 890 m²
+- [UNO Barcelona](https://www.beplan360.com/projects/uno-barcelona.html): Retail & Commercial, Barcelona, 290 m²
+- [Sol Club](https://www.beplan360.com/projects/sol-club-barcelona.html): Retail & Commercial, Barcelona, 300 m²
+- [Högl Shoes](https://www.beplan360.com/projects/hogl-shoes-designer-outlet.html): Retail & Commercial, Designer Outlet, Piaseczno, 150 m²
+- [Nestlé Coffee Lab](https://www.beplan360.com/projects/nestle-coffee-lab-warsaw.html): Retail & Commercial, Warsaw, 90 m²
+- [Nestlé Shop](https://www.beplan360.com/projects/nestle-shop-warsaw.html): Retail & Commercial, Warsaw, 120 m²
+- [mBank Light Branch](https://www.beplan360.com/projects/mbank-light-branch-lodz.html): Retail & Commercial, Łódź, Szczecin, Gdynia, Gdańsk, 150–250 m²

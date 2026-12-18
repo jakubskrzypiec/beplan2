@@ -7,6 +7,19 @@
 (function () {
   const projects = window.BEPLAN_PROJECTS || [];
   const details = window.BEPLAN_DETAILS || {};
+  const params = new URLSearchParams(location.search);
+  const prebuilt = document.body.hasAttribute('data-prebuilt'); // static page from tools/build-seo.js
+  const pageOf = (slug) => projects.find((x) => x.slug === slug)?.page || slug;
+
+  // Old addresses (project.html?p=…, sector.html?s=…) forward to the static pages.
+  if (!prebuilt && /(project|sector)\.html$/.test(location.pathname)) {
+    const slug = params.get('p');
+    const key = params.get('s');
+    const target = slug ? `projects/${pageOf(slug)}.html` : `projects/${['offices', 'residential', 'retail'].includes(key) ? key : 'offices'}.html`;
+    const lang = params.get('lang');
+    location.replace(target + (lang ? `?lang=${lang}` : ''));
+    return;
+  }
   const sectors = {
     offices: {
       title: 'Offices &amp; Workplaces',
@@ -40,7 +53,8 @@
     return `${area.toLocaleString(locale, { useGrouping: area >= 1000 }).replace(/ /g, ' ')} m²`;
   };
   const pad = (n) => String(n).padStart(2, '0');
-  const projectUrl = (slug) => `project.html?p=${slug}`;
+  const projectUrl = (slug) => `projects/${pageOf(slug)}.html`;
+  const sectorUrl = (key) => `projects/${key}.html`;
   const placeTag = (p) => `<span data-place="${p.place}">${p.place}</span>`;
   const areaTag = (p) => (p.area ? `<span data-area="${p.area}">${localArea(p.area, 'en')}</span>` : '');
 
@@ -55,14 +69,15 @@
       el.closest('[lang]')?.setAttribute('lang', lang);
     }
     const heading = document.getElementById('sector-title') || document.getElementById('hub-title') || document.getElementById('pj-name') || document.getElementById('legal-title');
-    if (heading) document.title = `${heading.textContent.trim()} — BEPLAN Design + Build`;
+    if (heading && !document.querySelector('title')?.dataset.pl) document.title = `${heading.textContent.trim()} — BEPLAN Design + Build`;
   }
   document.addEventListener('beplan:language', (event) => relabel(event.detail));
 
   /* ================= Single project ================= */
   const pjName = document.getElementById('pj-name');
   if (pjName) {
-    const slug = new URLSearchParams(location.search).get('p');
+    if (prebuilt) return; // everything is already in the HTML
+    const slug = document.body.dataset.slug || params.get('p');
     const p = projects.find((x) => x.slug === slug) || projects[0];
     const d = details[p.slug] || { blocks: [], photos: 0 };
     const sectorKey = p.sector;
@@ -72,14 +87,14 @@
     cover.src = p.image;
     cover.alt = p.name;
     const back = document.getElementById('pj-back');
-    back.href = `sector.html?s=${sectorKey}`;
+    back.href = sectorUrl(sectorKey);
     const backLabel = document.getElementById('pj-sector');
     backLabel.innerHTML = sectors[sectorKey].title;
     backLabel.dataset.i18n = `sector.${sectorKey}.title`;
     document.getElementById('pj-tags').innerHTML = placeTag(p) + areaTag(p);
 
     document.getElementById('pj-facts').innerHTML = `
-      <div><dt data-i18n="work.sector">Sector</dt><dd><a href="sector.html?s=${sectorKey}" data-i18n="sector.${sectorKey}.title">${sectors[sectorKey].title}</a></dd></div>
+      <div><dt data-i18n="work.sector">Sector</dt><dd><a href="${sectorUrl(sectorKey)}" data-i18n="sector.${sectorKey}.title">${sectors[sectorKey].title}</a></dd></div>
       <div><dt data-i18n="work.location">Location</dt><dd>${placeTag(p)}</dd></div>
       ${p.area ? `<div><dt data-i18n="work.area">Area</dt><dd>${areaTag(p)}</dd></div>` : ''}`;
 
@@ -128,10 +143,11 @@
   /* ================= Sector page ================= */
   const frames = document.getElementById('frames');
   if (!frames) return;
-  const key = new URLSearchParams(location.search).get('s');
+  const key = document.body.dataset.sector || params.get('s');
   const sector = sectors[key] ? key : 'offices';
   const list = projects.filter((p) => p.sector === sector);
 
+  if (!prebuilt) {
   document.title = `${sectors[sector].title.replace('&amp;', '&')} — BEPLAN Design + Build`;
   const title = document.getElementById('sector-title');
   title.innerHTML = sectors[sector].title;
@@ -140,11 +156,13 @@
   text.innerHTML = sectors[sector].text;
   text.dataset.i18n = `sector.${sector}.text`;
   document.getElementById('sector-count').textContent = list.length;
+  }
 
   const mapButton = (cls) => `<button class="${cls} map-open" type="button" aria-haspopup="dialog" aria-controls="pmap"><span data-i18n="work.map">Projects map</span><span class="map-icon" aria-hidden="true"></span></button>`;
   document.querySelector('.sector-count').insertAdjacentHTML('afterend', mapButton('intro-map'));
 
   // Projects in rows of three, like the selected projects on the home page.
+  if (!prebuilt) {
   frames.className = 'wk-grid';
   frames.innerHTML = list.map((p, i) => `
       <a class="wk" href="${projectUrl(p.slug)}">
@@ -156,7 +174,8 @@
       </a>`).join('');
 
   const more = document.getElementById('more-links');
-  more.innerHTML = Object.keys(sectors).filter((k) => k !== sector).map((k) => `<a class="more-link" href="sector.html?s=${k}"><span data-i18n="sector.${k}.title">${sectors[k].title}</span><b>${projects.filter((p) => p.sector === k).length}</b><span class="more-arrow" aria-hidden="true"></span></a>`).join('');
+  more.innerHTML = Object.keys(sectors).filter((k) => k !== sector).map((k) => `<a class="more-link" href="${sectorUrl(k)}"><span data-i18n="sector.${k}.title">${sectors[k].title}</span><b>${projects.filter((p) => p.sector === k).length}</b><span class="more-arrow" aria-hidden="true"></span></a>`).join('');
+  }
 
   /* ---- Projects map: every project of the sector at a glance ---- */
   document.body.insertAdjacentHTML('beforeend', `

@@ -310,6 +310,13 @@ if (window.BEPLAN_COPY) {
 }
 
 const description = document.querySelector('meta[name="description"]');
+const pageTitle = document.querySelector('title');
+const canonical = document.querySelector('link[rel="canonical"]');
+
+// The GitHub Pages copy is only a preview: keep it out of search results.
+if (location.hostname.endsWith('github.io')) {
+  document.head.insertAdjacentHTML('beforeend', '<meta name="robots" content="noindex, nofollow">');
+}
 const english = { 'meta.description': description.content };
 for (const element of document.querySelectorAll('[data-i18n]')) english[element.dataset.i18n] ??= element.innerHTML;
 for (const element of document.querySelectorAll('[data-i18n-placeholder]')) english[element.dataset.i18nPlaceholder] ??= element.placeholder;
@@ -326,7 +333,11 @@ function savedLanguage() {
 function setLanguage(language, remember) {
   const text = copy[language];
   document.documentElement.lang = language;
-  description.content = text['meta.description'];
+  // Titles and descriptions per page and language come from tools/build-seo.js.
+  if (pageTitle?.dataset[language]) document.title = pageTitle.dataset[language];
+  description.content = description.dataset[language] || text['meta.description'];
+  const alternate = document.querySelector(`link[rel="alternate"][hreflang="${language}"]`);
+  if (canonical && alternate) canonical.href = alternate.href;
   for (const element of document.querySelectorAll('[data-i18n]')) {
     const value = text[element.dataset.i18n] ?? english[element.dataset.i18n];
     if (element.innerHTML !== value) element.innerHTML = value;
