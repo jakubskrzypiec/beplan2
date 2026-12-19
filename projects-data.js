@@ -96,7 +96,7 @@ window.BEPLAN_PROJECTS = [
   "name": "ZEISS Quality Excellence Center SLOVENIA",
   "place": "Ljubljana, Slovenia",
   "area": 300,
-  "image": "assets/work/carl-zeiss-center-lljubljana-slovenia.webp?v=2",
+  "image": "assets/work/carl-zeiss-center-lljubljana-slovenia.webp?v=3",
   "page": "zeiss-quality-excellence-center-slovenia-ljubljana"
  },
  {

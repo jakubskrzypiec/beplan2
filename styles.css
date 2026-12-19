@@ -1477,6 +1477,9 @@ main { padding-top: 0; }
 .project-brand:not(.has-mark):not(.is-wide) img { width: clamp(40px, 3.4vw, 54px); height: clamp(40px, 3.4vw, 54px); }
 .project-brand.is-wide img { height: clamp(18px, 1.6vw, 26px); max-width: clamp(130px, 11vw, 180px); }
 
+/* homepage: button under the project mosaic (Inaki, 18 Dec) */
+.projects-cta { margin-top: clamp(28px, 3vw, 44px); }
+
 /* homepage: link under the project mosaic */
 .all-projects {
   display: inline-flex;

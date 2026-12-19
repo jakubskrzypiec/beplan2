@@ -227,7 +227,8 @@ window.BEPLAN_DETAILS = {
     "es": "BEPLAN360 desarrolló el concepto de interiorismo y coordinó la reforma de la oficina existente de Carl Zeiss en Liubliana. La nueva distribución abierta da a cada uno de los tres departamentos una zona de trabajo definida, al tiempo que mejora la visibilidad y facilita la colaboración entre equipos. Las nuevas salas de reuniones ofrecen espacio para los debates de equipo y las cabinas telefónicas, privacidad para las llamadas. La zona de atención al cliente también se adaptó a la nueva distribución."
    }
   ],
-  "photos": 8
+  "photos": 10,
+  "photosVersion": 2
  },
  "carl-zeiss-academy-africa-johannesburg-south-africa": {
   "blocks": [

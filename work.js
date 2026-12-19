@@ -115,7 +115,7 @@
     // photos in justified rows: each photo keeps its own proportions, so nothing is cut,
     // vertical photos sit next to others at the same height
     const ratios = (window.BEPLAN_RATIOS || {})[p.slug] || [];
-    const photos = Array.from({ length: d.photos }, (_, i) => ({ src: `assets/work/${p.slug}/${i + 1}.webp`, ar: ratios[i] || 1.5 }));
+    const photos = Array.from({ length: d.photos }, (_, i) => ({ src: `assets/work/${p.slug}/${i + 1}.webp${d.photosVersion ? `?v=${d.photosVersion}` : ''}`, ar: ratios[i] || 1.5 }));
     let g = '';
     for (let i = 0, row = 0; i < photos.length; row++) {
       const target = row % 2 === 0 ? 1.4 : 2.6;

@@ -303,7 +303,7 @@ for (const p of projects) {
   if (inList) body += '</ul>';
   h = fill(h, 'pj-body', body).replace('id="pj-body"', 'id="pj-body" lang="en"');
   const r = ratios[p.slug] || [];
-  const photos = Array.from({ length: d.photos }, (_, i) => ({ src: `assets/work/${p.slug}/${i + 1}.webp`, ar: r[i] || 1.5, n: i + 1 }));
+  const photos = Array.from({ length: d.photos }, (_, i) => ({ src: `assets/work/${p.slug}/${i + 1}.webp${d.photosVersion ? `?v=${d.photosVersion}` : ''}`, ar: r[i] || 1.5, n: i + 1 }));
   let g = '';
   for (let i = 0, row = 0; i < photos.length; row++) {
     const target = row % 2 === 0 ? 1.4 : 2.6;
