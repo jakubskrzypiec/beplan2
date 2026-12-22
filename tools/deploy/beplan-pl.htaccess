@@ -1,5 +1,39 @@
-# beplan.pl (az.pl): every address goes to the Polish version of www.beplan360.com
-# Only the website is redirected. DNS and e-mail stay as they are.
+# beplan.pl (az.pl): the new website lives in /beplan-2026, the old WordPress stays untouched next to it.
+# To go back to the old website: put .htaccess-wordpress back as .htaccess.
+Options -Indexes
 RewriteEngine On
-RewriteCond %{REQUEST_URI} !^/\.well-known/
-RewriteRule ^ https://www.beplan360.com/?lang=pl&utm_source=beplan.pl&utm_medium=redirect [R=301,L,NE]
+
+RewriteCond %{HTTPS} !=on
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+RewriteCond %{HTTP_HOST} ^www\.beplan\.pl$ [NC]
+RewriteRule ^ https://beplan.pl%{REQUEST_URI} [L,R=301]
+
+# certificate renewal, Google verification and favicon stay at the root
+RewriteRule ^(\.well-known/|google54520f45617abd28\.html$|favicon\.ico$) - [L]
+
+# one address per page
+RewriteCond %{THE_REQUEST} \s/beplan-2026/
+RewriteRule ^beplan-2026/(.*)$ /$1 [L,R=301]
+RewriteCond %{THE_REQUEST} \s/index\.(html|php)[\s?]
+RewriteRule ^index\.(html|php)$ / [L,R=301]
+
+RewriteRule ^$ /beplan-2026/index.html [L]
+RewriteCond %{REQUEST_URI} !^/beplan-2026/
+RewriteRule ^(.*)$ /beplan-2026/$1 [L]
+
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/css text/plain application/javascript text/javascript application/json application/xml text/xml image/svg+xml
+</IfModule>
+
+<IfModule mod_expires.c>
+ExpiresActive On
+ExpiresByType text/html "access plus 0 seconds"
+ExpiresByType text/css "access plus 1 month"
+ExpiresByType application/javascript "access plus 1 month"
+ExpiresByType text/javascript "access plus 1 month"
+ExpiresByType image/webp "access plus 1 month"
+ExpiresByType image/png "access plus 1 month"
+ExpiresByType image/svg+xml "access plus 1 month"
+ExpiresByType video/mp4 "access plus 1 month"
+ExpiresByType font/woff2 "access plus 1 year"
+</IfModule>

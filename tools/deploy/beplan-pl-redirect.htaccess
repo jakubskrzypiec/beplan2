@@ -1,0 +1,6 @@
+# LATER, once www.beplan360.com runs the new website: beplan.pl page -> same page there, in Polish.
+RewriteEngine On
+RewriteRule ^(\.well-known/|google54520f45617abd28\.html$) - [L]
+RewriteCond %{QUERY_STRING} (^|&)lang=(en|es)(&|$)
+RewriteRule ^(.*)$ https://www.beplan360.com/$1?lang=%2&utm_source=beplan.pl&utm_medium=redirect [R=301,L,NE]
+RewriteRule ^(.*)$ https://www.beplan360.com/$1?lang=pl&utm_source=beplan.pl&utm_medium=redirect [R=301,L,NE]
