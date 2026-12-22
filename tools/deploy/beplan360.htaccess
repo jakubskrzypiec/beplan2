@@ -1,0 +1,40 @@
+# www.beplan360.com (Hostinger)
+Options -Indexes
+DirectoryIndex index.html
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteCond %{HTTP_HOST} ^beplan360\.com$ [NC]
+RewriteRule ^(.*)$ https://www.beplan360.com/$1 [R=301,L]
+
+# addresses of the previous website (Spanish) -> matching new pages
+RewriteRule ^diseno-y-construccion-de-oficinas-para-bloober/?$ /projects/bloober-offices-warsaw.html?lang=es [R=301,L]
+RewriteRule ^diseno-de-oficinas-mbank/?$ /projects/mbank-senatorska-warsaw.html?lang=es [R=301,L]
+RewriteRule ^diseno-y-construccion-de-oficinas-transporeon/?$ /projects/transporeon-headquarters-porto-office.html?lang=es [R=301,L]
+RewriteRule ^diseno-interior-residencial/?$ /projects/residential.html?lang=es [R=301,L]
+RewriteRule ^diseno-de-oficinas-para-carl-zeiss/?$ /projects/zeiss-offices-and-quality-excellence-center-warsaw.html?lang=es [R=301,L]
+RewriteRule ^diseno-de-oficinas-para-wework/?$ /projects/wework-bacardi-warsaw.html?lang=es [R=301,L]
+RewriteRule ^diseno-de-oficinas-para-laboratorios-lilly/?$ /projects/lilly-laboratories-business-garden.html?lang=es [R=301,L]
+RewriteRule ^diseno-y-construccion-de-oficinas-para-groupon/?$ /projects/groupon-offices-atlas-tower.html?lang=es [R=301,L]
+RewriteRule ^diseno-y-acondicionamiento-de-locales-comerciales/?$ /projects/retail.html?lang=es [R=301,L]
+RewriteRule ^oficinas-llave-en-mano-zeiss-poznan/?$ /projects/zeiss-shared-services-poznan.html?lang=es [R=301,L]
+RewriteRule ^idg-offices/?$ /projects/idg-offices-business-garden.html?lang=es [R=301,L]
+RewriteRule ^diseno-.*$ /projects/offices.html?lang=es [R=301,L]
+</IfModule>
+
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/css text/plain application/javascript text/javascript application/json application/xml text/xml image/svg+xml
+</IfModule>
+
+<IfModule mod_expires.c>
+ExpiresActive On
+ExpiresByType text/html "access plus 0 seconds"
+ExpiresByType image/webp "access plus 1 month"
+ExpiresByType image/png "access plus 1 month"
+ExpiresByType image/svg+xml "access plus 1 month"
+ExpiresByType video/mp4 "access plus 1 month"
+ExpiresByType font/woff2 "access plus 1 year"
+ExpiresByType text/css "access plus 1 month"
+ExpiresByType application/javascript "access plus 1 month"
+ExpiresByType text/javascript "access plus 1 month"
+</IfModule>

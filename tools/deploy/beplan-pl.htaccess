@@ -1,0 +1,5 @@
+# beplan.pl (az.pl): every address goes to the Polish version of www.beplan360.com
+# Only the website is redirected. DNS and e-mail stay as they are.
+RewriteEngine On
+RewriteCond %{REQUEST_URI} !^/\.well-known/
+RewriteRule ^ https://www.beplan360.com/?lang=pl&utm_source=beplan.pl&utm_medium=redirect [R=301,L,NE]
