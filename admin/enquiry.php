@@ -41,7 +41,7 @@ if ($to !== '') {
     }
     $body .= "\nAll enquiries: https://www.beplan360.com/admin/\n";
     // The enquiry is already saved, so a mail problem must not show the visitor an error.
-    @mail($to, '=?UTF-8?B?' . base64_encode('Website enquiry: ' . $line($row['name'])) . '?=', $body,
+    foreach (explode(', ', $to) as $address) @mail($address, '=?UTF-8?B?' . base64_encode('Website enquiry: ' . $line($row['name'])) . '?=', $body,
         "From: BEPLAN360 <no-reply@beplan360.com>\r\nReply-To: " . $line($row['email']) . "\r\nMIME-Version: 1.0\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: 8bit");
 }
 send(['ok' => true]);

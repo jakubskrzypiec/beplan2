@@ -270,8 +270,10 @@ switch ($action) {
             'invites' => q('SELECT email FROM invites WHERE expires > ?', [time()])->fetchAll()]);
 
     case 'settings':
-        $notify = text(body()['notify'] ?? '', 150);
-        set_setting('notify', $notify === '' ? '' : email_ok($notify));
+        // Up to three addresses, separated by commas.
+        $list = array_values(array_unique(array_map('email_ok', preg_split('/[\s,;]+/', text(body()['notify'] ?? '', 500), -1, PREG_SPLIT_NO_EMPTY))));
+        if (count($list) > 3) fail('email', 422);
+        set_setting('notify', implode(', ', $list));
         send(['ok' => true]);
 
     case 'invite':

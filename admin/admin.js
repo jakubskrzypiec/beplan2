@@ -586,7 +586,7 @@
   function settingsView() {
     return [head(L('Settings', 'Ustawienia')), later(async () => {
       const team = await api('team');
-      const notify = h('input', { type: 'email', value: team.notify, placeholder: 'name@company.com' });
+      const notify = h('input', { type: 'email', multiple: true, value: team.notify, placeholder: 'name@company.com' });
       const save = btn(L('Save', 'Zapisz'), () => guarded(save, async () => { await api('settings', { notify: notify.value.trim() }); toast(L('Saved.', 'Zapisano.')); }));
       const email = h('input', { type: 'email' });
       const link = h('div', {});
@@ -600,7 +600,7 @@
       const next = h('input', { type: 'password', autocomplete: 'new-password' });
       const change = btn(L('Change password', 'Zmień hasło'), () => guarded(change, async () => { csrf = (await api('password', { current: current.value, password: next.value })).csrf; current.value = ''; next.value = ''; toast(L('Password changed.', 'Hasło zmienione.')); }));
       return [
-        h('section', { cls: 'card' }, h('h2', {}, L('Email about new enquiries', 'E-mail o nowych zapytaniach')), h('p', { cls: 'muted small' }, L('Every enquiry is saved here. Enter an address to also get it by email, or leave it empty.', 'Każde zapytanie zapisuje się tutaj. Wpisz adres, żeby dostawać je też e-mailem, albo zostaw puste.')), h('div', { cls: 'grid2' }, notify, h('div', {}, save))),
+        h('section', { cls: 'card' }, h('h2', {}, L('Email about new enquiries', 'E-mail o nowych zapytaniach')), h('p', { cls: 'muted small' }, L('Every enquiry is saved here. Enter an address to also get it by email (up to three, separated by commas), or leave it empty.', 'Każde zapytanie zapisuje się tutaj. Wpisz adres, żeby dostawać je też e-mailem (najwyżej trzy, po przecinku), albo zostaw puste.')), h('div', { cls: 'grid2' }, notify, h('div', {}, save))),
         h('section', { cls: 'card' }, h('h2', {}, L('People with access', 'Osoby z dostępem')), h('div', { cls: 'list' }, team.users.map((u) => { const reset = btn(L('New password link', 'Link do nowego hasła'), () => guarded(reset, makeLink(u.email)), 'plain'); return h('div', { cls: 'item' }, h('div', { cls: 'grow' }, h('b', {}, u.name), h('span', { cls: 'muted small' }, u.email)), u.id === user.id ? h('span', { cls: 'muted small' }, L('You', 'Ty')) : [reset, btn(L('Remove', 'Usuń'), async () => { if (confirm(L(`Remove access for ${u.name}?`, `Odebrać dostęp: ${u.name}?`))) { try { await api('remove-user', { id: u.id }); render(); } catch (e) { toast(message(e), true); } } }, 'plain danger')]); }),
           team.invites.map((i) => h('div', { cls: 'item' }, h('div', { cls: 'grow' }, i.email), h('span', { cls: 'muted small' }, L('Link created, not used yet', 'Link utworzony, jeszcze nieużyty'))))),
         h('p', {}), h('div', { cls: 'grid2' }, field(L('Add a person: email', 'Dodaj osobę: e-mail'), email), h('div', { cls: 'row' }, inviteButton)), link),
