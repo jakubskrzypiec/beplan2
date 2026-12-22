@@ -2,7 +2,7 @@
 
 > BEPLAN360 Design + Build is a Design & Build company with offices in Warsaw (Poland) and Valencia (Spain). It provides architecture and interior design, turnkey office fit-out (Design & Build), general contracting and construction project management for offices and workplaces, residential projects, and retail, restaurant and commercial spaces. It has delivered 62 projects for clients such as ZEISS, Glovo, Groupon, ByteDance, PZU, Lilly, Bacardi, Transporeon and Mercedes-Benz in Europe, the Middle East and Africa.
 
-The website is available in English, Polish (?lang=pl) and Spanish (?lang=es).
+The website is available in English, Polish (?lang=pl), Spanish (?lang=es).
 
 ## Services
 

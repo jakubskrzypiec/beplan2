@@ -8,8 +8,10 @@ const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
 
-const ROOT = path.resolve(__dirname, '..');
-const SITE = 'https://www.beplan360.com/';
+const ROOT = path.resolve(process.env.ROOT_DIR || path.join(__dirname, '..'));
+// Another domain: SITE_URL=https://beplan.pl/ BASE_LANG=pl ROOT_DIR=<copy of the site> node tools/build-seo.js
+const SITE = process.env.SITE_URL || 'https://www.beplan360.com/';
+const BASE_LANG = process.env.BASE_LANG || 'en'; // language of the address without ?lang=
 const BRAND = 'BEPLAN360';
 const LANGS = ['en', 'pl', 'es'];
 const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
@@ -208,7 +210,7 @@ function jsonLd(page) {
 /* ---------- <head> block ---------- */
 function headBlock(page, { robots } = {}) {
   const url = SITE + page.url;
-  const alt = (l) => (l === 'en' ? url : `${url}?lang=${l}`);
+  const alt = (l) => (l === BASE_LANG ? url : `${url}?lang=${l}`);
   const data = (o) => LANGS.map((l) => `data-${l}="${esc(o[l])}"`).join(' ');
   const image = SITE + page.image.split('?')[0];
   return `<!-- seo:start (written by tools/build-seo.js) -->
@@ -367,12 +369,12 @@ for (const f of ['main.js', 'offer.js', 'globe.js']) if (fs.existsSync(path.join
 const today = new Date().toISOString().slice(0, 10);
 const order = ['', 'offer.html', 'projects.html', 'contact.html'];
 const sitemapPages = written.filter((p) => p.type !== 'legal').sort((a, b) => (order.indexOf(a.url) + 1 || 99) - (order.indexOf(b.url) + 1 || 99));
-const alts = (u) => LANGS.map((l) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${esc(l === 'en' ? u : `${u}?lang=${l}`)}"/>`).join('\n') + `\n    <xhtml:link rel="alternate" hreflang="x-default" href="${esc(u)}"/>`;
+const alts = (u) => LANGS.map((l) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${esc(l === BASE_LANG ? u : `${u}?lang=${l}`)}"/>`).join('\n') + `\n    <xhtml:link rel="alternate" hreflang="x-default" href="${esc(u)}"/>`;
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${sitemapPages.flatMap((p) => LANGS.map((l) => {
     const u = SITE + p.url;
-    return `  <url>\n    <loc>${esc(l === 'en' ? u : `${u}?lang=${l}`)}</loc>\n    <lastmod>${today}</lastmod>\n${alts(u)}\n  </url>`;
+    return `  <url>\n    <loc>${esc(l === BASE_LANG ? u : `${u}?lang=${l}`)}</loc>\n    <lastmod>${today}</lastmod>\n${alts(u)}\n  </url>`;
   })).join('\n')}
 </urlset>
 `);
@@ -401,7 +403,7 @@ write('llms.txt', `# BEPLAN360 Design + Build
 
 > BEPLAN360 Design + Build is a Design & Build company with offices in Warsaw (Poland) and Valencia (Spain). It provides architecture and interior design, turnkey office fit-out (Design & Build), general contracting and construction project management for offices and workplaces, residential projects, and retail, restaurant and commercial spaces. It has delivered ${projects.length} projects for clients such as ZEISS, Glovo, Groupon, ByteDance, PZU, Lilly, Bacardi, Transporeon and Mercedes-Benz in Europe, the Middle East and Africa.
 
-The website is available in English, Polish (?lang=pl) and Spanish (?lang=es).
+The website is available in ${LANGS.map((l) => ({ en: 'English', pl: 'Polish', es: 'Spanish' })[l] + (l === BASE_LANG ? '' : ` (?lang=${l})`)).join(', ')}.
 
 ## Services
 

@@ -360,9 +360,13 @@ function setLanguage(language, remember) {
   document.dispatchEvent(new CustomEvent('beplan:language', { detail: language }));
 }
 
-const requested = new URLSearchParams(location.search).get('lang') ?? savedLanguage()
-  ?? (['pl', 'es'].find((code) => navigator.language?.toLowerCase().startsWith(code)) ?? 'en');
-if (requested === 'pl' || requested === 'es') setLanguage(requested, false);
+// ?lang= wins and is remembered for the next pages; beplan.pl opens in Polish,
+// every other address in the language of the browser.
+const asked = new URLSearchParams(location.search).get('lang');
+const requested = (copy[asked] && asked) || savedLanguage()
+  || (/(^|\.)beplan\.pl$/.test(location.hostname) ? 'pl'
+    : ['pl', 'es'].find((code) => navigator.language?.toLowerCase().startsWith(code))) || 'en';
+if (requested !== 'en' || asked === 'en') setLanguage(copy[requested] ? requested : 'en', Boolean(copy[asked]));
 
 document.addEventListener('click', (event) => {
   const button = event.target.closest('[data-lang]');
