@@ -2,6 +2,7 @@
 // Everything the admin panel does on the server.
 declare(strict_types=1);
 require __DIR__ . '/lib.php';
+require __DIR__ . '/google.php';
 
 // Files that hold the content; the pages are built from them (tools/build-seo.js runs in the browser).
 const CONTENT = ['projects-data.js', 'project-details.js', 'photo-ratios.js', 'content.js'];
@@ -96,7 +97,7 @@ function invite(string $email): string
 
 $action = $_GET['a'] ?? '';
 $post = ($_SERVER['REQUEST_METHOD'] ?? '') === 'POST';
-$changes = ['setup', 'login', 'accept', 'logout', 'publish', 'photo', 'enquiry', 'settings', 'invite', 'remove-user', 'password'];
+$changes = ['setup', 'login', 'accept', 'logout', 'publish', 'photo', 'enquiry', 'settings', 'invite', 'remove-user', 'password', 'google-save', 'google-remove'];
 if (in_array($action, $changes, true) !== $post) fail('method', 405);
 
 /* ---------- without signing in ---------- */
@@ -223,6 +224,31 @@ switch ($action) {
         if (($in['status'] ?? '') === 'delete') q('DELETE FROM enquiries WHERE id = ?', [$id]);
         elseif (in_array($in['status'] ?? '', ['new', 'read', 'archived'], true)) q('UPDATE enquiries SET status = ? WHERE id = ?', [$in['status'], $id]);
         else fail('fields', 422);
+        send(['ok' => true]);
+
+    case 'traffic':
+        $days = (int) ($_GET['days'] ?? 28);
+        if (!in_array($days, [7, 28, 90], true)) fail('fields', 422);
+        $key = google_key();
+        if (!$key || setting('ga-property') === '') send(['ok' => true, 'connected' => false]);
+        session_write_close(); // Google may be slow; the other tabs must not wait for it
+        send(['ok' => true] + google_traffic($key, setting('ga-property'), $days));
+
+    case 'google':
+        send(['ok' => true, 'property' => setting('ga-property'), 'account' => google_key()['client_email'] ?? null]);
+
+    case 'google-save':
+        $in = body();
+        $property = text($in['property'] ?? '', 20);
+        if (!preg_match('~^[0-9]{5,15}$~D', $property)) fail('google-property', 422);
+        if (($in['key'] ?? '') !== '') google_save_key(is_string($in['key']) ? substr($in['key'], 0, 10000) : '');
+        set_setting('ga-property', $property);
+        google_forget();
+        send(['ok' => true]);
+
+    case 'google-remove':
+        @unlink(data_dir() . '/google-key.json');
+        google_forget();
         send(['ok' => true]);
 
     case 'history':

@@ -1,5 +1,5 @@
 DirectoryIndex index.html
-<FilesMatch "^(lib|setup-hash)\.php$">
+<FilesMatch "^(lib|google|setup-hash)\.php$">
 Require all denied
 </FilesMatch>
 <IfModule mod_headers.c>

@@ -1909,3 +1909,12 @@ html[lang="es"] .logo-en { display: none !important; }
 @media (max-width: 560px) {
   .site-footer address a[href^="mailto"] { font-size: clamp(11.5px, 3.55vw, 14px); }
 }
+
+/* Analytics consent */
+.cookies { position: fixed; z-index: 60; right: 20px; bottom: 20px; width: min(440px, calc(100vw - 40px)); padding: 22px; background: #141414; border: 1px solid #ffffff2e; color: #f1f1f1; font-size: 14px; line-height: 1.6; box-shadow: 0 16px 40px #000a; }
+.cookies p { margin: 0 0 16px; }
+.cookies a { color: inherit; text-underline-offset: .2em; }
+.cookies div { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.cookies button { min-height: 44px; border: 1px solid #ffffff80; background: transparent; color: #f1f1f1; font: 500 13px/1.2 var(--heading); cursor: pointer; transition: background .2s ease, color .2s ease; }
+.cookies button:hover { background: #f1f1f1; color: #0b0b0b; }
+.cookie-settings { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-decoration-color: #959595; text-underline-offset: .23em; cursor: pointer; }

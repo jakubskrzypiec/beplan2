@@ -116,6 +116,10 @@ const polish = {
   'footer.warsaw': 'Wschodnia 5, 05-090, Polska',
   'footer.valencia': 'Av. Francia 47, Walencja, Hiszpania',
   'footer.privacy': 'Polityka prywatności',
+  'ck.text': 'Używamy analitycznych plików cookie, żeby wiedzieć, jak używana jest strona. Zapisujemy je tylko za Twoją zgodą.',
+  'ck.yes': 'Zgadzam się',
+  'ck.no': 'Nie zgadzam się',
+  'ck.settings': 'Ustawienia cookies',
   'footer.credit': 'Realizacja:',
   'footer.top': 'Do góry',
   'nav.sectors': 'Sektory',
@@ -259,6 +263,10 @@ const spanish = {
   'footer.warsaw': 'Wschodnia 5, 05-090, Polonia',
   'footer.valencia': 'Av. Francia 47, Valencia, España',
   'footer.privacy': 'Política de privacidad',
+  'ck.text': 'Usamos cookies analíticas para saber cómo se utiliza la web. Solo se guardan si las aceptas.',
+  'ck.yes': 'Aceptar',
+  'ck.no': 'Rechazar',
+  'ck.settings': 'Configurar cookies',
   'footer.credit': 'Web:',
   'footer.top': 'Volver arriba',
   'area.1400': '1.400 m²',
@@ -332,6 +340,10 @@ if (location.hostname.endsWith('github.io')) {
 }
 const english = {
   'meta.description': description.content,
+  'ck.text': 'We use analytics cookies to see how the website is used. They are set only if you agree.',
+  'ck.yes': 'Accept',
+  'ck.no': 'Decline',
+  'ck.settings': 'Cookie settings',
   'f.sending': 'Sending…',
   'f.sent': 'Thank you. We have received your enquiry and will get back to you soon.',
   'f.error': 'Your enquiry could not be sent. Please try again or <a>send us an email</a>.',
@@ -457,6 +469,7 @@ enquiry?.addEventListener('submit', async (event) => {
     if (!response.ok || !(await response.json()).ok) throw new Error('not saved');
     enquiry.reset();
     enquiry.classList.add('is-sent');
+    window.gtag?.('event', 'generate_lead');
     say('f.sent');
   } catch {
     enquiry.classList.add('is-error');
@@ -603,3 +616,52 @@ document.addEventListener('click', (event) => {
   event.preventDefault();
   window.scrollTo({ top: 0 });
 });
+
+// Google Analytics 4: nothing is loaded and no cookie is set until the visitor agrees.
+// The ID comes from content.js (admin panel, Website traffic).
+(() => {
+  const id = window.BEPLAN_SITE?.analytics;
+  if (!/^G-[A-Z0-9]{4,20}$/.test(id || '') || location.hostname.endsWith('github.io')) return;
+  const KEY = 'beplan-analytics';
+  const saved = () => { try { return localStorage.getItem(KEY); } catch { return null; } };
+  const words = (key) => `<span data-i18n="${key}">${(copy[document.documentElement.lang] || english)[key]}</span>`;
+
+  function load() {
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function gtag() { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    // The website language is sent as the content group, so the panel can compare the versions.
+    window.gtag('config', id, { content_group: document.documentElement.lang, allow_google_signals: false, allow_ad_personalization_signals: false });
+    document.head.append(Object.assign(document.createElement('script'), { async: true, src: `https://www.googletagmanager.com/gtag/js?id=${id}` }));
+  }
+  function choose(answer) {
+    const before = saved();
+    try { localStorage.setItem(KEY, answer); } catch { /* asked again next time */ }
+    document.querySelector('.cookies')?.remove();
+    if (answer === 'yes' && !window.gtag) load();
+    if (answer === 'no' && before === 'yes') {
+      const domain = location.hostname.replace(/^www\./, '');
+      for (const name of document.cookie.split('; ').map((c) => c.split('=')[0]).filter((n) => /^_ga/.test(n))) {
+        for (const where of ['', `; domain=${domain}`, `; domain=.${domain}`]) document.cookie = `${name}=; Max-Age=0; path=/${where}`;
+      }
+      location.reload();
+    }
+  }
+  function ask() {
+    if (document.querySelector('.cookies')) return;
+    const privacy = document.querySelector('.footer-legal a[data-i18n="footer.privacy"]')?.href || 'privacy.html';
+    const box = document.createElement('section');
+    box.className = 'cookies';
+    box.setAttribute('aria-label', 'Cookies');
+    box.innerHTML = `<p>${words('ck.text')} <a href="${privacy}">${words('footer.privacy')}</a></p><div><button type="button" data-answer="no">${words('ck.no')}</button><button type="button" data-answer="yes">${words('ck.yes')}</button></div>`;
+    box.addEventListener('click', (event) => { const button = event.target.closest('[data-answer]'); if (button) choose(button.dataset.answer); });
+    document.body.append(box);
+  }
+  const settings = document.createElement('button');
+  settings.type = 'button';
+  settings.className = 'cookie-settings';
+  settings.innerHTML = words('ck.settings');
+  settings.addEventListener('click', ask);
+  document.querySelector('.footer-legal a[data-i18n="footer.privacy"]')?.after(settings);
+  if (saved() === 'yes') load(); else if (saved() !== 'no') ask();
+})();
