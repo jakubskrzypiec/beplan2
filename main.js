@@ -595,3 +595,11 @@ if ('IntersectionObserver' in window && !reducedMotion.matches) {
     });
   });
 })();
+
+// "Back to top": the header the link points at is always on screen, so the browser alone would not scroll.
+document.addEventListener('click', (event) => {
+  const link = event.target.closest('a[href$="#top"]');
+  if (!link || link.pathname !== location.pathname || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  event.preventDefault();
+  window.scrollTo({ top: 0 });
+});

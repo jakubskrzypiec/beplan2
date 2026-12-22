@@ -1895,3 +1895,17 @@ html[lang="es"] .logo-en { display: none !important; }
 .enquiry.is-sent #enquiry-help { color: var(--text); font-size: 15px; }
 .enquiry.is-error #enquiry-help { color: #ffb4a8; }
 .enquiry-submit button:disabled { opacity: .55; cursor: progress; }
+
+/* Selected projects on small screens: every tile the same size */
+@media (max-width: 900px) {
+  .project-band:nth-child(n) { height: auto; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .project-grid.project-mosaic .project-band .project:nth-child(n) { grid-column: auto; aspect-ratio: 3 / 2; height: auto; }
+}
+@media (max-width: 760px) {
+  .project-band:nth-child(n) { grid-template-columns: minmax(0, 1fr); }
+  /* The slide numbers get their own line under the button */
+  .hero:has(.hero-reel) { padding-bottom: calc(clamp(24px, 4vh, 44px) + 60px); }
+}
+@media (max-width: 560px) {
+  .site-footer address a[href^="mailto"] { font-size: clamp(11.5px, 3.55vw, 14px); }
+}
