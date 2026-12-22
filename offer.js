@@ -222,6 +222,7 @@ window.BEPLAN_COPY = {
   const items = [...root.querySelectorAll('.sx-item')];
   const photos = [...root.querySelectorAll('.sx-media img')];
   const hover = window.matchMedia('(hover: hover) and (pointer: fine)');
+  const compact = window.matchMedia('(max-width: 980px)');
   function open(index) {
     items.forEach((item, i) => {
       item.classList.toggle('is-active', i === index);
@@ -230,7 +231,13 @@ window.BEPLAN_COPY = {
     photos.forEach((photo, i) => photo.classList.toggle('is-active', i === index));
   }
   items.forEach((item, i) => {
-    item.querySelector('.sx-head').addEventListener('click', () => open(i));
+    item.querySelector('.sx-head').addEventListener('click', () => {
+      if (!compact.matches) { open(i); return; }
+      // Phones: rows open and close on their own, so nothing above the finger changes height.
+      const active = item.classList.toggle('is-active');
+      item.querySelector('.sx-head').setAttribute('aria-expanded', String(active));
+      if (active) photos.forEach((photo, n) => photo.classList.toggle('is-active', n === i));
+    });
     item.addEventListener('mouseenter', () => { if (hover.matches) open(i); });
   });
   // Preload the other photos so the swap is instant.

@@ -407,9 +407,25 @@ const menu = document.querySelector('.menu-toggle');
 const navigation = document.querySelector('#primary-nav');
 const compactLayout = window.matchMedia('(max-width: 760px)');
 
+// Phone menu: a black panel over the upper half of the screen, with the phone numbers under the links.
+const menuContact = document.createElement('div');
+menuContact.className = 'menu-contact';
+menuContact.innerHTML = '<a href="tel:+34618567136"><span>Valencia</span>+34 618 567 136</a><a href="tel:+48666244516"><span>Warsaw</span>+48 666 244 516</a>';
+navigation.append(menuContact);
+function labelMenuCities(lang) {
+  const cities = { pl: ['Walencja', 'Warszawa'], es: ['Valencia', 'Varsovia'] }[lang] || ['Valencia', 'Warsaw'];
+  menuContact.querySelectorAll('span').forEach((city, i) => { city.textContent = cities[i]; });
+}
+labelMenuCities(document.documentElement.lang);
+document.addEventListener('beplan:language', (event) => labelMenuCities(event.detail));
+const menuShade = document.createElement('div');
+menuShade.className = 'menu-shade';
+document.body.append(menuShade);
+menuShade.addEventListener('click', () => setMenu(false));
+
 function setMenu(open) {
   menu.setAttribute('aria-expanded', String(open));
-  navigation.hidden = compactLayout.matches && !open;
+  document.documentElement.classList.toggle('menu-open', open);
 }
 
 function updateLayout() {
@@ -444,6 +460,14 @@ if (logos) for (let copies = 0; copies < 2; copies++) {
 }
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+// Services list on phones: opening one row leaves the others as they are, so the page does not jump under the finger.
+const serviceRows = document.querySelectorAll('.service-list details');
+function updateServiceRows() {
+  serviceRows.forEach((row) => { if (compactLayout.matches) row.removeAttribute('name'); else row.setAttribute('name', 'expertise'); });
+}
+compactLayout.addEventListener('change', updateServiceRows);
+updateServiceRows();
 
 // Enquiry form: saved in the admin panel by admin/enquiry.php; if that fails, the visitor can still write an email.
 const enquiry = document.querySelector('.enquiry');
@@ -482,11 +506,14 @@ enquiry?.addEventListener('submit', async (event) => {
 });
 
 if ('IntersectionObserver' in window && !reducedMotion.matches) {
+  // On touch screens photos are simply there: a fade that starts while they are already in view looks like a jump.
+  const touch = window.matchMedia('(hover: none)').matches;
   const reveal = new IntersectionObserver((entries, observer) => {
     let order = 0;
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;
       observer.unobserve(entry.target);
+      entry.target.style.removeProperty('opacity');
       if (reducedMotion.matches || entry.target.matches(':focus-within')) continue;
       // Elements that come into view together, such as the service rows, follow one another.
       // Tiles with a photo only fade, so no edge shows under the picture while it moves in.
@@ -498,7 +525,12 @@ if ('IntersectionObserver' in window && !reducedMotion.matches) {
       );
     }
   }, { threshold: 0.12 });
-  document.querySelectorAll('[data-reveal], .service-list details').forEach((element) => reveal.observe(element));
+  document.querySelectorAll('[data-reveal], .service-list details').forEach((element) => {
+    if (touch && element.querySelector('img')) return;
+    // Hidden from the start, so nothing shows first and then blinks when its entrance begins.
+    if (!reducedMotion.matches && element.getBoundingClientRect().top > window.innerHeight) element.style.opacity = '0';
+    reveal.observe(element);
+  });
 }
 
 // Hero: the project films play one after another with a soft cross-fade; the numbers pick a film.
@@ -534,6 +566,20 @@ if (heroVideos.length && heroReel && !reducedMotion.matches && !navigator.connec
     }, { once: true });
     incoming.play().catch(() => {});
   }
+  // Phones may refuse the first start (page opened in the background, battery saver): try again at every chance.
+  function nudgeFilm() {
+    const film = heroVideos[1 - front];
+    if (current < 0 || document.hidden || !film.paused || film.ended) return;
+    if (film.getBoundingClientRect().bottom > 0) film.play().catch(() => {});
+  }
+  heroVideos.forEach((video) => {
+    video.muted = true;
+    video.addEventListener('loadeddata', nudgeFilm);
+    video.addEventListener('canplay', nudgeFilm);
+  });
+  document.addEventListener('visibilitychange', nudgeFilm);
+  window.addEventListener('pageshow', nudgeFilm);
+  ['touchstart', 'touchend', 'click'].forEach((type) => document.addEventListener(type, nudgeFilm, { passive: true }));
   heroVideos.forEach((video) => {
     video.addEventListener('timeupdate', () => {
       if (video !== heroVideos[1 - front] || !video.duration) return;

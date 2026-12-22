@@ -9,6 +9,8 @@
   const CARD = '.project, .wk, .svc, .sx-list, .sx-media, .pj-photo, .pj-facts > *, .ct-card, .more-link, .pj-nav-item, .enquiry';
   const SKIP = '[data-reveal], .hero-story, .pmap, .stairs, .stairs-phases, .sx-more';
 
+  // On touch screens cards with photos are simply there: fading them while the page is flicked looks like a jump.
+  const touch = window.matchMedia('(hover: none)').matches;
   const seen = new WeakSet();
   const kind = new WeakMap();
 
@@ -56,6 +58,7 @@
   function add(el, k) {
     if (seen.has(el) || el.closest(SKIP)) return;
     seen.add(el);
+    if (touch && k === 'fade') return;
     kind.set(el, k);
     el.style.opacity = '0';
     observer.observe(el);
