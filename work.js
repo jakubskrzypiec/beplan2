@@ -189,7 +189,7 @@
       </div>
       <div class="pmap-grid wrap">
 ${list.map((p, i) => `        <a class="pmap-item" href="${projectUrl(p.slug)}">
-          <span class="pmap-thumb"><img src="assets/work/thumbs/${p.slug}.webp?v=2" alt="" loading="lazy" decoding="async"></span>
+          <span class="pmap-thumb"><img src="${p.thumb || `assets/work/thumbs/${p.slug}.webp?v=2`}" alt="" loading="lazy" decoding="async"></span>
           <span class="pmap-no">${pad(i + 1)}</span>
           <span class="pmap-name">${p.name}</span>
           <span class="pmap-place">${placeTag(p)}</span>

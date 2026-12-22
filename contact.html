@@ -28,9 +28,10 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["Organization","GeneralContractor"],"@id":"https://www.beplan360.com/#organization","name":"BEPLAN360 Design + Build","alternateName":["BEPLAN360","BEPLAN Design + Build"],"url":"https://www.beplan360.com/","logo":"https://www.beplan360.com/assets/favicon-512.png","image":"https://www.beplan360.com/assets/hero.webp","description":"Design & Build company: architecture, interior design, turnkey office fit-out, general contracting and project management for offices, residential and retail spaces in Europe, the Middle East and Africa.","email":"i.molnar@beplan360.com","telephone":"+34 618 567 136","address":{"@type":"PostalAddress","streetAddress":"Av. Francia 47","addressLocality":"Valencia","addressCountry":"ES"},"areaServed":["Spain","Poland","Europe","Middle East","Africa"],"knowsAbout":["Office fit-out","Design and build","Interior design","Architecture","General contracting","Construction project management","Office refurbishment","Retail fit-out","Residential interior design"],"department":[{"@type":"GeneralContractor","name":"BEPLAN360 Design + Build – Warsaw","telephone":"+48 666 244 516","email":"i.molnar@beplan.pl","address":{"@type":"PostalAddress","streetAddress":"ul. Wschodnia 5","postalCode":"05-090","addressLocality":"Raszyn","addressRegion":"Mazowieckie","addressCountry":"PL"}},{"@type":"GeneralContractor","name":"BEPLAN360 Design + Build – Valencia","telephone":"+34 618 567 136","email":"i.molnar@beplan360.com","address":{"@type":"PostalAddress","streetAddress":"Av. Francia 47","addressLocality":"Valencia","addressCountry":"ES"}}]},{"@type":"ContactPage","url":"https://www.beplan360.com/contact.html","about":{"@id":"https://www.beplan360.com/#organization"}}]}</script>
   <!-- seo:end -->
   <link rel="preload" href="assets/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=54">
+  <link rel="stylesheet" href="styles.css?v=55">
   <link rel="stylesheet" href="work.css?v=21">
-  <script src="main.js?v=36" defer></script>
+  <script src="content.js?v=qdkuvc" defer></script>
+  <script src="main.js?v=37" defer></script>
   <script src="motion.js?v=4" defer></script>
 </head>
 <body class="work-page">
@@ -89,6 +90,7 @@
         <p class="section-description" data-i18n="form.text">A short brief helps us understand the scope and how we can work together.</p>
         </div>
         <form class="enquiry" action="mailto:i.molnar@beplan.pl" method="post" enctype="text/plain">
+          <label class="enquiry-trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
           <div class="enquiry-fields">
             <label><span data-i18n="f.name">Full name</span><input name="name" autocomplete="name" placeholder="How should we address you?" data-i18n-placeholder="f.name.ph" maxlength="120" required></label>
             <label><span data-i18n="f.email">Email</span><input name="email" type="email" autocomplete="email" placeholder="name@company.com" maxlength="150" required></label>
@@ -118,8 +120,8 @@
           </div>
           <label class="enquiry-consent"><input type="checkbox" name="contactConsent" value="Yes" required> <span data-i18n="f.consent">I agree to be contacted about this enquiry.</span></label>
           <div class="enquiry-submit">
-            <button class="button" type="submit" aria-describedby="enquiry-help" data-i18n="f.submit">Open email draft</button>
-            <p id="enquiry-help" data-i18n="f.help">Send the draft from your email app.</p>
+            <button class="button" type="submit" aria-describedby="enquiry-help" data-i18n="f.submit">Send enquiry</button>
+            <p id="enquiry-help" data-i18n="f.help">We reply by email or phone.</p>
           </div>
         </form>
       </div>

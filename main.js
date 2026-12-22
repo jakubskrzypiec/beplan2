@@ -105,8 +105,11 @@ const polish = {
   'f.message': 'Kilka słów o projekcie',
   'f.message.ph': 'Co chcesz zmienić i co jest dla Ciebie najważniejsze?',
   'f.consent': 'Wyrażam zgodę na kontakt w sprawie tego zapytania.',
-  'f.submit': 'Otwórz szkic e-maila',
-  'f.help': 'Wyślij szkic ze swojego programu pocztowego.',
+  'f.submit': 'Wyślij zapytanie',
+  'f.help': 'Odpowiadamy e-mailem lub telefonicznie.',
+  'f.sending': 'Wysyłanie…',
+  'f.sent': 'Dziękujemy. Twoje zapytanie dotarło, odezwiemy się wkrótce.',
+  'f.error': 'Nie udało się wysłać zapytania. Spróbuj ponownie lub <a>napisz e-mail</a>.',
   'clients.title': 'Pracowaliśmy między innymi dla',
   'footer.about': 'Architektura, projektowanie i fit-out przestrzeni pracy w Europie, na Bliskim Wschodzie i w Afryce.',
   'footer.explore': 'Nawigacja',
@@ -245,8 +248,11 @@ const spanish = {
   'f.message': 'Unas palabras sobre tu proyecto',
   'f.message.ph': '¿Qué te gustaría cambiar y qué es lo más importante para ti?',
   'f.consent': 'Acepto ser contactado en relación con esta consulta.',
-  'f.submit': 'Abrir borrador de correo',
-  'f.help': 'Envía el borrador desde tu aplicación de correo.',
+  'f.submit': 'Enviar consulta',
+  'f.help': 'Respondemos por correo o por teléfono.',
+  'f.sending': 'Enviando…',
+  'f.sent': 'Gracias. Hemos recibido tu consulta y te responderemos pronto.',
+  'f.error': 'No se ha podido enviar la consulta. Inténtalo de nuevo o <a>escríbenos un correo</a>.',
   'clients.title': 'Clientes con los que hemos trabajado',
   'footer.about': 'Arquitectura, diseño y acondicionamiento de espacios de trabajo en Europa, Oriente Medio y África.',
   'footer.explore': 'Explorar',
@@ -311,6 +317,11 @@ if (window.BEPLAN_COPY) {
   Object.assign(spanish, window.BEPLAN_COPY.es);
 }
 
+// Texts changed in the admin panel (content.js) win over the ones above.
+const edited = window.BEPLAN_SITE?.texts || {};
+Object.assign(polish, edited.pl);
+Object.assign(spanish, edited.es);
+
 const description = document.querySelector('meta[name="description"]');
 const pageTitle = document.querySelector('title');
 const canonical = document.querySelector('link[rel="canonical"]');
@@ -319,7 +330,13 @@ const canonical = document.querySelector('link[rel="canonical"]');
 if (location.hostname.endsWith('github.io')) {
   document.head.insertAdjacentHTML('beforeend', '<meta name="robots" content="noindex, nofollow">');
 }
-const english = { 'meta.description': description.content };
+const english = {
+  'meta.description': description.content,
+  'f.sending': 'Sending…',
+  'f.sent': 'Thank you. We have received your enquiry and will get back to you soon.',
+  'f.error': 'Your enquiry could not be sent. Please try again or <a>send us an email</a>.',
+  ...edited.en,
+};
 for (const element of document.querySelectorAll('[data-i18n]')) english[element.dataset.i18n] ??= element.innerHTML;
 for (const element of document.querySelectorAll('[data-i18n-placeholder]')) english[element.dataset.i18nPlaceholder] ??= element.placeholder;
 const copy = { en: english, pl: polish, es: spanish };
@@ -347,6 +364,7 @@ function setLanguage(language, remember) {
   for (const element of document.querySelectorAll('[data-i18n-placeholder]')) {
     element.placeholder = text[element.dataset.i18nPlaceholder] ?? english[element.dataset.i18nPlaceholder];
   }
+  for (const element of document.querySelectorAll('[data-l10n]')) element.textContent = element.dataset[language];
   for (const button of document.querySelectorAll('[data-lang]')) {
     button.setAttribute('aria-pressed', String(button.dataset.lang === language));
   }
@@ -366,7 +384,7 @@ const asked = new URLSearchParams(location.search).get('lang');
 const requested = (copy[asked] && asked) || savedLanguage()
   || (/(^|\.)beplan\.pl$/.test(location.hostname) ? 'pl'
     : ['pl', 'es'].find((code) => navigator.language?.toLowerCase().startsWith(code))) || 'en';
-if (requested !== 'en' || asked === 'en') setLanguage(copy[requested] ? requested : 'en', Boolean(copy[asked]));
+if (requested !== 'en' || asked === 'en' || Object.keys(edited.en || {}).length) setLanguage(copy[requested] ? requested : 'en', Boolean(copy[asked]));
 
 document.addEventListener('click', (event) => {
   const button = event.target.closest('[data-lang]');
@@ -415,30 +433,39 @@ if (logos) for (let copies = 0; copies < 2; copies++) {
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
+// Enquiry form: saved in the admin panel by admin/enquiry.php; if that fails, the visitor can still write an email.
 const enquiry = document.querySelector('.enquiry');
-enquiry?.addEventListener('submit', (event) => {
+const formOpened = Date.now();
+enquiry?.addEventListener('submit', async (event) => {
   event.preventDefault();
-  const fields = new FormData(enquiry);
-  const details = [
-    ['Name', 'name'],
-    ['Email', 'email'],
-    ['Phone', 'phone'],
-    ['Project type', 'projectType'],
-    ['Project location', 'location'],
-    ['Floor area', 'area'],
-    ['Planned start', 'start'],
-    ['Contact consent', 'contactConsent'],
-  ].flatMap(([label, name]) => {
-    const value = fields.get(name)?.trim();
-    return value ? [label + ': ' + value] : [];
-  });
-  const body = [
-    fields.get('message').trim(),
-    '',
-    ...details,
-  ].join('\r\n');
-  const subject = encodeURIComponent('BEPLAN project enquiry');
-  window.location.href = enquiry.getAttribute('action') + '?subject=' + subject + '&body=' + encodeURIComponent(body);
+  const button = enquiry.querySelector('[type="submit"]');
+  const help = enquiry.querySelector('#enquiry-help');
+  if (button.disabled) return;
+  const language = document.documentElement.lang;
+  const say = (key) => { help.dataset.i18n = key; help.innerHTML = copy[language]?.[key] ?? english[key]; };
+  const data = Object.fromEntries(new FormData(enquiry));
+  help.setAttribute('role', 'status');
+  enquiry.classList.remove('is-sent', 'is-error');
+  button.disabled = true;
+  say('f.sending');
+  try {
+    const response = await fetch('admin/enquiry.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ...data, language, page: location.pathname, seconds: Math.round((Date.now() - formOpened) / 1000) }),
+    });
+    if (!response.ok || !(await response.json()).ok) throw new Error('not saved');
+    enquiry.reset();
+    enquiry.classList.add('is-sent');
+    say('f.sent');
+  } catch {
+    enquiry.classList.add('is-error');
+    say('f.error');
+    const lines = ['name', 'email', 'phone', 'projectType', 'location', 'area', 'start'].map((name) => data[name]?.trim()).filter(Boolean);
+    const link = help.querySelector('a');
+    if (link) link.href = `${enquiry.getAttribute('action')}?subject=${encodeURIComponent('BEPLAN project enquiry')}&body=${encodeURIComponent([data.message.trim(), '', ...lines].join('\r\n'))}`;
+  }
+  button.disabled = false;
 });
 
 if ('IntersectionObserver' in window && !reducedMotion.matches) {

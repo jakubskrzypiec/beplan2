@@ -1889,3 +1889,9 @@ html[lang="es"] .logo-en { display: none !important; }
 .locations[open] .project-cities li:nth-child(n) { animation-delay: calc(var(--i, 0) * 18ms); }
 @keyframes city-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .locations[open] .project-cities li { animation: none; } }
+
+/* Enquiry form: status after sending, and a field only robots fill in */
+.enquiry-trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.enquiry.is-sent #enquiry-help { color: var(--text); font-size: 15px; }
+.enquiry.is-error #enquiry-help { color: #ffb4a8; }
+.enquiry-submit button:disabled { opacity: .55; cursor: progress; }

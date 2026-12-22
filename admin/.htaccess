@@ -1,0 +1,11 @@
+DirectoryIndex index.html
+<FilesMatch "^(lib|setup-hash)\.php$">
+Require all denied
+</FilesMatch>
+<IfModule mod_headers.c>
+Header set X-Frame-Options "DENY"
+Header set X-Content-Type-Options "nosniff"
+Header set Referrer-Policy "no-referrer"
+Header set X-Robots-Tag "noindex, nofollow"
+Header set Cache-Control "no-store, private"
+</IfModule>

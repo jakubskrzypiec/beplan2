@@ -15,7 +15,15 @@ const BASE_LANG = process.env.BASE_LANG || 'en'; // language of the address with
 const BRAND = 'BEPLAN360';
 const LANGS = ['en', 'pl', 'es'];
 const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
-const write = (f, s) => { fs.mkdirSync(path.dirname(path.join(ROOT, f)), { recursive: true }); fs.writeFileSync(path.join(ROOT, f), s); };
+// Content files get a version from their own text, so browsers and the CDN fetch them again after a change.
+const CONTENT = ['projects-data.js', 'project-details.js', 'photo-ratios.js', 'content.js'];
+const hash = (s) => { let h = 5381; for (let i = 0; i < s.length; i++) h = (h * 33 ^ s.charCodeAt(i)) >>> 0; return h.toString(36); };
+let versions = null;
+const stamp = (s) => {
+  versions ??= Object.fromEntries(CONTENT.map((f) => [f, hash(read(f))]));
+  return s.replace(/((?:projects-data|project-details|photo-ratios|content)\.js)\?v=[a-z0-9]+/g, (_, f) => `${f}?v=${versions[f]}`);
+};
+const write = (f, s) => { if (f.endsWith('.html')) s = stamp(s); fs.mkdirSync(path.dirname(path.join(ROOT, f)), { recursive: true }); fs.writeFileSync(path.join(ROOT, f), s); };
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const plain = (s) => String(s).replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
 const clip = (s, n = 155) => { s = plain(s); if (s.length <= n) return s; const cut = s.slice(0, n - 1); return `${cut.slice(0, cut.lastIndexOf(' ')).replace(/[,;:.–-]+$/, '')}…`; };
@@ -34,6 +42,21 @@ const copy = { pl: dict('polish'), es: dict('spanish') };
 const workSrc = read('work.js');
 const sectors = vm.runInNewContext(`(${workSrc.match(/const sectors = (\{[\s\S]*?\n {2}\});/)[1]})`);
 const places = vm.runInNewContext(`(${workSrc.match(/const places = (\{[\s\S]*?\n {2}\});/)[1]})`);
+// texts changed in the admin panel win over the ones in the code
+const site = loadWindow('content.js').BEPLAN_SITE;
+const texts = site.texts || {};
+for (const l of ['pl', 'es']) Object.assign(copy[l], texts[l]);
+// English lives in the pages themselves: `base` keeps the original of every changed text, so a change can be undone.
+const english = { ...texts.base, ...texts.en };
+for (const k of Object.keys(sectors)) for (const part of ['title', 'text']) sectors[k][part] = english[`sector.${k}.${part}`] ?? sectors[k][part];
+function applyTexts(html) {
+  for (const [key, value] of Object.entries(english)) {
+    const k = key.replace(/[.]/g, '\\.');
+    html = html.replace(new RegExp(`(<([a-z0-9]+)\\b[^>]*\\bdata-i18n="${k}"[^>]*>)[\\s\\S]*?(</\\2>)`, 'g'), (_, open, tag, close) => open + value + close)
+      .replace(new RegExp(`<[^>]*\\bdata-i18n-placeholder="${k}"[^>]*>`, 'g'), (tag) => tag.replace(/\splaceholder="[^"]*"/, () => ` placeholder="${esc(value)}"`));
+  }
+  return html;
+}
 const localPlace = (place, lang) => (places[lang] ? place.split(/(,\s*)/).map((x) => places[lang][x] ?? x).join('') : place);
 const localArea = (area, lang) => {
   if (!area) return '';
@@ -271,8 +294,9 @@ function projectDescription(p, lang) {
   return clip(text || `${p.name}, ${localPlace(p.place, lang)}. ${NOUN[p.sector][lang]}.`);
 }
 
-const projectTpl = read('project.html');
-const sectorTpl = read('sector.html');
+const projectTpl = applyTexts(read('project.html'));
+const sectorTpl = applyTexts(read('sector.html'));
+const thumb = (p) => p.thumb || `assets/work/thumbs/${p.slug}.webp?v=2`;
 const written = [];
 
 for (const p of projects) {
@@ -305,7 +329,8 @@ for (const p of projects) {
   if (inList) body += '</ul>';
   h = fill(h, 'pj-body', body).replace('id="pj-body"', 'id="pj-body" lang="en"');
   const r = ratios[p.slug] || [];
-  const photos = Array.from({ length: d.photos }, (_, i) => ({ src: `assets/work/${p.slug}/${i + 1}.webp${d.photosVersion ? `?v=${d.photosVersion}` : ''}`, ar: r[i] || 1.5, n: i + 1 }));
+  // photos arranged in the admin panel are listed one by one, the others are numbered files
+  const photos = d.gallery ? d.gallery.map(([src, ar], i) => ({ src, ar, n: i + 1 })) : Array.from({ length: d.photos }, (_, i) => ({ src: `assets/work/${p.slug}/${i + 1}.webp${d.photosVersion ? `?v=${d.photosVersion}` : ''}`, ar: r[i] || 1.5, n: i + 1 }));
   let g = '';
   for (let i = 0, row = 0; i < photos.length; row++) {
     const target = row % 2 === 0 ? 1.4 : 2.6;
@@ -320,7 +345,7 @@ for (const p of projects) {
   const prev = same[(at - 1 + same.length) % same.length];
   const next = same[(at + 1) % same.length];
   const navItem = (x, cls, label, text) => `<a class="pj-nav-item ${cls}" href="projects/${x.page}.html">
-        <img src="assets/work/thumbs/${x.slug}.webp?v=2" alt="" loading="lazy" decoding="async">
+        <img src="${thumb(x)}" alt="" loading="lazy" decoding="async">
         <span class="pj-nav-label" data-i18n="${label}">${text}</span>
         <span class="pj-nav-name">${esc(x.name)}</span>
       </a>`;
@@ -354,8 +379,33 @@ for (const sk of Object.keys(sectors)) {
 }
 
 /* ---------- static pages ---------- */
+const known = new Set([...projects.map((p) => p.page), ...Object.keys(sectors)]);
+const cityOf = (place) => { const parts = place.split(/,\s*/); return parts.find((x) => places.pl[x] || places.es[x]) || parts[parts.length - 1]; };
+const l10n = (f) => `<span data-l10n ${LANGS.map((l) => `data-${l}="${esc(f(l))}"`).join(' ')}>${esc(f('en'))}</span>`;
+function homeTiles() {
+  const list = site.featured.map((s) => projects.find((p) => p.slug === s)).filter(Boolean);
+  const tile = (p) => `        <a class="project" href="projects/${p.page}.html">
+          <img class="project-photo" src="${p.image}" alt="" width="960" height="640" loading="lazy" decoding="async">
+          <span class="project-meta">${l10n((l) => localPlace(cityOf(p.place), l))}${p.area ? l10n((l) => localArea(p.area, l)) : ''}</span>
+          ${site.brands[p.slug] || `<span class="project-brand"><span>${esc(p.name)}</span></span>`}
+          <span class="project-arrow" aria-hidden="true"></span>
+          <span class="project-frame" aria-hidden="true"></span>
+        </a>`;
+  let out = '';
+  for (let i = 0; i < list.length; i += 3) out += `\n        <div class="project-band">\n${list.slice(i, i + 3).map(tile).join('\n')}\n        </div>`;
+  return out;
+}
+function staticPage(file) {
+  let h = applyTexts(read(file));
+  if (file === 'index.html') h = h.replace(/(<div class="project-grid project-mosaic">)[\s\S]*?(\n      <\/div>\n      <div class="hero-actions projects-cta">)/, (_, a, z) => a + homeTiles() + z);
+  // number of projects per sector: always listed as offices, residential, retail
+  let n = 0;
+  h = h.replace(/(-count"><b>)\d+(<\/b>)/g, (_, a, z) => { const k = Object.keys(sectors)[n++ % 3]; return a + projects.filter((p) => p.sector === k).length + z; });
+  // a link to a project that no longer exists goes to the list of projects
+  return h.replace(/href="projects\/([a-z0-9-]+)\.html"/g, (m, p) => (known.has(p) ? m : 'href="projects.html"'));
+}
 for (const [file, page] of Object.entries(STATIC)) {
-  write(file, relink(setHead(read(file), headBlock(page))));
+  write(file, relink(setHead(staticPage(file), headBlock(page))));
   written.unshift(page);
 }
 // the old query-string pages only forward to the static ones
