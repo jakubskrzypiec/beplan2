@@ -1,5 +1,6 @@
 // Content edited in the admin panel: home page selection, client logos on its tiles, changed texts.
 window.BEPLAN_SITE = {
+ "analytics": "G-Z3QGMCM387",
  "featured": [
   "glovo-headquarters-warsaw",
   "carl-zeiss-offices-dubai-uae",
