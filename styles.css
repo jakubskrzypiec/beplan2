@@ -513,7 +513,7 @@ button { font: inherit; color: inherit; }
   margin: 0;
   padding: 0 clamp(52px, 6.5vw, 120px) 0 0;
   list-style: none;
-  animation: marquee 42s linear infinite;
+  animation: marquee calc(var(--n, 9) * 4.7s) linear infinite;
 }
 .marquee:hover .marquee-track { animation-play-state: paused; }
 .marquee-track img {
@@ -1972,3 +1972,15 @@ html[lang="es"] .logo-en { display: none !important; }
   .branch-photo, .branch:hover .branch-photo { transform: none; filter: none; transition: none; }
   .branch:hover .branch-arrow { transform: none; }
 }
+
+/* Projects (Inaki, 23 Dec): photos in full light, no dark layer; only the words sit on a small dark label */
+:root { --word-plate: #0b0b0bc7; --word-shadow: 0 0 2px #000000d9, 0 1px 4px #000000b3, 0 0 14px #00000080; }
+.project-grid.project-mosaic .project::after { display: none; }
+.project-grid .project:is(:hover, :focus-visible) .project-photo, .project-grid.project-mosaic .project:is(:hover, :focus-visible) .project-photo { filter: none; }
+.project-meta { padding: 7px 10px; background: var(--word-plate); text-shadow: none; }
+.project-brand.has-mark, .project-brand.is-wide, .project-brand:not(:has(img)) { padding: 8px 12px; background: var(--word-plate); }
+.project-brand span { text-shadow: none; }
+.project-brand.has-mark img, .project-brand.is-wide img, .project-grid .project .project-brand:is(.has-mark, .is-wide) img { filter: none; }
+.project-arrow { filter: drop-shadow(0 0 1px #000000d9) drop-shadow(0 0 4px #000000a6); }
+/* Client logos: a white band between the globe and the closing words */
+.clients[hidden] { display: none; }

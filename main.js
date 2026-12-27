@@ -451,9 +451,41 @@ document.addEventListener('keydown', (event) => {
 compactLayout.addEventListener('change', updateLayout);
 updateLayout();
 
-// Extra copies of the logo list let the strip loop without a gap.
+// A picture that did not arrive (weak signal, dropped connection) is asked for again, up to three times;
+// until it is there, the browser's broken-picture icon stays hidden.
+const retrying = new WeakSet();
+function retryImage(img, tries = 1) {
+  if (tries === 1 && retrying.has(img)) return;
+  retrying.add(img);
+  const wanted = img.getAttribute('src');
+  const address = new URL(img.currentSrc || img.src, document.baseURI);
+  img.style.visibility = 'hidden';
+  if (tries > 3) { retrying.delete(img); return; }
+  setTimeout(() => {
+    const stale = () => img.getAttribute('src') !== wanted;
+    if (stale()) { retrying.delete(img); return; }
+    address.searchParams.set('again', tries);
+    const attempt = new Image();
+    attempt.onerror = () => { if (stale()) retrying.delete(img); else retryImage(img, tries + 1); };
+    attempt.onload = () => {
+      retrying.delete(img);
+      if (stale()) return;
+      img.closest('picture')?.querySelectorAll('source').forEach((source) => source.remove());
+      img.src = attempt.src;
+      img.style.visibility = '';
+    };
+    attempt.src = address.href;
+  }, 600 * 3 ** (tries - 1));
+}
+const ownImage = (img) => img instanceof HTMLImageElement && img.getAttribute('src');
+document.addEventListener('load', (event) => { if (ownImage(event.target)) event.target.style.visibility = ''; }, true);
+document.addEventListener('error', (event) => { if (ownImage(event.target)) retryImage(event.target); }, true);
+document.querySelectorAll('img').forEach((img) => { if (ownImage(img) && img.complete && !img.naturalWidth) retryImage(img); });
+
+// Extra copies of the logo list let the strip loop without a gap, also when there are only a few logos.
 const logos = document.querySelector('.marquee-track');
-if (logos) for (let copies = 0; copies < 2; copies++) {
+const logoCopies = logos ? Math.max(2, Math.ceil(18 / Math.max(1, logos.children.length))) : 0;
+for (let copies = 0; copies < logoCopies; copies++) {
   const clone = logos.cloneNode(true);
   clone.setAttribute('aria-hidden', 'true');
   logos.parentElement.append(clone);

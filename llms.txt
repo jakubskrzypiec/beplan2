@@ -31,8 +31,8 @@ The website is available in English, Polish (?lang=pl), Spanish (?lang=es).
 - [T MOBILE Offices](https://www.beplan360.com/projects/t-mobile-offices-warsaw.html): Offices & Workplaces, Warsaw, 4,000 m²
 - [TRANSPOREON Headquarters](https://www.beplan360.com/projects/transporeon-headquarters-porto-office.html): Offices & Workplaces, Porto Office, Kraków, 2,000 m²
 - [GROUPON Offices](https://www.beplan360.com/projects/groupon-offices-atlas-tower.html): Offices & Workplaces, Atlas Tower, Warsaw, 3,000 m²
-- [BYTEDANCE Offices](https://www.beplan360.com/projects/bytedance-offices-grzybowska-60.html): Offices & Workplaces, Grzybowska 60, Warsaw, 600 m²
 - [ZEISS Offices & Quality Excellence Center WARSAW](https://www.beplan360.com/projects/zeiss-offices-and-quality-excellence-center-warsaw.html): Offices & Workplaces, Warsaw, 1,800 m²
+- [BYTEDANCE Offices](https://www.beplan360.com/projects/bytedance-offices-grzybowska-60.html): Offices & Workplaces, Grzybowska 60, Warsaw, 600 m²
 - [ZEISS Shared Services](https://www.beplan360.com/projects/zeiss-shared-services-poznan.html): Offices & Workplaces, Poznań, 1,500 m²
 - [ZEISS Vision Offices LISBON](https://www.beplan360.com/projects/zeiss-vision-offices-lisbon.html): Offices & Workplaces, Lisbon, 450 m²
 - [ZEISS MEDITEC S.A.S PARIS](https://www.beplan360.com/projects/zeiss-meditec-s-a-s-paris.html): Offices & Workplaces, Paris, 800 m²

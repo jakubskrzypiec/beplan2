@@ -57,6 +57,14 @@
     'google-property': () => L('The Property ID has numbers only. You will find it in Analytics under Admin, Property details.', 'Identyfikator usługi to same cyfry. Znajdziesz go w Analytics: Administracja, Szczegóły usługi.'),
     'google-key': () => L('This key file is not valid. Choose the JSON file of a Google service account.', 'Ten plik klucza jest nieprawidłowy. Wybierz plik JSON konta usługi Google.'),
     'google-access': () => L('Google refuses access. Give the service account the Viewer role in Analytics and switch on the Google Analytics Data API.', 'Google odmawia dostępu. Nadaj kontu usługi rolę „Wyświetlający” w Analytics i włącz Google Analytics Data API.'),
+    'google-client': () => L('The Client ID looks like 1234567890-abc.apps.googleusercontent.com.', 'Identyfikator klienta wygląda tak: 1234567890-abc.apps.googleusercontent.com.'),
+    'search-none': () => L('This Google account has no websites in Search Console. Sign in with the account that was used for the old website.', 'To konto Google nie ma żadnej strony w Search Console. Zaloguj się kontem, którego używano przy starej stronie.'),
+    'search-refused': () => L('Google did not give access. Try again and tick the box that allows reading Search Console data.', 'Google nie dał dostępu. Spróbuj ponownie i zaznacz zgodę na odczyt danych z Search Console.'),
+    'search-closed': () => L('The Google window was closed or blocked. Allow pop-up windows for this page and try again.', 'Okno Google zostało zamknięte albo zablokowane. Zezwól tej stronie na wyskakujące okna i spróbuj ponownie.'),
+    'search-api': () => L('Google Search Console is not answering. Check that the Search Console API is switched on in Google Cloud, then try again.', 'Google Search Console nie odpowiada. Sprawdź, czy w Google Cloud włączono Search Console API, i spróbuj ponownie.'),
+    film: () => L('This film could not be saved. Try again, or save it as MP4 (H.264) first.', 'Nie udało się zapisać filmu. Spróbuj ponownie albo zapisz go najpierw jako MP4 (H.264).'),
+    'film-read': () => L('This browser cannot read this film. Open the panel in current Chrome or Edge, or save the film as MP4 (H.264).', 'Ta przeglądarka nie potrafi odczytać tego filmu. Otwórz panel w aktualnym Chrome lub Edge albo zapisz film jako MP4 (H.264).'),
+    'logo-white': () => L('This logo is white, so it would be invisible on the white strip. Use a colour or dark version.', 'To logo jest białe, więc na białym pasku byłoby niewidoczne. Użyj wersji kolorowej lub ciemnej.'),
     google: () => L('Google Analytics is not answering. Try again in a moment.', 'Google Analytics nie odpowiada. Spróbuj za chwilę.'),
     'signed-out': () => L('You have been signed out. Sign in again in a new tab, then come back and publish.', 'Wylogowano. Zaloguj się w nowej karcie, wróć tu i opublikuj.'),
   };
@@ -168,6 +176,8 @@
   let dragged = null;
   function draggable(el, group, index, move) {
     el.draggable = true;
+    // Text fields and the film player inside a card keep their own dragging.
+    el.addEventListener('pointerdown', (e) => { el.draggable = !e.target.closest('input, video'); });
     el.addEventListener('dragstart', (e) => { dragged = { group, index }; e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', ''); });
     el.addEventListener('dragend', () => { dragged = null; });
     el.addEventListener('dragover', (e) => { if (dragged?.group === group) { e.preventDefault(); el.classList.add('over'); } });
@@ -213,6 +223,7 @@
   }
   const ICONS = {
     enquiries: 'M3 6h18v12H3zM3 7l9 7 9-7',
+    home: 'M4 11l8-7 8 7M6 9.5V20h12V9.5M10 20v-6h4v6',
     projects: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
     traffic: 'M4 20V11M10 20V4M16 20v-7M21 20H3',
     history: 'M4 12a8 8 0 1 0 2.5-5.8M4 4v4h4M12 8v4l3 2',
@@ -230,13 +241,13 @@
     document.documentElement.lang = ui;
     const fresh = enquiries.filter((e) => e.status === 'new').length;
     const tab = (id, label, count) => h('button', { type: 'button', 'aria-current': view === id ? 'page' : null, onclick: () => { view = id; open = null; render(); scrollTo(0, 0); } }, pic(id), h('span', {}, label), count ? h('span', { cls: 'badge' }, String(count)) : null);
-    const views = { enquiries: enquiriesView, projects: () => (open ? projectView(open) : projectsView()), traffic: trafficView, history: historyView, settings: settingsView };
+    const views = { enquiries: enquiriesView, home: homeView, projects: () => (open ? projectView(open) : projectsView()), traffic: trafficView, history: historyView, settings: settingsView };
     const publishButton = btn(L('Publish on the website', 'Opublikuj na stronie'), () => guarded(publishButton, publish), 'main');
     const signOut = async () => { if (!dirty || confirm(L('Unpublished changes will be lost. Sign out?', 'Nieopublikowane zmiany przepadną. Wylogować?'))) { dirty = false; await api('logout', {}); location.reload(); } };
     app.replaceChildren(h('div', { cls: 'shell' },
       h('aside', { cls: 'side' },
         h('img', { cls: 'logo', src: '../assets/logo-beplan360-en.png', alt: 'BEPLAN360' }),
-        h('nav', { 'aria-label': 'Panel' }, tab('enquiries', L('Enquiries', 'Zapytania'), fresh), tab('projects', L('Projects', 'Projekty')), tab('traffic', L('Website traffic', 'Ruch na stronie')), tab('history', L('History', 'Historia')), tab('settings', L('Settings', 'Ustawienia'))),
+        h('nav', { 'aria-label': 'Panel' }, tab('enquiries', L('Enquiries', 'Zapytania'), fresh), tab('home', L('Home page', 'Strona główna')), tab('projects', L('Projects', 'Projekty')), tab('traffic', L('Website traffic', 'Ruch na stronie')), tab('history', L('History', 'Historia')), tab('settings', L('Settings', 'Ustawienia'))),
         h('div', { cls: 'end' }, h('a', { href: '../', target: '_blank', rel: 'noopener' }, pic('site'), h('span', {}, L('Open the website', 'Otwórz stronę'))),
           h('button', { type: 'button', onclick: signOut }, pic('out'), h('span', {}, L('Sign out', 'Wyloguj'))),
           h('div', { cls: 'who' }, h('span', {}, user?.name || ''), langButton()))),
@@ -454,17 +465,154 @@
     ];
   }
 
+  /* ---------- home page: opening films and client logos ---------- */
+  const uploadPicture = async (blob, kind) => { const form = new FormData(); form.append('kind', kind); form.append('file', blob, 'picture'); return api('picture', form); };
+  const toBlob = (canvas, type, quality) => new Promise((ok, no) => canvas.toBlob((b) => (b ? ok(b) : no(new Error('photo'))), type, quality));
+  async function uploadFilm(blob, say) {
+    const PIECE = 1500000;
+    const up = [...crypto.getRandomValues(new Uint8Array(12))].map((b) => b.toString(16).padStart(2, '0')).join('');
+    for (let at = 0; at < blob.size; at += PIECE) {
+      say(at / blob.size);
+      const form = new FormData();
+      form.append('up', up);
+      form.append('at', at);
+      if (at + PIECE >= blob.size) form.append('last', '1');
+      form.append('file', blob.slice(at, at + PIECE), 'film');
+      const out = await api('film', form);
+      if (out.src) return out.src;
+    }
+    throw new Error('film');
+  }
+  const FILM_SECONDS = 30;
+  // The film is made ready here, in the browser: 1920x1080 for computers, a smaller upright cut for phones, no sound.
+  async function prepareFilm(file, say) {
+    const mb = await import('./vendor/mediabunny.js');
+    const input = new mb.Input({ source: new mb.BlobSource(file), formats: mb.ALL_FORMATS });
+    const track = await input.getPrimaryVideoTrack().catch(() => null);
+    if (!track || !(await track.canDecode())) throw new Error('film-read');
+    const [w, h] = [track.displayWidth, track.displayHeight];
+    const length = await input.computeDuration();
+    const fast = (await track.computePacketStats(120)).averagePacketRate > 31;
+    const sink = new mb.CanvasSink(track, { width: 1920, height: 1080, fit: 'cover' });
+    const first = await track.getFirstTimestamp();
+    const still = (await sink.getCanvas(first + Math.min(0.1, length / 2))) || (await sink.getCanvas(first));
+    if (!still) throw new Error('film-read');
+    const canvas = document.createElement('canvas');
+    canvas.width = 1920; canvas.height = 1080;
+    canvas.getContext('2d').drawImage(still.canvas, 0, 0);
+    const picture = await toBlob(canvas, 'image/jpeg', 0.92);
+    const even = (v) => Math.round(v / 2) * 2;
+    const big = Math.min(1920, even(Math.min(w, (h * 16) / 9)));
+    const make = async (width, height, bitrate, from, to) => {
+      if (!(await mb.canEncodeVideo('avc', { width, height, bitrate }))) throw new Error('film-read');
+      const output = new mb.Output({ format: new mb.Mp4OutputFormat({ fastStart: 'in-memory' }), target: new mb.BufferTarget() });
+      const conversion = await mb.Conversion.init({ input, output, copy: false, tags: {}, showWarnings: false, tracks: 'primary', audio: { discard: true },
+        video: { width, height, fit: 'cover', codec: 'avc', bitrate, keyFrameInterval: 2, allowTransformationMetadata: false, ...(fast ? { frameRate: 30 } : {}) },
+        ...(length > FILM_SECONDS ? { trim: { start: first, end: first + FILM_SECONDS } } : {}) });
+      if (!conversion.isValid) throw new Error('film-read');
+      conversion.onProgress = (p) => say(from + p * (to - from));
+      await conversion.execute();
+      return new Blob([output.target.buffer], { type: 'video/mp4' });
+    };
+    return { desktop: await make(big, even((big * 9) / 16), 6200000, 0, 0.75), phone: await make(608, 720, 1400000, 0.75, 1), picture, cut: length > FILM_SECONDS };
+  }
+  async function addFilm(file, say) {
+    const percent = (v) => `${Math.min(99, Math.round(v * 100))}%`;
+    say(L('Reading the film…', 'Odczytywanie filmu…'));
+    const film = await prepareFilm(file, (v) => say(`${L('Preparing', 'Przygotowanie')} ${percent(v)}`)).catch((e) => { console.error(e); throw ERRORS[e.message] ? e : new Error('film-read'); });
+    const all = film.desktop.size + film.phone.size;
+    const send = (part) => say(`${L('Uploading', 'Wysyłanie')} ${percent(part / all)}`);
+    const src = await uploadFilm(film.desktop, (v) => send(v * film.desktop.size));
+    const mobile = await uploadFilm(film.phone, (v) => send(film.desktop.size + v * film.phone.size));
+    const { poster, posterMobile } = await uploadPicture(film.picture, 'still');
+    if (film.cut) toast(L(`Only the first ${FILM_SECONDS} seconds are used, so the website opens quickly.`, `Użyto pierwszych ${FILM_SECONDS} sekund, żeby strona otwierała się szybko.`));
+    return { name: name(file.name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ')).trim().slice(0, 40), src, mobile, poster, posterMobile };
+  }
+  // Empty edges are cut off, so every logo gets the same visual size on the strip.
+  async function readLogo(file) {
+    const address = URL.createObjectURL(file);
+    try {
+      const picture = new Image();
+      picture.src = address;
+      await picture.decode().catch(() => { throw new Error('photo'); });
+      const [w, h] = [picture.naturalWidth || 300, picture.naturalHeight || 150];
+      const scale = file.type === 'image/svg+xml' ? 1200 / Math.max(w, h) : Math.min(1, 1600 / Math.max(w, h));
+      const full = document.createElement('canvas');
+      full.width = Math.max(1, Math.round(w * scale)); full.height = Math.max(1, Math.round(h * scale));
+      const ctx = full.getContext('2d', { willReadFrequently: true });
+      ctx.drawImage(picture, 0, 0, full.width, full.height);
+      const px = ctx.getImageData(0, 0, full.width, full.height).data;
+      let [l, t, r, b] = [full.width, full.height, -1, -1];
+      for (let y = 0, i = 0; y < full.height; y++) for (let x = 0; x < full.width; x++, i += 4) {
+        if (px[i + 3] < 16 || Math.min(px[i], px[i + 1], px[i + 2]) > 244) continue;
+        if (x < l) l = x; if (x > r) r = x; if (y < t) t = y; if (y > b) b = y;
+      }
+      if (r < 0) throw new Error('logo-white');
+      const cut = document.createElement('canvas');
+      cut.width = r - l + 1; cut.height = b - t + 1;
+      if (cut.width < 40 || cut.height < 12) throw new Error('photo');
+      cut.getContext('2d').drawImage(full, l, t, cut.width, cut.height, 0, 0, cut.width, cut.height);
+      return await toBlob(cut, 'image/png');
+    } finally { URL.revokeObjectURL(address); }
+  }
+  async function addLogo(file) {
+    const out = await uploadPicture(await readLogo(file), 'logo');
+    const s = Math.round(Math.min(1.6, Math.max(0.7, 1.5 * (out.w / out.h) ** -0.4)) * 100) / 100;
+    return { name: name(file.name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ')).trim().slice(0, 60), src: out.src, w: out.w, h: out.h, s };
+  }
+  const mediaPicker = (label, accept, multiple, work) => { const [button, input] = filePicker(label, multiple, work); input.accept = accept; button.classList.add('main'); return [button, input]; };
+  function homeView() {
+    const { films, logos } = data.site;
+    const nameBox = (item, label, max) => h('input', { value: item.name, maxlength: max, 'aria-label': label, placeholder: label, oninput: (e) => { item.name = name(e.target.value); touch(); }, onchange: (e) => { item.name = item.name.trim(); e.target.value = item.name; } });
+    const order = (list, i, move, remove) => [h('span', { cls: 'nr' }, String(i + 1)), h('span', { cls: 'grow' }), icon('←', L('Move earlier', 'Przesuń wcześniej'), () => move(i, i - 1), i === 0), icon('→', L('Move later', 'Przesuń dalej'), () => move(i, i + 1), i === list.length - 1), remove];
+    const mover = (list) => (from, to) => { moveIn(list, from, to); touch(); render(); };
+    const moveFilm = mover(films);
+    const moveLogo = mover(logos);
+    const film = (f, i) => draggable(h('div', { cls: 'photo film' }, h('video', { src: url(f.src), poster: f.poster ? url(f.poster) : null, controls: true, muted: true, playsinline: true, preload: 'none' }),
+      nameBox(f, L('Name shown on the website', 'Nazwa widoczna na stronie'), 40),
+      h('div', {}, order(films, i, moveFilm, icon('×', L('Remove film', 'Usuń film'), () => { if (confirm(L(`Remove the film “${f.name}”?`, `Usunąć film „${f.name}”?`))) { films.splice(i, 1); touch(); render(); } }, films.length === 1)))), 'films', i, moveFilm);
+    const logo = (l, i) => {
+      const img = h('img', { src: url(l.src), alt: l.name, draggable: false });
+      const size = () => { img.style.height = `${42 * l.s}px`; };
+      const resize = (by) => () => { l.s = Math.round(Math.min(2.2, Math.max(0.4, l.s * by)) * 100) / 100; size(); touch(); };
+      size();
+      return draggable(h('div', { cls: 'photo logo' }, h('span', { cls: 'plate' }, img), nameBox(l, L('Company name', 'Nazwa firmy'), 60),
+        h('div', {}, icon('−', L('Smaller', 'Mniejsze'), resize(1 / 1.1)), icon('+', L('Bigger', 'Większe'), resize(1.1)), order(logos, i, moveLogo, icon('×', L('Remove logo', 'Usuń logo'), () => { if (confirm(L(`Remove the logo “${l.name}”?`, `Usunąć logo „${l.name}”?`))) { logos.splice(i, 1); touch(); render(); } })))), 'logos', i, moveLogo);
+    };
+    return [
+      head(L('Home page', 'Strona główna'), L('Opening films and the white strip with client logos.', 'Filmy na początku strony i biały pasek z logotypami klientów.')),
+      h('section', { cls: 'card' }, h('div', { cls: 'cardhead' }, h('h2', {}, `${L('Opening films', 'Filmy na początku strony')} (${films.length})`), h('div', {}, mediaPicker(L('+ Add a film', '+ Dodaj film'), 'video/*,.mp4,.mov,.m4v,.webm', false, async ([file], say) => { const added = await addFilm(file, say); films.push(added); touch(); render(); }))),
+        h('p', { cls: 'muted small' }, L(`They play one after another, without sound. Horizontal films of 10 to 15 seconds look best (at most ${FILM_SECONDS}). The panel makes a light version for computers and phones; keep this page open until it is done.`, `Odtwarzają się po kolei, bez dźwięku. Najlepiej wyglądają filmy poziome, 10–15 sekund (najwyżej ${FILM_SECONDS}). Panel sam robi lekką wersję na komputer i telefon; nie zamykaj tej strony, dopóki nie skończy.`)),
+        h('div', { cls: 'photos films' }, films.map(film))),
+      h('section', { cls: 'card' }, h('div', { cls: 'cardhead' }, h('h2', {}, `${L('Client logos', 'Loga klientów')} (${logos.length})`), h('div', {}, mediaPicker(L('+ Add logos', '+ Dodaj loga'), 'image/svg+xml,image/png,image/webp,image/jpeg', true, async (files, say) => {
+        const wrong = [];
+        let added = 0;
+        for (const [i, file] of files.entries()) {
+          say(`${L('Uploading', 'Wysyłanie')} ${i + 1}/${files.length}`);
+          try { logos.push(await addLogo(file)); added += 1; } catch (e) { if (!['photo', 'logo-white'].includes(e.message)) { if (added) { touch(); render(); } throw e; } wrong.push(`${file.name}: ${e.message === 'photo' ? L('this file could not be read', 'nie udało się odczytać pliku') : message(e)}`); }
+        }
+        if (added) { touch(); render(); }
+        if (wrong.length) toast(wrong.join('\n'), true);
+      }))),
+        h('p', { cls: 'muted small' }, L('SVG or PNG with a transparent background is best. Empty edges are cut off automatically; − and + change the size on the strip.', 'Najlepszy jest SVG albo PNG z przezroczystym tłem. Puste brzegi przycinają się same; − i + zmieniają wielkość na pasku.')),
+        logos.length ? null : h('p', { cls: 'empty' }, L('No logos, so the strip is hidden on the website.', 'Brak logotypów, więc pasek jest ukryty na stronie.')),
+        h('div', { cls: 'photos' }, logos.map(logo))),
+    ];
+  }
+
   /* ---------- traffic (Google Analytics 4) ---------- */
+  let trafficFrom = 'analytics';
   let period = 28;
   let connecting = false;
   const num = (v) => Math.round(v).toLocaleString(ui === 'pl' ? 'pl-PL' : 'en-GB');
   const isoDay = (d) => new Date(`${d.slice(0, 4)}-${d.slice(4, 6)}-${d.slice(6)}T12:00:00`).toLocaleDateString(ui === 'pl' ? 'pl-PL' : 'en-GB', { day: 'numeric', month: 'short' });
-  function lineChart(days) {
+  function lineChart(days, words = {}) {
+    const label = words.day || isoDay;
     const top = Math.max(4, ...days.map((d) => d.users));
     const step = [1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1000, 2000, 5000, 10000, 50000].find((x) => top / x <= 4) || Math.ceil(top / 4);
     const max = Math.ceil(top / step) * step;
     const tip = h('div', { cls: 'tip', hidden: true });
-    const wrap = h('div', { cls: 'chart', role: 'img', tabindex: 0, 'aria-label': L('Visitors per day. The numbers are in the table below.', 'Odwiedzający dziennie. Liczby są w tabeli poniżej.') }, tip);
+    const wrap = h('div', { cls: 'chart', role: 'img', tabindex: 0, 'aria-label': words.title || L('Visitors per day. The numbers are in the table below.', 'Odwiedzający dziennie. Liczby są w tabeli poniżej.') }, tip);
     const H = 240;
     let at = null;
     const draw = () => {
@@ -478,14 +626,14 @@
       const grid = [];
       for (let v = 0; v <= max; v += step) grid.push(s('line', { x1: l, x2: W - r, y1: y(v), y2: y(v), class: 'grid' }), s('text', { x: l - 10, y: y(v) + 4, 'text-anchor': 'end' }, num(v)));
       const cross = s('g', { class: 'cross', visibility: 'hidden' }, s('line', { y1: t, y2: H - b }), s('circle', { r: 5 }));
-      const svg = s('svg', { width: W, height: H, 'aria-hidden': 'true' }, ...grid, ...days.map((d, i) => (i % every ? null : s('text', { x: x(i), y: H - 6, 'text-anchor': !i ? 'start' : i === days.length - 1 ? 'end' : 'middle' }, isoDay(d.date)))),
+      const svg = s('svg', { width: W, height: H, 'aria-hidden': 'true' }, ...grid, ...days.map((d, i) => (i % every ? null : s('text', { x: x(i), y: H - 6, 'text-anchor': !i ? 'start' : i === days.length - 1 ? 'end' : 'middle' }, label(d.date)))),
         s('path', { d: `${path}L${x(days.length - 1)} ${y(0)}L${x(0)} ${y(0)}Z`, class: 'fill' }), s('path', { d: path, class: 'stroke' }), cross);
       const show = (i) => {
         at = i;
         cross.setAttribute('visibility', 'visible');
         cross.firstChild.setAttribute('x1', x(i)); cross.firstChild.setAttribute('x2', x(i));
         cross.lastChild.setAttribute('cx', x(i)); cross.lastChild.setAttribute('cy', y(days[i].users));
-        tip.replaceChildren(h('b', {}, num(days[i].users)), ` ${L('visitors', 'odwiedzających')}`, h('span', {}, `${isoDay(days[i].date)} · ${num(days[i].views)} ${L('page views', 'odsłon')}`));
+        tip.replaceChildren(h('b', {}, num(days[i].users)), ` ${words.first || L('visitors', 'odwiedzających')}`, h('span', {}, `${label(days[i].date)} · ${num(days[i].views)} ${words.second || L('page views', 'odsłon')}`));
         tip.hidden = false;
         tip.style.left = `${Math.min(W - tip.offsetWidth - 4, Math.max(4, x(i) + 12 + tip.offsetWidth > W ? x(i) - tip.offsetWidth - 12 : x(i) + 12))}px`;
       };
@@ -502,8 +650,10 @@
   }
   function trafficView() {
     const top = (sub, ...side) => head(L('Website traffic', 'Ruch na stronie'), sub, ...side);
+    const from = choice(L('Source', 'Źródło'), [['analytics', L('Visits', 'Wizyty')], ['search', L('Google Search, older data', 'Wyszukiwarka Google, starsze dane')]], trafficFrom, (id) => { trafficFrom = id; render(); });
+    if (!connecting && trafficFrom === 'search') return [top(L('Data from Google Search Console.', 'Dane z Google Search Console.'), from, btn(L('Connection', 'Połączenie'), () => { connecting = true; render(); })), later(searchView)];
     if (connecting) return [top(L('Connection with Google Analytics 4', 'Połączenie z Google Analytics 4')), later(connectForm)];
-    return [top(L('Data from Google Analytics 4.', 'Dane z Google Analytics 4.'), choice(L('Period', 'Okres'), [[7, L('7 days', '7 dni')], [28, L('28 days', '28 dni')], [90, L('90 days', '90 dni')]], period, (id) => { period = id; render(); }), btn(L('Connection', 'Połączenie'), () => { connecting = true; render(); })),
+    return [top(L('Data from Google Analytics 4.', 'Dane z Google Analytics 4.'), from, choice(L('Period', 'Okres'), [[7, L('7 days', '7 dni')], [28, L('28 days', '28 dni')], [90, L('90 days', '90 dni')]], period, (id) => { period = id; render(); }), btn(L('Connection', 'Połączenie'), () => { connecting = true; render(); })),
       later(async () => {
         const out = await api('traffic', undefined, `&days=${period}`);
         if (!out.connected) return h('div', { cls: 'card blank' }, pic('traffic'), h('h2', {}, L('Google Analytics is not connected yet', 'Google Analytics nie jest jeszcze połączone')), h('p', {}, L('Once connected, you will see visitors, page views, the most visited projects and where people come from.', 'Po połączeniu zobaczysz tu odwiedzających, odsłony, najczęściej oglądane projekty i skąd przychodzą ludzie.')), btn(L('Connect', 'Połącz'), () => { connecting = true; render(); }, 'main'));
@@ -545,14 +695,97 @@
         ];
       })];
   }
+  /* ---------- Google Search Console: sign in with a Google account, read the older statistics, keep a copy ---------- */
+  let searchSite = null;
+  const GOOGLE = { sign: 'https://accounts.google.com/o/oauth2/v2/auth', api: 'https://www.googleapis.com/webmasters/v3/', scope: 'https://www.googleapis.com/auth/webmasters.readonly' };
+  // Opens the Google window. Google sends the short-lived key to admin/google.html, which hands it over to this page.
+  function googleSignIn(client) {
+    const state = [...crypto.getRandomValues(new Uint8Array(16))].map((b) => b.toString(16).padStart(2, '0')).join('');
+    const back = new URL('google.html', location.href);
+    const ask = new URLSearchParams({ client_id: client, redirect_uri: back.origin + back.pathname, response_type: 'token', scope: GOOGLE.scope, state, prompt: 'select_account' });
+    const popup = open_(`${GOOGLE.sign}?${ask}`);
+    return new Promise((ok, no) => {
+      const channel = new BroadcastChannel('beplan-google');
+      const end = (work) => { clearTimeout(limit); channel.close(); work(); };
+      const limit = setTimeout(() => end(() => no(new Error('search-closed'))), 300000);
+      if (!popup) { end(() => no(new Error('search-closed'))); return; }
+      channel.onmessage = ({ data: got }) => {
+        if (got.state !== state) return;
+        end(() => (got.token && got.scope.split(' ').includes(GOOGLE.scope) ? ok(got.token) : no(new Error('search-refused'))));
+      };
+    });
+  }
+  const open_ = (address) => window.open(address, 'beplan-google', 'width=520,height=680');
+  async function readSearch(token, say) {
+    const ask = async (path, payload) => {
+      const r = await fetch(GOOGLE.api + path, { method: payload ? 'POST' : 'GET', referrerPolicy: 'no-referrer', headers: { Authorization: `Bearer ${token}`, ...(payload ? { 'Content-Type': 'application/json' } : {}) }, body: payload && JSON.stringify(payload) }).catch(() => null);
+      if (!r?.ok) { console.error('Search Console', r?.status, await r?.text()); throw new Error('search-api'); }
+      return r.json();
+    };
+    const mine = ((await ask('sites')).siteEntry || []).filter((s) => s.permissionLevel !== 'siteUnverifiedUser').map((s) => s.siteUrl);
+    const ours = mine.filter((s) => /beplan/i.test(s));
+    if (!ours.length) throw new Error('search-none');
+    const iso = (d) => d.toISOString().slice(0, 10);
+    const start = new Date(); start.setUTCMonth(start.getUTCMonth() - 16);
+    for (const [i, site] of ours.entries()) {
+      say(`${L('Reading', 'Pobieranie')} ${i + 1}/${ours.length}`);
+      const report = async (dimensions, rowLimit) => ((await ask(`sites/${encodeURIComponent(site)}/searchAnalytics/query`, { startDate: iso(start), endDate: iso(new Date()), dimensions, rowLimit })).rows || []);
+      const list = (rows) => rows.map((r) => [r.keys[0], r.clicks, r.impressions, r.position]);
+      const [days, queries, pages, countries, devices, all] = await Promise.all([report(['date'], 600), report(['query'], 100), report(['page'], 100), report(['country'], 50), report(['device'], 5), report([], 1)]);
+      await api('search-save', { site, days: list(days), queries: list(queries), pages: list(pages), countries: list(countries), devices: list(devices), position: all[0]?.position || 0 });
+    }
+  }
+  const siteName = (s) => s.replace(/^sc-domain:|^https?:\/\//, '').replace(/\/$/, '');
+  async function searchView() {
+    const { client, sites } = await api('search');
+    const sign = btn(sites.length ? L('Refresh with a Google account', 'Odśwież kontem Google') : L('Sign in with Google', 'Zaloguj się kontem Google'), () => guarded(sign, async () => {
+      const label = sign.textContent;
+      try { await readSearch(await googleSignIn(client), (t) => { sign.textContent = t; }); } finally { sign.textContent = label; }
+      render();
+      toast(L('The statistics are saved in the panel.', 'Statystyki są zapisane w panelu.'));
+    }), sites.length ? null : 'main');
+    if (!client && !sites.length) return h('div', { cls: 'card blank' }, pic('traffic'), h('h2', {}, L('One more step before signing in', 'Przed logowaniem został jeszcze jeden krok')), h('p', {}, L('Google has to know this panel first. Enter the Google Client ID under “Connection”.', 'Google musi najpierw poznać ten panel. Wpisz identyfikator klienta Google w „Połączenie”.')), btn(L('Connection', 'Połączenie'), () => { connecting = true; render(); }, 'main'));
+    if (!sites.length) return h('div', { cls: 'card blank' }, pic('traffic'), h('h2', {}, L('Older statistics from Google', 'Starsze statystyki z Google')), h('p', {}, L('Sign in with the Google account that has beplan.pl in Search Console. The panel reads up to 16 months back and keeps a copy. It can only read, never change anything.', 'Zaloguj się kontem Google, które ma beplan.pl w Search Console. Panel odczyta dane do 16 miesięcy wstecz i zachowa kopię. Może tylko czytać, niczego nie zmieni.')), sign);
+    sites.sort((a, b) => b.days.reduce((n, d) => n + d[2], 0) - a.days.reduce((n, d) => n + d[2], 0));
+    const now = sites.find((x) => x.site === searchSite) || sites[0];
+    const months = new Map();
+    for (const [date, clicks, shown] of now.days) { const m = months.get(date.slice(0, 7)) || [0, 0]; months.set(date.slice(0, 7), [m[0] + clicks, m[1] + shown]); }
+    const monthly = [...months].map(([date, [users, views]]) => ({ date, users, views }));
+    const month = (m) => new Date(`${m}-15T12:00:00`).toLocaleDateString(ui === 'pl' ? 'pl-PL' : 'en-GB', { month: 'short', year: 'numeric' });
+    const sum = (i) => now.days.reduce((n, d) => n + d[i], 0);
+    const [clicks, shown] = [sum(1), sum(2)];
+    const local = (v, digits) => v.toLocaleString(ui === 'pl' ? 'pl-PL' : 'en-GB', { maximumFractionDigits: digits });
+    const stat = (label, value, note) => h('div', { cls: 'card stat' }, h('span', {}, label), h('strong', {}, value), h('small', {}, note));
+    const words = [L('clicks', 'kliknięcia'), L('times shown', 'wyświetlenia')];
+    const table = (title, rows, first, show = (v) => v) => h('section', { cls: 'card' }, h('h2', {}, title), rows.length ? h('table', { cls: 'wide' }, h('thead', {}, h('tr', {}, [first, L('Clicks', 'Kliknięcia'), L('Shown', 'Wyświetlenia'), L('Position', 'Pozycja')].map((x) => h('th', {}, x)))), h('tbody', {}, rows.slice(0, 15).map((r) => h('tr', {}, h('td', {}, show(r[0])), h('td', {}, num(r[1])), h('td', {}, num(r[2])), h('td', {}, local(r[3], 1)))))) : h('p', { cls: 'empty' }, L('No data.', 'Brak danych.')));
+    const path = (v) => { try { const u = new URL(v); return decodeURI(u.pathname + u.search); } catch { return v; } };
+    const device = (v) => ({ MOBILE: L('Phone', 'Telefon'), DESKTOP: L('Computer', 'Komputer'), TABLET: 'Tablet' }[v] || v);
+    return [
+      h('div', { cls: 'tools wide' }, sites.length > 1 ? choice(L('Website', 'Strona'), sites.map((x) => [x.site, siteName(x.site)]), now.site, (id) => { searchSite = id; render(); }) : h('b', {}, siteName(now.site)), client ? sign : null),
+      now.days.length ? [
+        h('div', { cls: 'stats' }, stat(L('Clicks from Google', 'Kliknięcia z Google'), num(clicks), L('visits from the search results', 'wejścia z wyszukiwarki')), stat(L('Times shown in Google', 'Wyświetlenia w Google'), num(shown), L('in the search results', 'w wynikach wyszukiwania')), stat(L('Clicked after being shown', 'Klikalność'), `${local(shown ? (clicks / shown) * 100 : 0, 1)}%`, L('clicks out of times shown', 'kliknięcia z wyświetleń')), stat(L('Average position', 'Średnia pozycja'), local(now.position, 1), L('1 is the top of Google', '1 to sama góra Google'))),
+        h('section', { cls: 'card' }, h('h2', {}, L('Clicks from Google per month', 'Kliknięcia z Google miesięcznie')), lineChart(monthly, { day: month, first: words[0], second: words[1], title: L('Clicks per month. The numbers are in the table below.', 'Kliknięcia miesięcznie. Liczby są w tabeli poniżej.') }),
+          h('details', {}, h('summary', {}, L('Show as a table', 'Pokaż jako tabelę')), h('table', {}, h('thead', {}, h('tr', {}, [L('Month', 'Miesiąc'), ...words].map((x) => h('th', {}, x)))), h('tbody', {}, [...monthly].reverse().map((m) => h('tr', {}, h('td', {}, month(m.date)), h('td', {}, num(m.users)), h('td', {}, num(m.views)))))))),
+        h('div', { cls: 'grid2 top' }, table(L('What people typed in Google', 'Co ludzie wpisywali w Google'), now.queries, L('Words', 'Hasło')), table(L('Pages found in Google', 'Podstrony znajdowane w Google'), now.pages, L('Page', 'Podstrona'), path)),
+        h('div', { cls: 'grid2 top' }, table(L('Countries', 'Kraje'), now.countries, L('Country', 'Kraj'), (v) => COUNTRY(v)), table(L('Devices', 'Urządzenia'), now.devices, L('Device', 'Urządzenie'), device)),
+      ] : h('p', { cls: 'card empty' }, L('Google has no search statistics for this address yet.', 'Google nie ma jeszcze statystyk wyszukiwania dla tego adresu.')),
+      h('p', { cls: 'muted small' }, L(`Read on ${day(now.at)} by ${now.by}. These are visits from Google Search only, not all visits, and the first and last month may be incomplete.`, `Pobrano ${day(now.at)}, ${now.by}. To tylko wejścia z wyszukiwarki Google, nie cały ruch, a pierwszy i ostatni miesiąc mogą być niepełne.`)),
+      btn(L('Remove these statistics from the panel', 'Usuń te statystyki z panelu'), async () => { if (confirm(L('Remove the saved copy? Google keeps its own data.', 'Usunąć zapisaną kopię? Dane w Google zostają.'))) { try { await api('search-remove', { site: now.site }); render(); } catch (e) { toast(message(e), true); } } }, 'plain danger'),
+    ];
+  }
+  // Search Console uses three-letter country codes; the names come from the browser where it knows them.
+  const THREE = { pol: 'PL', esp: 'ES', deu: 'DE', gbr: 'GB', usa: 'US', fra: 'FR', ita: 'IT', prt: 'PT', nld: 'NL', bel: 'BE', che: 'CH', aut: 'AT', cze: 'CZ', svk: 'SK', ukr: 'UA', ltu: 'LT', lva: 'LV', est: 'EE', dnk: 'DK', swe: 'SE', nor: 'NO', fin: 'FI', irl: 'IE', hun: 'HU', rou: 'RO', bgr: 'BG', grc: 'GR', hrv: 'HR', svn: 'SI', srb: 'RS', tur: 'TR', are: 'AE', sau: 'SA', isr: 'IL', egy: 'EG', mar: 'MA', zaf: 'ZA', ind: 'IN', chn: 'CN', jpn: 'JP', kor: 'KR', sgp: 'SG', idn: 'ID', vnm: 'VN', phl: 'PH', aus: 'AU', can: 'CA', mex: 'MX', bra: 'BR', arg: 'AR', col: 'CO', chl: 'CL', per: 'PE', rus: 'RU', blr: 'BY', pak: 'PK', bgd: 'BD', hkg: 'HK', tha: 'TH', mys: 'MY' };
+  const COUNTRY = (v) => { try { return (THREE[v] && new Intl.DisplayNames([ui], { type: 'region' }).of(THREE[v])) || v.toUpperCase(); } catch { return v.toUpperCase(); } };
   async function connectForm() {
-    const now = await api('google');
+    const [now, search] = await Promise.all([api('google'), api('search')]);
+    const client = h('input', { value: search.client, placeholder: '1234567890-abc.apps.googleusercontent.com', autocomplete: 'off' });
     const tag = h('input', { value: data.site.analytics || '', placeholder: 'G-XXXXXXXXXX', autocomplete: 'off' });
     const property = h('input', { value: now.property, placeholder: '123456789', inputmode: 'numeric', autocomplete: 'off' });
     const key = h('input', { type: 'file', accept: '.json,application/json' });
     const save = btn(L('Save the connection', 'Zapisz połączenie'), () => guarded(save, async () => {
       const id = tag.value.trim().toUpperCase();
       if (id && !/^G-[A-Z0-9]{4,20}$/.test(id)) throw new Error('google-tag');
+      if (client.value.trim() !== search.client) await api('search-client', { client: client.value.trim() });
       if (property.value.trim() || key.files[0]) await api('google-save', { property: property.value.trim(), key: key.files[0] ? await key.files[0].text() : '' });
       if (id !== (data.site.analytics || '')) { data.site.analytics = id; touch(); toast(L('Saved. Click “Publish on the website” to switch the tag on.', 'Zapisano. Kliknij „Opublikuj na stronie”, żeby włączyć pomiar.')); } else toast(L('Saved.', 'Zapisano.'));
       connecting = false;
@@ -563,6 +796,7 @@
       h('section', { cls: 'card' }, h('h2', {}, L('2. Numbers in this panel', '2. Liczby w tym panelu')), h('p', { cls: 'muted' }, L('The panel reads the reports with a read-only Google service account. Its address needs the Viewer role in the Analytics property.', 'Panel czyta raporty przez konto usługi Google z dostępem tylko do odczytu. Jego adres musi mieć w usłudze Analytics rolę „Wyświetlający”.')),
         field(L('Property ID (numbers only)', 'Identyfikator usługi (same cyfry)'), property), field(now.account ? L('Replace the key file (JSON)', 'Podmień plik klucza (JSON)') : L('Key file (JSON)', 'Plik klucza (JSON)'), key),
         now.account ? h('p', { cls: 'small' }, `${L('Connected account:', 'Połączone konto:')} ${now.account}`) : null),
+      h('section', { cls: 'card' }, h('h2', {}, L('3. Older statistics (Google Search Console)', '3. Starsze statystyki (Google Search Console)')), h('p', { cls: 'muted' }, L('With this ID people can sign in with their own Google account under “Google Search, older data”. It is not a password and may be public.', 'Dzięki temu identyfikatorowi można zalogować się własnym kontem Google w „Wyszukiwarka Google, starsze dane”. To nie jest hasło i może być jawny.')), field(L('Google Client ID', 'Identyfikator klienta Google'), client)),
       h('div', { cls: 'row' }, save, btn(L('Back', 'Wróć'), () => { connecting = false; render(); }, 'plain'), now.account ? btn(L('Disconnect', 'Odłącz'), async () => { if (confirm(L('Remove the key from this panel?', 'Usunąć klucz z panelu?'))) { try { await api('google-remove', {}); render(); } catch (e) { toast(message(e), true); } } }, 'plain danger') : null));
   }
 
@@ -578,7 +812,7 @@
         const { items } = await api('history');
         if (!items.length) return h('p', { cls: 'muted' }, L('Nothing has been published from the panel yet.', 'Nic jeszcze nie opublikowano z panelu.'));
         return h('div', { cls: 'card list' }, items.map((b) => {
-          const button = btn(L('Restore', 'Przywróć'), () => { if (!dirty || confirm(L('This replaces your unpublished changes. Continue?', 'To zastąpi Twoje nieopublikowane zmiany. Kontynuować?'))) guarded(button, async () => { const out = await api('backup', undefined, `&id=${encodeURIComponent(b.id)}`); const originals = data.site.texts.base; const { analytics } = data.site; data = readContent(out.files); if (analytics) data.site.analytics = analytics; data.site.texts.base = { ...originals, ...data.site.texts.base }; view = 'projects'; open = null; dirty = true; render(); toast(L('Copy loaded. Publish to put it on the website.', 'Kopia wczytana. Opublikuj, żeby trafiła na stronę.')); }); });
+          const button = btn(L('Restore', 'Przywróć'), () => { if (!dirty || confirm(L('This replaces your unpublished changes. Continue?', 'To zastąpi Twoje nieopublikowane zmiany. Kontynuować?'))) guarded(button, async () => { const out = await api('backup', undefined, `&id=${encodeURIComponent(b.id)}`); const originals = data.site.texts.base; const { analytics, films, logos } = data.site; data = readContent(out.files); if (analytics) data.site.analytics = analytics; data.site.films ??= films; data.site.logos ??= logos; data.site.texts.base = { ...originals, ...data.site.texts.base }; view = 'projects'; open = null; dirty = true; render(); toast(L('Copy loaded. Publish to put it on the website.', 'Kopia wczytana. Opublikuj, żeby trafiła na stronę.')); }); });
           return h('div', { cls: 'item' }, h('div', { cls: 'grow' }, h('b', {}, day(b.at)), h('span', { cls: 'muted small' }, `${L('Content before the publication by', 'Treść sprzed publikacji, którą zrobił(a)')} ${b.by}`)), button);
         }));
       })];

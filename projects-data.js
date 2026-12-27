@@ -46,15 +46,6 @@ window.BEPLAN_PROJECTS = [
   "page": "groupon-offices-atlas-tower"
  },
  {
-  "slug": "tik-tok-bytedance-offices",
-  "sector": "offices",
-  "name": "BYTEDANCE Offices",
-  "place": "Grzybowska 60, Warsaw",
-  "area": 600,
-  "image": "assets/work/tik-tok-bytedance-offices.webp?v=2",
-  "page": "bytedance-offices-grzybowska-60"
- },
- {
   "slug": "carl-zeiss-warsaw",
   "sector": "offices",
   "name": "ZEISS Offices & Quality Excellence Center WARSAW",
@@ -62,6 +53,15 @@ window.BEPLAN_PROJECTS = [
   "area": 1800,
   "image": "assets/work/carl-zeiss-warsaw.webp?v=2",
   "page": "zeiss-offices-and-quality-excellence-center-warsaw"
+ },
+ {
+  "slug": "tik-tok-bytedance-offices",
+  "sector": "offices",
+  "name": "BYTEDANCE Offices",
+  "place": "Grzybowska 60, Warsaw",
+  "area": 600,
+  "image": "assets/work/tik-tok-bytedance-offices.webp?v=2",
+  "page": "bytedance-offices-grzybowska-60"
  },
  {
   "slug": "carl-zeiss",

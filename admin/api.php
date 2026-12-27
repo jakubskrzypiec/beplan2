@@ -97,7 +97,8 @@ function invite(string $email): string
 
 $action = $_GET['a'] ?? '';
 $post = ($_SERVER['REQUEST_METHOD'] ?? '') === 'POST';
-$changes = ['setup', 'login', 'accept', 'logout', 'publish', 'photo', 'enquiry', 'settings', 'invite', 'remove-user', 'password', 'google-save', 'google-remove'];
+$changes = ['setup', 'login', 'accept', 'logout', 'publish', 'photo', 'enquiry', 'settings', 'invite', 'remove-user', 'password', 'google-save', 'google-remove',
+    'film', 'picture', 'search-client', 'search-save', 'search-remove'];
 if (in_array($action, $changes, true) !== $post) fail('method', 405);
 
 /* ---------- without signing in ---------- */
@@ -215,6 +216,59 @@ switch ($action) {
         $dh = (int) round($h * $scale);
         send(['ok' => true, 'src' => $save("$id.webp", 0, 0, $w, $h, $dw, $dh), 'ratio' => round($dw / $dh, 3)]);
 
+    case 'film':
+        // A film arrives in small pieces, so the upload limits of the host do not matter.
+        $up = (string) ($_POST['up'] ?? '');
+        $file = $_FILES['file'] ?? null;
+        if (!preg_match('~^[0-9a-f]{24}$~D', $up) || !$file || $file['error'] !== UPLOAD_ERR_OK) fail('film', 422);
+        $dir = data_dir() . '/uploads';
+        if (!is_dir($dir)) mkdir($dir, 0700);
+        foreach (glob("$dir/*.part") as $old) if (filemtime($old) < time() - 86400) unlink($old);
+        $part = "$dir/$up.part";
+        clearstatcache();
+        $have = is_file($part) ? filesize($part) : 0;
+        if ($have !== (int) ($_POST['at'] ?? -1) || $have + $file['size'] > 80e6) { @unlink($part); fail('film', 422); }
+        if (file_put_contents($part, file_get_contents($file['tmp_name']), FILE_APPEND | LOCK_EX) !== $file['size']) throw new RuntimeException('cannot save film');
+        if (empty($_POST['last'])) send(['ok' => true]);
+        // Every MP4 file starts with an "ftyp" box.
+        if (file_get_contents($part, false, null, 4, 4) !== 'ftyp') { unlink($part); fail('film', 422); }
+        if (!is_dir(ROOT . '/assets/films')) mkdir(ROOT . '/assets/films', 0755, true);
+        $name = 'assets/films/' . bin2hex(random_bytes(5)) . '.mp4';
+        if (!rename($part, ROOT . "/$name")) throw new RuntimeException('cannot move film');
+        chmod(ROOT . "/$name", 0644);
+        send(['ok' => true, 'src' => $name]);
+
+    case 'picture':
+        // Client logos (transparency kept) and still pictures of the films.
+        $kind = (string) ($_POST['kind'] ?? '');
+        $file = $_FILES['file'] ?? null;
+        if (!in_array($kind, ['logo', 'still'], true) || !$file || $file['error'] !== UPLOAD_ERR_OK || $file['size'] > 15e6) fail('photo', 422);
+        $info = @getimagesize($file['tmp_name']);
+        if (!$info || !in_array($info[2], [IMAGETYPE_JPEG, IMAGETYPE_PNG, IMAGETYPE_WEBP], true) || $info[0] * $info[1] > 30e6 || min($info[0], $info[1]) < 8) fail('photo', 422);
+        $img = @imagecreatefromstring(file_get_contents($file['tmp_name']));
+        if (!$img) fail('photo', 422);
+        [$w, $h] = [imagesx($img), imagesy($img)];
+        $dir = $kind === 'logo' ? 'assets/logos' : 'assets/films';
+        if (!is_dir(ROOT . "/$dir")) mkdir(ROOT . "/$dir", 0755, true);
+        $id = bin2hex(random_bytes(5));
+        $save = function (string $name, int $sx, int $sy, int $sw, int $sh, int $dw, int $dh, int $quality) use ($img, $dir): string {
+            $out = imagecreatetruecolor($dw, $dh);
+            imagealphablending($out, false);
+            imagesavealpha($out, true);
+            imagecopyresampled($out, $img, 0, 0, $sx, $sy, $dw, $dh, $sw, $sh);
+            if (!imagewebp($out, ROOT . "/$dir/$name", $quality)) throw new RuntimeException('cannot save picture');
+            return "$dir/$name";
+        };
+        if ($kind === 'logo') {
+            $scale = min(1, 900 / $w, 240 / $h);
+            [$dw, $dh] = [max(1, (int) round($w * $scale)), max(1, (int) round($h * $scale))];
+            send(['ok' => true, 'src' => $save("$id.webp", 0, 0, $w, $h, $dw, $dh, 90), 'w' => $dw, 'h' => $dh]);
+        }
+        $cw = (int) min($w, floor($h * 16 / 9));
+        $ch = (int) min($h, round($cw * 9 / 16));
+        $at = [intdiv($w - $cw, 2), intdiv($h - $ch, 2), $cw, $ch];
+        send(['ok' => true, 'poster' => $save("$id.webp", ...[...$at, 1920, 1080, 78]), 'posterMobile' => $save("$id-m.webp", ...[...$at, 1280, 720, 74])]);
+
     case 'enquiries':
         send(['ok' => true, 'items' => q('SELECT * FROM enquiries ORDER BY id DESC LIMIT 1000')->fetchAll()]);
 
@@ -249,6 +303,40 @@ switch ($action) {
     case 'google-remove':
         @unlink(data_dir() . '/google-key.json');
         google_forget();
+        send(['ok' => true]);
+
+    // Google Search Console: a person signs in with their own Google account in the browser, the browser reads
+    // the statistics and sends them here to keep. No Google password, token or secret ever reaches this server.
+    case 'search':
+        $sites = array_map(fn ($f) => json_decode((string) file_get_contents($f), true), glob(data_dir() . '/search-*.json'));
+        send(['ok' => true, 'client' => setting('google-client'), 'sites' => array_values(array_filter($sites))]);
+
+    case 'search-client':
+        $id = text(body()['client'] ?? '', 200);
+        if ($id !== '' && !preg_match('~^[0-9]+-[a-z0-9]+\.apps\.googleusercontent\.com$~D', $id)) fail('google-client', 422);
+        set_setting('google-client', $id);
+        send(['ok' => true]);
+
+    case 'search-save':
+        $in = body();
+        $site = text($in['site'] ?? '', 300);
+        if (!preg_match('~^(sc-domain:|https?://)[^\s"<>]+$~D', $site)) fail('fields', 422);
+        $rows = fn ($list, int $max) => array_values(array_map(fn ($r) => [text($r[0] ?? '', 500), max(0, (int) ($r[1] ?? 0)), max(0, (int) ($r[2] ?? 0)), round((float) ($r[3] ?? 0), 1)],
+            array_slice(array_filter(is_array($list) ? $list : [], 'is_array'), 0, $max)));
+        $keep = ['site' => $site, 'at' => gmdate('c'), 'by' => $me['name'], 'days' => $rows($in['days'] ?? [], 600)];
+        foreach (['queries', 'pages', 'countries', 'devices'] as $k) $keep[$k] = $rows($in[$k] ?? [], 200);
+        $keep['position'] = round((float) ($in['position'] ?? 0), 1);
+        // Google forgets everything older than 16 months; days saved here before stay.
+        $f = data_dir() . '/search-' . md5($site) . '.json';
+        $days = [];
+        foreach ([...(is_file($f) ? json_decode((string) file_get_contents($f), true)['days'] ?? [] : []), ...$keep['days']] as $d) if (preg_match('~^\d{4}-\d\d-\d\d$~D', $d[0])) $days[$d[0]] = $d;
+        ksort($days);
+        $keep['days'] = array_values(array_slice($days, -4000));
+        file_put_contents($f, json_encode($keep, JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE), LOCK_EX);
+        send(['ok' => true]);
+
+    case 'search-remove':
+        @unlink(data_dir() . '/search-' . md5(text(body()['site'] ?? '', 300)) . '.json');
         send(['ok' => true]);
 
     case 'history':

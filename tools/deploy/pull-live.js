@@ -14,7 +14,7 @@ const get = async (f) => {
   const files = await Promise.all(['projects-data.js', 'project-details.js', 'photo-ratios.js', 'content.js'].map(async (f) => [f, await get(f)]));
   for (const [f, data] of files) { if (!data.toString().includes('window.BEPLAN_')) throw new Error(`unexpected content in ${f}`); }
   for (const [f, data] of files) fs.writeFileSync(path.join(ROOT, f), data);
-  const photos = [...new Set(files.flatMap(([, data]) => data.toString().match(/assets\/work\/[\w./-]+\.webp/g) || []))].filter((f) => !fs.existsSync(path.join(ROOT, f)));
+  const photos = [...new Set(files.flatMap(([, data]) => data.toString().match(/assets\/(?:work|films|logos)\/[\w./-]+\.(?:webp|mp4)/g) || []))].filter((f) => !fs.existsSync(path.join(ROOT, f)));
   for (const f of photos) { fs.mkdirSync(path.dirname(path.join(ROOT, f)), { recursive: true }); fs.writeFileSync(path.join(ROOT, f), await get(f)); }
   console.log(`content taken from ${LIVE}, ${photos.length} new photos`);
   execFileSync(process.execPath, [path.join(ROOT, 'tools/build-seo.js')], { stdio: 'inherit' });

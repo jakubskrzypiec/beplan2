@@ -395,8 +395,29 @@ function homeTiles() {
   for (let i = 0; i < list.length; i += 3) out += `\n        <div class="project-band">\n${list.slice(i, i + 3).map(tile).join('\n')}\n        </div>`;
   return out;
 }
+// Films of the opening banner and the client logos (admin panel, tab "Home page")
+const mediaFile = (f) => (/^assets\/[\w./-]+(\?v=\w+)?$/.test(f) ? f : '');
+function homeFilms(h) {
+  const films = site.films.filter((f) => mediaFile(f.src));
+  if (!films.length) return h;
+  const buttons = films.map((f, i) => `          <button type="button" data-src="${f.src}" data-mobile-src="${mediaFile(f.mobile) || f.src}" aria-label="${esc(f.name)}"><span class="reel-no">${pad(i + 1)}</span><span class="reel-name">${esc(f.name)}</span><i></i></button>`);
+  h = h.replace(/(<nav class="hero-reel"[^>]*>)[\s\S]*?(\n        <\/nav>)/, (_, a, z) => `${a}\n${buttons.join('\n')}${z}`);
+  const still = mediaFile(films[0].poster);
+  if (!still) return h;
+  return h.replace(/(<source media="\(max-width: 760px\)" srcset=")[^"]*/, (_, a) => a + (mediaFile(films[0].posterMobile) || still))
+    .replace(/(<\/?source[^>]*>\s*<img src=")[^"]*/, (_, a) => a + still)
+    .replace(/(<video class="hero-loop"[^>]*poster=")[^"]*/, (_, a) => a + still);
+}
+function homeLogos(h) {
+  const items = site.logos.filter((l) => mediaFile(l.src));
+  const list = items.map((l) => `          <li><img src="${l.src}" alt="${esc(l.name)}" width="${Number(l.w)}" height="${Number(l.h)}" style="--s:${Number(l.s)}" loading="lazy" decoding="async"></li>`);
+  return h.replace(/<section class="clients"[^>]*>/, `<section class="clients" aria-labelledby="clients-title"${items.length ? '' : ' hidden'}>`)
+    .replace(/<ul class="marquee-track"[^>]*>[\s\S]*?(\n\s*<\/ul>)/, (_, z) => `<ul class="marquee-track" style="--n:${Math.max(1, items.length)}">\n${list.join('\n')}${z}`);
+}
 function staticPage(file) {
   let h = applyTexts(read(file));
+  if (file === 'index.html' && site.films) h = homeFilms(h);
+  if (file === 'index.html' && site.logos) h = homeLogos(h);
   if (file === 'index.html') h = h.replace(/(<div class="project-grid project-mosaic">)[\s\S]*?(\n      <\/div>\n      <div class="hero-actions projects-cta">)/, (_, a, z) => a + homeTiles() + z);
   // number of projects per sector: always listed as offices, residential, retail
   let n = 0;

@@ -720,3 +720,21 @@ html[lang="en"] .legal-body:not([lang="en"]), html[lang="pl"] .legal-body:not([l
   .svc-img, .offer-services .svc:hover .svc-img, .offer-services .svc:focus-within .svc-img { transform: none; filter: grayscale(.4) brightness(.78); transition: none; }
   .offer-services .svc-grid:hover .svc:not(:hover) { opacity: 1; }
 }
+
+/* Projects (Inaki, 23 Dec): photos in full light, no dark layer; only the words sit on a small dark label */
+.wk::after, .pj-nav-item::after { display: none; }
+.wk:is(:hover, :focus-visible) .wk-photo { filter: none; }
+.wk-no, .wk-meta, .wk-name { text-shadow: none; background: var(--word-plate); }
+.wk-no, .wk-meta { padding: 7px 10px; }
+.wk-name { right: auto; max-width: calc(100% - 90px); padding: 8px 12px; }
+.pj-nav-label, .pj-nav-name { align-self: flex-start; padding: 7px 12px; background: var(--word-plate); }
+.pj-nav-item { gap: 4px; }
+.is-next :is(.pj-nav-label, .pj-nav-name) { align-self: flex-end; }
+.pj-hero .back-link, .pj-tags span { background: var(--word-plate); }
+.pj-hero .back-link { padding: 7px 12px; }
+.branch-index, .branch-title, .branch-text, .branch-count { text-shadow: var(--word-shadow); }
+.wk-no { opacity: 1; }
+.wk-arrow, .branch-arrow { filter: drop-shadow(0 0 1px #000000d9) drop-shadow(0 0 4px #000000a6); }
+.branch::after { background: linear-gradient(0deg, #00000099 0%, #00000040 30%, #00000000 55%); }
+.pj-hero::after { background: linear-gradient(0deg, #0b0b0b99 0%, #0b0b0b33 32%, #0b0b0b00 55%, #0b0b0b00 82%, #0b0b0b66 100%); }
+.pj-hero .statement { text-shadow: var(--word-shadow); }
