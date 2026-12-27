@@ -47,12 +47,15 @@ function google_token(array $key): string
     return $out['access_token'];
 }
 
-function google_traffic(array $key, string $property, int $days): array
+// $via: '' = everybody, 'pl' = visitors sent on from beplan.pl (the redirect marks them), 'com' = everybody else.
+function google_traffic(array $key, string $property, int $days, string $via = ''): array
 {
-    $cache = data_dir() . "/traffic-$days.json";
+    $cache = data_dir() . "/traffic-$days" . ($via === '' ? '' : "-$via") . '.json';
     if (is_file($cache) && filemtime($cache) > time() - 900) return json_decode((string) file_get_contents($cache), true);
 
     $token = google_token($key);
+    $pl = ['filter' => ['fieldName' => 'sessionSource', 'stringFilter' => ['matchType' => 'EXACT', 'value' => 'beplan.pl']]];
+    $only = $via === '' ? [] : ['dimensionFilter' => $via === 'pl' ? $pl : ['notExpression' => $pl]];
     $ask = function (string $method, array $body) use ($token, $property): array {
         [$status, $out] = google_post(GOOGLE_DATA . "properties/$property:$method", json_encode($body), ['Content-Type: application/json', "Authorization: Bearer $token"]);
         if ($status === 401 || $status === 403) fail('google-access', 502);
@@ -64,13 +67,14 @@ function google_traffic(array $key, string $property, int $days): array
     $before = ['startDate' => (2 * $days - 1) . 'daysAgo', 'endDate' => $days . 'daysAgo', 'name' => 'before'];
     $top = fn (string $dimension, string $metric, int $limit = 12) => ['dateRanges' => [$now], 'dimensions' => $names([$dimension]), 'metrics' => $names([$metric]),
         'orderBys' => [['metric' => ['metricName' => $metric], 'desc' => true]], 'limit' => $limit];
-    $one = $ask('batchRunReports', ['requests' => [
+    $one = $ask('batchRunReports', ['requests' => array_map(fn ($r) => $r + $only, [
         ['dateRanges' => [$now, $before], 'metrics' => $names(['activeUsers', 'sessions', 'screenPageViews', 'averageSessionDuration'])],
         ['dateRanges' => [$now], 'dimensions' => $names(['date']), 'metrics' => $names(['activeUsers', 'screenPageViews']), 'limit' => 100],
         $top('pagePath', 'screenPageViews', 100), $top('sessionSource', 'sessions'), $top('countryId', 'activeUsers'),
-    ]])['reports'] ?? [];
-    $two = $ask('batchRunReports', ['requests' => [$top('contentGroup', 'screenPageViews'), $top('deviceCategory', 'activeUsers')]])['reports'] ?? [];
-    $live = $ask('runRealtimeReport', ['metrics' => $names(['activeUsers'])]);
+    ])])['reports'] ?? [];
+    $two = $ask('batchRunReports', ['requests' => array_map(fn ($r) => $r + $only, [$top('contentGroup', 'screenPageViews'), $top('deviceCategory', 'activeUsers')])])['reports'] ?? [];
+    // Google cannot split the "right now" number by address.
+    $live = $via === '' ? $ask('runRealtimeReport', ['metrics' => $names(['activeUsers'])]) : null;
 
     $out = ['connected' => true];
     foreach (['now', 'before'] as $range) $out[$range] = ['users' => 0, 'sessions' => 0, 'views' => 0, 'time' => 0];
@@ -88,9 +92,9 @@ function google_traffic(array $key, string $property, int $days): array
     }
     $list = fn (array $report) => array_map(fn ($r) => [$r['dimensionValues'][0]['value'], (int) $r['metricValues'][0]['value']], $report['rows'] ?? []);
     $out += ['pages' => $list($one[2] ?? []), 'sources' => $list($one[3] ?? []), 'countries' => $list($one[4] ?? []), 'languages' => $list($two[0] ?? []), 'devices' => $list($two[1] ?? []),
-        'active' => (int) ($live['rows'][0]['metricValues'][0]['value'] ?? 0)];
-    // Enquiries are counted here, so they include people who declined cookies.
-    foreach (['now' => [$days, 0], 'before' => [2 * $days, $days]] as $range => [$from, $to]) {
+        'active' => $live === null ? null : (int) ($live['rows'][0]['metricValues'][0]['value'] ?? 0)];
+    // Enquiries are counted here, so they include people who declined cookies; it is not known which address they came by.
+    if ($via === '') foreach (['now' => [$days, 0], 'before' => [2 * $days, $days]] as $range => [$from, $to]) {
         $out[$range]['enquiries'] = (int) q('SELECT COUNT(*) FROM enquiries WHERE created > ? AND created <= ?', [gmdate('c', time() - $from * 86400), gmdate('c', time() - $to * 86400)])->fetchColumn();
     }
     file_put_contents($cache, json_encode($out), LOCK_EX);

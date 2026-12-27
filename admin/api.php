@@ -282,11 +282,12 @@ switch ($action) {
 
     case 'traffic':
         $days = (int) ($_GET['days'] ?? 28);
-        if (!in_array($days, [7, 28, 90], true)) fail('fields', 422);
+        $via = (string) ($_GET['via'] ?? '');
+        if (!in_array($days, [7, 28, 90], true) || !in_array($via, ['', 'pl', 'com'], true)) fail('fields', 422);
         $key = google_key();
         if (!$key || setting('ga-property') === '') send(['ok' => true, 'connected' => false]);
         session_write_close(); // Google may be slow; the other tabs must not wait for it
-        send(['ok' => true] + google_traffic($key, setting('ga-property'), $days));
+        send(['ok' => true] + google_traffic($key, setting('ga-property'), $days, $via));
 
     case 'google':
         send(['ok' => true, 'property' => setting('ga-property'), 'account' => google_key()['client_email'] ?? null]);

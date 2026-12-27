@@ -603,6 +603,7 @@
   /* ---------- traffic (Google Analytics 4) ---------- */
   let trafficFrom = 'analytics';
   let period = 28;
+  let via = '';
   let connecting = false;
   const num = (v) => Math.round(v).toLocaleString(ui === 'pl' ? 'pl-PL' : 'en-GB');
   const isoDay = (d) => new Date(`${d.slice(0, 4)}-${d.slice(4, 6)}-${d.slice(6)}T12:00:00`).toLocaleDateString(ui === 'pl' ? 'pl-PL' : 'en-GB', { day: 'numeric', month: 'short' });
@@ -654,8 +655,9 @@
     if (!connecting && trafficFrom === 'search') return [top(L('Data from Google Search Console.', 'Dane z Google Search Console.'), from, btn(L('Connection', 'Połączenie'), () => { connecting = true; render(); })), later(searchView)];
     if (connecting) return [top(L('Connection with Google Analytics 4', 'Połączenie z Google Analytics 4')), later(connectForm)];
     return [top(L('Data from Google Analytics 4.', 'Dane z Google Analytics 4.'), from, choice(L('Period', 'Okres'), [[7, L('7 days', '7 dni')], [28, L('28 days', '28 dni')], [90, L('90 days', '90 dni')]], period, (id) => { period = id; render(); }), btn(L('Connection', 'Połączenie'), () => { connecting = true; render(); })),
+      h('div', { cls: 'tools wide' }, choice(L('Address', 'Adres'), [['', L('Both addresses', 'Oba adresy')], ['pl', 'beplan.pl'], ['com', 'beplan360.com']], via, (id) => { via = id; render(); })),
       later(async () => {
-        const out = await api('traffic', undefined, `&days=${period}`);
+        const out = await api('traffic', undefined, `&days=${period}${via && `&via=${via}`}`);
         if (!out.connected) return h('div', { cls: 'card blank' }, pic('traffic'), h('h2', {}, L('Google Analytics is not connected yet', 'Google Analytics nie jest jeszcze połączone')), h('p', {}, L('Once connected, you will see visitors, page views, the most visited projects and where people come from.', 'Po połączeniu zobaczysz tu odwiedzających, odsłony, najczęściej oglądane projekty i skąd przychodzą ludzie.')), btn(L('Connect', 'Połącz'), () => { connecting = true; render(); }, 'main'));
         const { now, before } = out;
         const change = (key) => {
@@ -686,11 +688,12 @@
         const [users, visits, views] = [L('visitors', 'odwiedzający'), L('visits', 'wizyty'), L('page views', 'odsłony')];
         return [
           out.active === null ? null : h('p', { cls: 'live' }, h('b', {}, num(out.active)), ` ${L('people on the website in the last 30 minutes', 'osób na stronie w ostatnich 30 minutach')}`),
-          h('div', { cls: 'stats' }, stat(L('Visitors', 'Odwiedzający'), 'users'), stat(L('Visits', 'Wizyty'), 'sessions'), stat(L('Page views', 'Odsłony'), 'views'), stat(L('Average visit time', 'Średni czas wizyty'), 'time', time(now.time)), stat(L('Enquiries from the form', 'Zapytania z formularza'), 'enquiries')),
+          h('div', { cls: 'stats' }, stat(L('Visitors', 'Odwiedzający'), 'users'), stat(L('Visits', 'Wizyty'), 'sessions'), stat(L('Page views', 'Odsłony'), 'views'), stat(L('Average visit time', 'Średni czas wizyty'), 'time', time(now.time)), via ? null : stat(L('Enquiries from the form', 'Zapytania z formularza'), 'enquiries')),
           h('section', { cls: 'card' }, h('h2', {}, L('Visitors per day', 'Odwiedzający dziennie')), lineChart(out.daily),
             h('details', {}, h('summary', {}, L('Show as a table', 'Pokaż jako tabelę')), h('table', {}, h('thead', {}, h('tr', {}, [L('Day', 'Dzień'), users, views].map((x) => h('th', {}, x)))), h('tbody', {}, [...out.daily].reverse().map((d) => h('tr', {}, h('td', {}, isoDay(d.date)), h('td', {}, num(d.users)), h('td', {}, num(d.views)))))))),
-          h('div', { cls: 'grid2 top' }, bars(L('Most visited pages', 'Najczęściej oglądane strony'), 'pages', views), bars(L('Where visits come from', 'Skąd są wizyty'), 'sources', visits)),
+          h('div', { cls: 'grid2 top' }, bars(L('Most visited pages', 'Najczęściej oglądane strony'), 'pages', views), via === 'pl' ? null : bars(L('Where visits come from', 'Skąd są wizyty'), 'sources', visits)),
           h('div', { cls: 'grid3 top' }, bars(L('Countries', 'Kraje'), 'countries', users), bars(L('Website language', 'Język strony'), 'languages', views), bars(L('Devices', 'Urządzenia'), 'devices', users)),
+          via ? h('p', { cls: 'muted small' }, via === 'pl' ? L('People who typed beplan.pl or clicked an old beplan.pl link and were sent on to the new website.', 'Osoby, które wpisały beplan.pl albo kliknęły stary link do beplan.pl i zostały przeniesione na nową stronę.') : L('Everyone who came straight to beplan360.com, without passing through beplan.pl.', 'Wszyscy, którzy weszli prosto na beplan360.com, bez przejścia przez beplan.pl.')) : null,
           h('p', { cls: 'muted small' }, L('Only visitors who accepted analytics cookies are counted, so the real numbers are higher. Google may show today’s data with a delay.', 'Liczone są tylko osoby, które zgodziły się na cookies analityczne, więc prawdziwe liczby są wyższe. Google może pokazywać dzisiejsze dane z opóźnieniem.')),
         ];
       })];
