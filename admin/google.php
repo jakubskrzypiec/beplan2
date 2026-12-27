@@ -72,7 +72,10 @@ function google_traffic(array $key, string $property, int $days, string $via = '
         ['dateRanges' => [$now], 'dimensions' => $names(['date']), 'metrics' => $names(['activeUsers', 'screenPageViews']), 'limit' => 100],
         $top('pagePath', 'screenPageViews', 100), $top('sessionSource', 'sessions'), $top('countryId', 'activeUsers'),
     ])])['reports'] ?? [];
-    $two = $ask('batchRunReports', ['requests' => array_map(fn ($r) => $r + $only, [$top('contentGroup', 'screenPageViews'), $top('deviceCategory', 'activeUsers')])])['reports'] ?? [];
+    // The website sends its language in a separate "site_language" event, once per page view.
+    $lang = ['filter' => ['fieldName' => 'eventName', 'stringFilter' => ['matchType' => 'EXACT', 'value' => 'site_language']]];
+    $lang = ['dimensionFilter' => $only ? ['andGroup' => ['expressions' => [$lang, $only['dimensionFilter']]]] : $lang];
+    $two = $ask('batchRunReports', ['requests' => [$top('contentGroup', 'eventCount') + $lang, $top('deviceCategory', 'activeUsers') + $only]])['reports'] ?? [];
     // Google cannot split the "right now" number by address.
     $live = $via === '' ? $ask('runRealtimeReport', ['metrics' => $names(['activeUsers'])]) : null;
 

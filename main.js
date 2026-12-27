@@ -708,8 +708,9 @@ document.addEventListener('click', (event) => {
     window.dataLayer = window.dataLayer || [];
     window.gtag = function gtag() { window.dataLayer.push(arguments); };
     window.gtag('js', new Date());
-    // The website language is sent as the content group, so the panel can compare the versions.
-    window.gtag('config', id, { content_group: document.documentElement.lang, allow_google_signals: false, allow_ad_personalization_signals: false });
+    window.gtag('config', id, { allow_google_signals: false, allow_ad_personalization_signals: false });
+    // The website language goes in an event of its own, so the panel can compare the versions: Google drops it from the automatic page view.
+    window.gtag('event', 'site_language', { content_group: document.documentElement.lang });
     document.head.append(Object.assign(document.createElement('script'), { async: true, src: `https://www.googletagmanager.com/gtag/js?id=${id}` }));
   }
   function choose(answer) {
