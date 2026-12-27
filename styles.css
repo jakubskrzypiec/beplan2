@@ -1973,12 +1973,7 @@ html[lang="es"] .logo-en { display: none !important; }
   .branch:hover .branch-arrow { transform: none; }
 }
 
-/* Projects (Inaki, 23 Dec): photos in full light, no dark layer or plates; the letters carry their own shadow */
+/* Shadow of the letters on the project subpages (work.css); the home page tiles keep their dark layer */
 :root { --word-shadow: 0 0 1px #000, 0 0 3px #000000e6, 0 1px 6px #000000cc, 0 0 16px #000000a6; }
-.project-grid.project-mosaic .project::after { display: none; }
-.project-grid .project:is(:hover, :focus-visible) .project-photo, .project-grid.project-mosaic .project:is(:hover, :focus-visible) .project-photo { filter: none; }
-.project-meta, .project-brand span { text-shadow: var(--word-shadow); }
-.project-brand.has-mark img, .project-brand.is-wide img, .project-arrow { filter: drop-shadow(0 0 1px #000000d9) drop-shadow(0 0 4px #000000b3) !important; }
 /* Client logos: a white band between the globe and the closing words */
 .clients[hidden] { display: none; }
-.project-meta { font-weight: 700; opacity: 1; }
