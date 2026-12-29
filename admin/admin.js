@@ -234,6 +234,8 @@
   const pic = (id) => s('svg', { viewBox: '0 0 24 24', class: 'pic', 'aria-hidden': 'true' }, s('path', { d: ICONS[id] }));
   // A row of buttons where one is chosen.
   const choice = (label, options, now, pick) => h('div', { cls: 'choice', role: 'group', 'aria-label': label }, options.map(([id, text, count]) => h('button', { type: 'button', 'aria-pressed': String(id === now), onclick: () => pick(id) }, text, count === undefined ? null : h('span', { cls: 'count' }, String(count)))));
+  // The same switch with its name written next to it.
+  const named = (label, ...rest) => h('div', { cls: 'named' }, h('span', { 'aria-hidden': 'true' }, label), choice(label, ...rest));
   const head = (title, sub, ...side) => h('div', { cls: 'head' }, h('div', {}, h('h1', {}, title), sub ? h('p', { cls: 'muted' }, sub) : null), h('div', { cls: 'row' }, side));
 
   function render() {
@@ -651,11 +653,11 @@
   }
   function trafficView() {
     const top = (sub, ...side) => head(L('Website traffic', 'Ruch na stronie'), sub, ...side);
-    const from = choice(L('Source', 'Źródło'), [['analytics', L('Visits', 'Wizyty')], ['search', L('Google Search, older data', 'Wyszukiwarka Google, starsze dane')]], trafficFrom, (id) => { trafficFrom = id; render(); });
+    const from = named(L('Source', 'Źródło'), [['analytics', L('Visits', 'Wizyty')], ['search', L('Google Search, older data', 'Wyszukiwarka Google, starsze dane')]], trafficFrom, (id) => { trafficFrom = id; render(); });
     if (!connecting && trafficFrom === 'search') return [top(L('Data from Google Search Console.', 'Dane z Google Search Console.'), from, btn(L('Connection', 'Połączenie'), () => { connecting = true; render(); })), later(searchView)];
     if (connecting) return [top(L('Connection with Google Analytics 4', 'Połączenie z Google Analytics 4')), later(connectForm)];
-    return [top(L('Data from Google Analytics 4.', 'Dane z Google Analytics 4.'), from, choice(L('Period', 'Okres'), [[7, L('7 days', '7 dni')], [28, L('28 days', '28 dni')], [90, L('90 days', '90 dni')]], period, (id) => { period = id; render(); }), btn(L('Connection', 'Połączenie'), () => { connecting = true; render(); })),
-      h('div', { cls: 'tools wide' }, choice(L('Address', 'Adres'), [['', L('Both addresses', 'Oba adresy')], ['pl', 'beplan.pl'], ['com', 'beplan360.com']], via, (id) => { via = id; render(); })),
+    return [top(L('Data from Google Analytics 4.', 'Dane z Google Analytics 4.'), from, named(L('Period', 'Okres'), [[7, L('7 days', '7 dni')], [28, L('28 days', '28 dni')], [90, L('90 days', '90 dni')]], period, (id) => { period = id; render(); }), btn(L('Connection', 'Połączenie'), () => { connecting = true; render(); })),
+      h('div', { cls: 'tools wide' }, named(L('Address', 'Adres'), [['', L('Both addresses', 'Oba adresy')], ['pl', 'beplan.pl'], ['com', 'beplan360.com']], via, (id) => { via = id; render(); })),
       later(async () => {
         const out = await api('traffic', undefined, `&days=${period}${via && `&via=${via}`}`);
         if (!out.connected) return h('div', { cls: 'card blank' }, pic('traffic'), h('h2', {}, L('Google Analytics is not connected yet', 'Google Analytics nie jest jeszcze połączone')), h('p', {}, L('Once connected, you will see visitors, page views, the most visited projects and where people come from.', 'Po połączeniu zobaczysz tu odwiedzających, odsłony, najczęściej oglądane projekty i skąd przychodzą ludzie.')), btn(L('Connect', 'Połącz'), () => { connecting = true; render(); }, 'main'));
@@ -764,7 +766,8 @@
     const path = (v) => { try { const u = new URL(v); return decodeURI(u.pathname + u.search); } catch { return v; } };
     const device = (v) => ({ MOBILE: L('Phone', 'Telefon'), DESKTOP: L('Computer', 'Komputer'), TABLET: 'Tablet' }[v] || v);
     return [
-      h('div', { cls: 'tools wide' }, sites.length > 1 ? choice(L('Website', 'Strona'), sites.map((x) => [x.site, siteName(x.site)]), now.site, (id) => { searchSite = id; render(); }) : h('b', {}, siteName(now.site)), client ? sign : null),
+      h('div', { cls: 'tools wide' }, sites.length > 1 ? named(L('Website', 'Strona'), sites.map((x) => [x.site, siteName(x.site)]), now.site, (id) => { searchSite = id; render(); }) : h('b', {}, siteName(now.site)), client ? sign : null),
+      sites.some((x) => /(^|\.)beplan\.pl$/.test(siteName(x.site))) ? null : h('p', { cls: 'card muted' }, L('The statistics of beplan.pl are not here yet, because the Google account used so far does not have beplan.pl in Search Console. Refresh with the account that was used for the old website.', 'Nie ma tu jeszcze statystyk beplan.pl, bo użyte konto Google nie ma tej strony w Search Console. Odśwież kontem, którego używano przy starej stronie.')),
       now.days.length ? [
         h('div', { cls: 'stats' }, stat(L('Clicks from Google', 'Kliknięcia z Google'), num(clicks), L('visits from the search results', 'wejścia z wyszukiwarki')), stat(L('Times shown in Google', 'Wyświetlenia w Google'), num(shown), L('in the search results', 'w wynikach wyszukiwania')), stat(L('Clicked after being shown', 'Klikalność'), `${local(shown ? (clicks / shown) * 100 : 0, 1)}%`, L('clicks out of times shown', 'kliknięcia z wyświetleń')), stat(L('Average position', 'Średnia pozycja'), local(now.position, 1), L('1 is the top of Google', '1 to sama góra Google'))),
         h('section', { cls: 'card' }, h('h2', {}, L('Clicks from Google per month', 'Kliknięcia z Google miesięcznie')), lineChart(monthly, { day: month, first: words[0], second: words[1], title: L('Clicks per month. The numbers are in the table below.', 'Kliknięcia miesięcznie. Liczby są w tabeli poniżej.') }),

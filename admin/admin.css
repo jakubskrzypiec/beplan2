@@ -79,6 +79,8 @@ main { padding: 36px 40px 130px; max-width: 1400px; width: 100%; }
 .choice button { border: 0; background: none; min-height: 36px; padding: 0 14px; color: var(--muted); font-size: 14px; }
 .choice button:hover { color: var(--text); }
 .choice [aria-pressed=true] { background: #fff; color: var(--text); font-weight: 600; box-shadow: 0 1px 2px #0002; }
+.named { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.named > span { font-size: 13px; font-weight: 600; color: var(--muted); }
 .count { font-size: 12px; color: var(--muted); font-weight: 500; }
 .count.warn { color: #8a5200; }
 .tools { display: grid; gap: 12px; padding: 16px; border-bottom: 1px solid var(--line); }
